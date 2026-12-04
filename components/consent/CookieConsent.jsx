@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLang } from "@/components/site/LangProvider";
+import { getTranslations } from "@/lib/i18n";
 import classes from "./CookieConsent.module.css";
 
 const STORAGE_KEY = "quizin_analytics_consent";
@@ -45,6 +47,8 @@ function writeStoredConsent(value) {
 }
 
 export default function CookieConsent() {
+  const { lang } = useLang();
+  const t = getTranslations(lang).cookies ?? {};
   // undefined = not hydrated yet; null = no choice; granted | denied = chosen
   const [consent, setConsent] = useState(undefined);
   const [mounted, setMounted] = useState(false);
@@ -70,23 +74,38 @@ export default function CookieConsent() {
   }
 
   return createPortal(
-    <div className={classes.banner} role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <div
+      className={classes.banner}
+      role="dialog"
+      aria-live="polite"
+      aria-label={t.ariaLabel ?? "Cookie consent"}
+    >
       <div className={classes.copy}>
-        <div className={classes.title}>We use cookies for analytics</div>
+        <div className={classes.title}>
+          {t.title ?? "We use cookies for analytics"}
+        </div>
         <div className={classes.body}>
-          We use Google Analytics to measure site usage. Accept to enable analytics, or decline to
-          opt out.
-          <a href="/privacy" className={classes.privacy}>
-            Privacy
+          {t.body ??
+            "We use Google Analytics to measure site usage. Accept to enable analytics, or decline to opt out."}{" "}
+          <a href={`/privacy?lang=${lang}`} className={classes.privacy}>
+            {t.privacy ?? "Privacy"}
           </a>
         </div>
       </div>
       <div className={classes.actions}>
-        <button type="button" className={classes.decline} onClick={() => choose("denied")}>
-          Decline
+        <button
+          type="button"
+          className={classes.decline}
+          onClick={() => choose("denied")}
+        >
+          {t.decline ?? "Decline"}
         </button>
-        <button type="button" className={classes.accept} onClick={() => choose("granted")}>
-          Accept
+        <button
+          type="button"
+          className={classes.accept}
+          onClick={() => choose("granted")}
+        >
+          {t.accept ?? "Accept"}
         </button>
       </div>
     </div>,

@@ -56,6 +56,20 @@ export default function ClassicModeView({
     }
   }, [room?.phase, room?.currentQuestionIndex]);
 
+  useEffect(() => {
+    if (!isLobby || !isHost || !onUpdateConfig) return;
+    if (room?.settings?.questionLang === lang) return;
+    onUpdateConfig({ settings: { questionLang: lang } });
+  }, [isLobby, isHost, lang, onUpdateConfig, room?.settings?.questionLang]);
+
+  function startWithPageLang() {
+    onStart?.({ questionLang: lang });
+  }
+
+  function rematchWithPageLang() {
+    onRematch?.({ questionLang: lang });
+  }
+
   return (
     <>
       {showShell ? (
@@ -114,7 +128,7 @@ export default function ClassicModeView({
                     room={room}
                     isHost={isHost}
                     onReset={onReset}
-                    onRematch={onRematch}
+                    onRematch={rematchWithPageLang}
                     lang={lang}
                     variant="classicShow"
                   />
@@ -160,7 +174,7 @@ export default function ClassicModeView({
                   <QuizWaitingRoom
                     room={room}
                     isHost={isHost}
-                    onStart={onStart}
+                    onStart={startWithPageLang}
                     onReset={onReset}
                     onUpdateConfig={onUpdateConfig}
                     onPickTeam={onPickTeam}

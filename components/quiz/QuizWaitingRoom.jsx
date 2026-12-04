@@ -172,7 +172,7 @@ export default function QuizWaitingRoom({
     classicLobby &&
     inLobby &&
     isHost &&
-    (roomMode === "classic" || roomMode === "picture");
+    roomMode === "classic";
   const seats = room.seatInfo;
   const overCapacity = Boolean(seats?.overCapacity);
   const teamsMode = isTeamsVariant(room.settings?.variant);

@@ -13,6 +13,10 @@ import GeographyModeView from "@/components/quiz/modes/geography/GeographyModeVi
 import ClassicModeView from "@/components/quiz/modes/classic/ClassicModeView";
 import UndercoverModeView from "@/components/quiz/modes/undercover/UndercoverModeView";
 import { parsePlayModeParam } from "@/lib/quiz/playMode";
+import {
+  formatConnectionError,
+  formatQuizError,
+} from "@/lib/quiz/formatQuizError";
 import { useQuizRoom } from "@/hooks/useQuizRoom";
 import { usePlayerProfile } from "@/hooks/usePlayerProfile";
 import classes from "./page.module.css";
@@ -56,10 +60,8 @@ export default function PlayRoom() {
   const isGeoLobby = isGeoSession && room?.phase === "lobby";
   const useGeoShell = isGeoEntry || isGeoSession;
 
-  const isClassicEntry =
-    !room && (defaultMode === "classic" || defaultMode === "picture");
-  const isClassicSession =
-    room?.mode === "classic" || room?.mode === "picture";
+  const isClassicEntry = !room && defaultMode === "classic";
+  const isClassicSession = room?.mode === "classic";
   const isClassicLobby = isClassicSession && room?.phase === "lobby";
   const useClassicShell = isClassicEntry || isClassicSession;
 
@@ -77,6 +79,9 @@ export default function PlayRoom() {
     isUndercoverLobby;
   const hidePlayTitle =
     isPlaying || isFinalResults || useImmersiveLobby;
+  const connectionErrorText = connectionError
+    ? formatConnectionError(connectionError, lang)
+    : null;
 
   useEffect(() => {
     if (isPlaying || isFinalResults) {
@@ -109,9 +114,9 @@ export default function PlayRoom() {
 
       {error ? (
         <div className={classes.error} role="alert">
-          <p>{error}</p>
+          <p>{formatQuizError(error, lang)}</p>
           <button type="button" className={classes.dismiss} onClick={clearError}>
-            Dismiss
+            {getTranslations(lang).errors?.DISMISS ?? "Dismiss"}
           </button>
         </div>
       ) : null}
@@ -129,7 +134,7 @@ export default function PlayRoom() {
           onCreate={createRoom}
           onJoin={joinRoom}
           connected={connected}
-          connectionError={connectionError}
+          connectionError={connectionErrorText}
           defaultName={defaultName}
           defaultRoomCode={defaultRoomCode}
           isSignedIn={Boolean(isSignedIn)}
@@ -150,10 +155,10 @@ export default function PlayRoom() {
           onCreate={createRoom}
           onJoin={joinRoom}
           connected={connected}
-          connectionError={connectionError}
+          connectionError={connectionErrorText}
           defaultName={defaultName}
           defaultRoomCode={defaultRoomCode}
-          defaultMode={defaultMode === "picture" ? "picture" : "classic"}
+          defaultMode="classic"
           isSignedIn={Boolean(isSignedIn)}
           lang={lang}
         />
@@ -170,7 +175,7 @@ export default function PlayRoom() {
           onCreate={createRoom}
           onJoin={joinRoom}
           connected={connected}
-          connectionError={connectionError}
+          connectionError={connectionErrorText}
           defaultName={defaultName}
           defaultRoomCode={defaultRoomCode}
           isSignedIn={Boolean(isSignedIn)}
@@ -179,7 +184,7 @@ export default function PlayRoom() {
       ) : !room ? (
         <QuizLobby
           connected={connected}
-          connectionError={connectionError}
+          connectionError={connectionErrorText}
           onCreate={createRoom}
           onJoin={joinRoom}
           defaultMode={defaultMode}

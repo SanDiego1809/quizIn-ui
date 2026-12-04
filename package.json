@@ -12,6 +12,7 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test \"./tests/*.test.js\"",
     "postinstall": "prisma generate",
     "db:push": "node scripts/with-env-local.js prisma db push",
     "db:studio": "node scripts/with-env-local.js prisma studio"
@@ -21,6 +22,7 @@
   },
   "dependencies": {
     "@clerk/backend": "^3.23.0",
+    "@clerk/localizations": "^4.26.3",
     "@clerk/nextjs": "^7.9.11",
     "@lottiefiles/dotlottie-react": "^0.20.0",
     "@neon/config": "^1.8.4",

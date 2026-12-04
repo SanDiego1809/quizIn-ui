@@ -1,0 +1,112 @@
+.page {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.input {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: inherit;
+}
+
+.button {
+  justify-self: start;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #f87171;
+}
+
+.empty {
+  color: #94a3b8;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.card {
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #0f172a;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.lang {
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+}
+
+.text {
+  margin: 0 0 0.35rem;
+  line-height: 1.4;
+}
+
+.note {
+  margin: 0 0 0.35rem;
+  color: #fbbf24;
+  font-size: 0.9rem;
+}
+
+.options {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.correct {
+  color: #4ade80;
+  font-weight: 600;
+}

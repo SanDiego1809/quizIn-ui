@@ -8,6 +8,7 @@ export default function sitemap() {
     "/play",
     "/faq",
     "/contact",
+    "/privacy",
     ...LANDING_SLUGS.map((s) => `/${s}`),
   ];
 

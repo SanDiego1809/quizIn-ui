@@ -7,8 +7,10 @@
  * Then run:
  *   npm run import:trivia
  *
- * Optional path override:
+ * Optional path / language output:
  *   npm run import:trivia -- path/to/categories
+ *   npm run import:trivia -- path/to/es/categories --lang es
+ *   npm run import:trivia -- path/to/fr/categories --lang fr
  *
  * Source format: https://github.com/uberspot/OpenTriviaQA (CC BY-SA 4.0)
  */
@@ -16,21 +18,69 @@
 const fs = require("fs");
 const path = require("path");
 
-const OUT_PATH = path.join(__dirname, "..", "data", "questions.json");
-const META_PATH = path.join(__dirname, "..", "data", "questions.meta.json");
-const DEFAULT_LOCAL_DIR = path.join(__dirname, "..", "data", "trivia", "categories");
+const DATA_DIR = path.join(__dirname, "..", "data");
+const DEFAULT_OUT_PATH = path.join(DATA_DIR, "questions.json");
+const DEFAULT_META_PATH = path.join(DATA_DIR, "questions.meta.json");
+const DEFAULT_LOCAL_DIR = path.join(DATA_DIR, "trivia", "categories");
 
 /** Categories that often overlap other packs or are noisier. */
 const SKIP_CATEGORIES = new Set(["newest"]);
 
 const CHOICE_RE = /^[A-Z]\s+(.*)$/;
 
-function decodeLatin1(buffer) {
-  return Buffer.from(buffer).toString("latin1");
+function readLocalText(filePath) {
+  const buffer = fs.readFileSync(filePath);
+  // Prefer UTF-8 (translated packs); fall back to latin-1 for original OpenTriviaQA.
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+  } catch {
+    return Buffer.from(buffer).toString("latin1");
+  }
 }
 
-function readLocalText(filePath) {
-  return decodeLatin1(fs.readFileSync(filePath));
+function parseArgs(argv) {
+  const args = { path: null, lang: null, out: null };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--lang") {
+      args.lang = String(argv[++i] || "")
+        .trim()
+        .toLowerCase()
+        .slice(0, 2);
+      continue;
+    }
+    if (arg === "--out") {
+      args.out = argv[++i];
+      continue;
+    }
+    if (!arg.startsWith("--") && !args.path) {
+      args.path = arg;
+    }
+  }
+  return args;
+}
+
+function resolveOutputPaths(lang, outArg) {
+  if (outArg) {
+    const outPath = path.resolve(outArg);
+    return {
+      outPath,
+      metaPath: `${outPath.replace(/\.json$/i, "")}.meta.json`,
+      idPrefix: lang && lang !== "en" ? `${lang}-` : "",
+    };
+  }
+  if (lang === "es" || lang === "fr") {
+    return {
+      outPath: path.join(DATA_DIR, `questions-${lang}.json`),
+      metaPath: path.join(DATA_DIR, `questions-${lang}.meta.json`),
+      idPrefix: `${lang}-`,
+    };
+  }
+  return {
+    outPath: DEFAULT_OUT_PATH,
+    metaPath: DEFAULT_META_PATH,
+    idPrefix: "",
+  };
 }
 
 function resolveCategoriesDir(argPath) {
@@ -58,7 +108,7 @@ function listLocalCategories(dir) {
     .sort();
 }
 
-function parseCategory(text, category) {
+function parseCategory(text, category, idPrefix = "") {
   const questions = [];
   let current = null;
   let skipped = 0;
@@ -86,7 +136,7 @@ function parseCategory(text, category) {
     }
 
     questions.push({
-      id: `${category}-${questions.length + 1}`,
+      id: `${idPrefix}${category}-${questions.length + 1}`,
       category,
       text: textValue.replace(/\s*\n\s*/g, " ").replace(/\s+/g, " "),
       options: options.map((option) => option.trim()),
@@ -137,9 +187,10 @@ function parseCategory(text, category) {
 }
 
 function main() {
-  const argPath = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
-  const categoriesDir = resolveCategoriesDir(argPath);
+  const args = parseArgs(process.argv.slice(2));
+  const categoriesDir = resolveCategoriesDir(args.path);
   const categories = listLocalCategories(categoriesDir);
+  const { outPath, metaPath, idPrefix } = resolveOutputPaths(args.lang, args.out);
 
   if (!categories.length) {
     throw new Error(`No category files found in ${categoriesDir}`);
@@ -152,7 +203,7 @@ function main() {
 
   for (const category of categories) {
     const text = readLocalText(path.join(categoriesDir, category));
-    const { questions, skipped } = parseCategory(text, category);
+    const { questions, skipped } = parseCategory(text, category, idPrefix);
     stats[category] = { count: questions.length, skipped };
     all.push(...questions);
     console.log(
@@ -161,15 +212,16 @@ function main() {
     );
   }
 
-  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-  fs.writeFileSync(OUT_PATH, `${JSON.stringify(all)}\n`, "utf8");
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, `${JSON.stringify(all)}\n`, "utf8");
   fs.writeFileSync(
-    META_PATH,
+    metaPath,
     `${JSON.stringify(
       {
         source: "https://github.com/uberspot/OpenTriviaQA",
         license: "CC BY-SA 4.0",
         importSource: categoriesDir,
+        lang: args.lang || "en",
         importedAt: new Date().toISOString(),
         totalQuestions: all.length,
         categories: stats,
@@ -180,8 +232,8 @@ function main() {
     "utf8"
   );
 
-  console.log(`\nWrote ${all.length} questions to ${OUT_PATH}`);
-  console.log(`Wrote import metadata to ${META_PATH}`);
+  console.log(`\nWrote ${all.length} questions to ${outPath}`);
+  console.log(`Wrote import metadata to ${metaPath}`);
 }
 
 try {

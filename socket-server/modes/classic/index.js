@@ -18,6 +18,7 @@ const DEFAULT_SETTINGS = {
   hostPacing: false,
   pulpitKit: "gold",
   audioPack: false,
+  questionLang: "en",
 };
 
 const SETTINGS_FIELDS = [
@@ -49,19 +50,6 @@ const SETTINGS_FIELDS = [
     max: 300,
     step: 5,
     hint: "0 = no timer",
-  },
-  {
-    key: "difficulty",
-    label: "Difficulty mix",
-    type: "select",
-    premium: true,
-    options: [
-      { value: "all", label: "All difficulties" },
-      { value: "easy", label: "Easy" },
-      { value: "medium", label: "Medium" },
-      { value: "hard", label: "Hard" },
-    ],
-    hint: "Filter the question bank by difficulty band.",
   },
   {
     key: "scoringMode",

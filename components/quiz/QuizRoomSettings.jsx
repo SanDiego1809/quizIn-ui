@@ -184,7 +184,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
   const hostPremium = room.hostPlan === "premium";
   const baseId = useId();
   const isGeography = roomMode === "geography";
-  const isClassic = roomMode === "classic" || roomMode === "picture";
+  const isClassic = roomMode === "classic";
   const isUndercover = roomMode === "undercover";
 
   const activeMode = useMemo(
@@ -563,7 +563,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
         {!hostPremium ? (
           <p className={classes.premiumHint}>
             {t.premiumClassicHint ??
-              "Premium host unlocks difficulty, scoring rules, buzzer race, host pacing, pulpit styles, sound effects, categories, and longer games."}{" "}
+              "Premium host unlocks scoring rules, buzzer race, host pacing, pulpit styles, sound effects, categories, and longer games."}{" "}
             <Link href={`/profile?lang=${lang}`} className={classes.premiumLink}>
               {t.upgradeLink ?? "Upgrade"}
             </Link>

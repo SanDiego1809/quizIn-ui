@@ -8,21 +8,20 @@ const {
 const { buildSeatInfo } = require("../lib/premiumSeats");
 const { hostIsPremium } = require("../lib/hostLimits");
 const { submitQuestionFeedback } = require("../lib/questionFeedback");
+const { CODES, emitQuizError } = require("../lib/quizErrors");
 
 function dispatchGameAction(socket, { roomCode, action }, ctx) {
   const code = normalizeRoomCode(roomCode);
   const room = ctx.rooms.get(code);
 
   if (!room) {
-    socket.emit("quiz:error", { message: "Room not found." });
+    emitQuizError(socket, CODES.ROOM_NOT_FOUND);
     return;
   }
 
   const playerId = getPlayerIdForSocket(room, socket);
   if (!playerId) {
-    socket.emit("quiz:error", {
-      message: "Your session is not in this room. Rejoin with the room code.",
-    });
+    emitQuizError(socket, CODES.SESSION_NOT_IN_ROOM);
     return;
   }
 
@@ -45,32 +44,25 @@ function registerGameHandlers(socket, ctx) {
     const room = ctx.rooms.get(code);
 
     if (!room) {
-      socket.emit("quiz:error", {
-        message:
-          "Room not found on this server. Check that everyone uses the same socket URL.",
-      });
+      emitQuizError(socket, CODES.ROOM_NOT_FOUND_SERVER);
       return;
     }
     if (room.phase !== "lobby") {
-      socket.emit("quiz:error", { message: "The game has already started." });
+      emitQuizError(socket, CODES.GAME_ALREADY_STARTED);
       return;
     }
     if (!isHostSocket(room, socket)) {
-      socket.emit("quiz:error", { message: "Only the host can start the game." });
+      emitQuizError(socket, CODES.ONLY_HOST_START);
       return;
     }
     if (room.players.length < 1) {
-      socket.emit("quiz:error", { message: "Need at least one player." });
+      emitQuizError(socket, CODES.NEED_ONE_PLAYER);
       return;
     }
 
     const seats = buildSeatInfo(room.players);
     if (seats.overCapacity) {
-      socket.emit("quiz:error", {
-        message:
-          "Too many players for current Premium seats. Need another Premium player, or someone must leave.",
-        code: "ROOM_SEAT_LIMIT",
-      });
+      emitQuizError(socket, CODES.ROOM_SEAT_LIMIT);
       return;
     }
 
@@ -82,9 +74,7 @@ function registerGameHandlers(socket, ctx) {
     if (typeof mode.validateStart === "function") {
       const check = mode.validateStart(room);
       if (!check?.ok) {
-        socket.emit("quiz:error", {
-          message: check?.message || "Cannot start this game yet.",
-        });
+        emitQuizError(socket, CODES.CANNOT_START, check?.message);
         return;
       }
     }
@@ -111,7 +101,7 @@ function registerGameHandlers(socket, ctx) {
     if (!room) return;
 
     if (!isHostSocket(room, socket)) {
-      socket.emit("quiz:error", { message: "Only the host can reset the room." });
+      emitQuizError(socket, CODES.ONLY_HOST_RESET);
       return;
     }
 
@@ -152,6 +142,7 @@ function registerGameHandlers(socket, ctx) {
     let questionText = null;
     let options = null;
     let correctIndex = null;
+    let questionLang = null;
 
     if (mode === "undercover") {
       const pairId = room.state?.wordPairId;
@@ -165,6 +156,7 @@ function registerGameHandlers(socket, ctx) {
       const common = room.state?.commonWord || "";
       const undercover = room.state?.undercoverWord || "";
       questionText = `${common} / ${undercover}`.trim();
+      questionLang = room.settings?.wordLang || null;
     } else {
       const current = room.state?.questions?.[room.state.currentQuestionIndex];
       if (!current || current.id !== questionId) {
@@ -177,6 +169,7 @@ function registerGameHandlers(socket, ctx) {
       questionText = current.text;
       options = current.options;
       correctIndex = current.correctIndex;
+      questionLang = room.settings?.questionLang || null;
     }
 
     try {
@@ -185,6 +178,7 @@ function registerGameHandlers(socket, ctx) {
         playerKey: playerId,
         kind: payload.kind,
         mode,
+        questionLang,
         questionText,
         options,
         correctIndex,
@@ -207,9 +201,7 @@ function registerGameHandlers(socket, ctx) {
     if (!room) return;
 
     if (!isHostSocket(room, socket)) {
-      socket.emit("quiz:error", {
-        message: "Only the host can start a rematch.",
-      });
+      emitQuizError(socket, CODES.ONLY_HOST_REMATCH);
       return;
     }
 
@@ -222,11 +214,7 @@ function registerGameHandlers(socket, ctx) {
 
     const seats = buildSeatInfo(room.players);
     if (seats.overCapacity) {
-      socket.emit("quiz:error", {
-        message:
-          "Too many players for current Premium seats. Need another Premium player, or someone must leave.",
-        code: "ROOM_SEAT_LIMIT",
-      });
+      emitQuizError(socket, CODES.ROOM_SEAT_LIMIT);
       return;
     }
 
@@ -238,9 +226,7 @@ function registerGameHandlers(socket, ctx) {
     if (typeof mode.validateStart === "function") {
       const check = mode.validateStart(room);
       if (!check?.ok) {
-        socket.emit("quiz:error", {
-          message: check?.message || "Cannot start this game yet.",
-        });
+        emitQuizError(socket, CODES.CANNOT_START, check?.message);
         return;
       }
     }

@@ -111,11 +111,21 @@ function appendReportLog(entry) {
 /**
  * @param {"up"|"down"|"report"} kind
  */
+function normalizeReportLang(lang) {
+  const value = String(lang || "")
+    .trim()
+    .toLowerCase()
+    .slice(0, 2);
+  if (value === "en" || value === "fr" || value === "es") return value;
+  return null;
+}
+
 async function submitQuestionFeedback({
   questionId,
   playerKey,
   kind,
   mode = "classic",
+  questionLang = null,
   questionText = null,
   options = null,
   correctIndex = null,
@@ -134,6 +144,7 @@ async function submitQuestionFeedback({
       questionId: id,
       playerKey: key,
       mode,
+      questionLang,
       questionText,
       options,
       correctIndex,
@@ -244,16 +255,19 @@ async function submitReport({
   questionId,
   playerKey,
   mode,
+  questionLang,
   questionText,
   options,
   correctIndex,
   note,
 }) {
   const cleanNote = note ? String(note).trim().slice(0, 500) : "";
+  const lang = normalizeReportLang(questionLang);
   const entry = {
     questionId,
     playerKey,
     mode,
+    questionLang: lang,
     questionText,
     note: cleanNote || null,
     options,
@@ -264,6 +278,7 @@ async function submitReport({
 
   let unchanged = false;
 
+  // Durable store first; email is best-effort (Web3Forms 250/mo cap must not block).
   if (isDatabaseConfigured()) {
     const prisma = getPrisma();
     try {
@@ -272,6 +287,7 @@ async function submitReport({
           questionId,
           playerKey,
           mode,
+          questionLang: lang,
           questionText: questionText
             ? String(questionText).slice(0, 2000)
             : null,
@@ -300,13 +316,22 @@ async function submitReport({
     }
   }
 
-  // Notify even on duplicate clicks only the first time.
   let notify = null;
   if (!unchanged) {
     try {
       notify = await notifyQuestionReport(entry);
+      if (notify?.email && notify.email !== "sent" && notify.email !== null) {
+        console.warn(
+          "[questionFeedback] report saved; email skipped or failed:",
+          notify.email
+        );
+      }
     } catch (err) {
-      console.error("[questionFeedback] notify failed", err);
+      console.error(
+        "[questionFeedback] report saved; notify threw (non-blocking)",
+        err
+      );
+      notify = { email: "error" };
     }
   }
 

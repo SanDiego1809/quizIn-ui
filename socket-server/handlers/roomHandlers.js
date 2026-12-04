@@ -21,6 +21,7 @@ const {
 const { DEFAULT_ANIMATION } = require("../lib/animations");
 const { canAcceptPlayer, buildSeatInfo } = require("../lib/premiumSeats");
 const { hydrateSocketAccess, socketAccess } = require("../lib/playerAccess");
+const { CODES, emitQuizError } = require("../lib/quizErrors");
 
 async function ensureSocketAccess(socket) {
   if (socket.data?.accessHydrated) return socketAccess(socket);
@@ -53,7 +54,7 @@ function registerRoomHandlers(socket, ctx) {
   socket.on("quiz:room_create", async ({ name, mode = DEFAULT_MODE_ID }) => {
     const safeName = sanitizeName(name);
     if (!safeName) {
-      socket.emit("quiz:error", { message: "Name is required." });
+      emitQuizError(socket, CODES.NAME_REQUIRED);
       return;
     }
 
@@ -62,7 +63,7 @@ function registerRoomHandlers(socket, ctx) {
     try {
       getMode(mode);
     } catch {
-      socket.emit("quiz:error", { message: "Unknown game mode." });
+      emitQuizError(socket, CODES.UNKNOWN_MODE);
       return;
     }
 
@@ -100,32 +101,32 @@ function registerRoomHandlers(socket, ctx) {
     const room = rooms.get(code);
 
     if (!room) {
-      socket.emit("quiz:error", { message: "Room not found." });
+      emitQuizError(socket, CODES.ROOM_NOT_FOUND);
       return;
     }
     if (room.phase !== "lobby") {
-      socket.emit("quiz:error", { message: "This game has already started." });
+      emitQuizError(socket, CODES.GAME_ALREADY_STARTED);
       return;
     }
     if (!safeName) {
-      socket.emit("quiz:error", { message: "Name is required." });
+      emitQuizError(socket, CODES.NAME_REQUIRED);
       return;
     }
     if (room.players.some((p) => p.socketId === socket.id)) {
-      socket.emit("quiz:error", { message: "You are already in this room." });
+      emitQuizError(socket, CODES.ALREADY_IN_ROOM);
       return;
     }
 
     const access = await ensureSocketAccess(socket);
     if (!canAcceptPlayer(room.players, access.plan)) {
       const seats = buildSeatInfo(room.players);
-      socket.emit("quiz:error", {
-        message:
-          seats.count >= seats.hardCap
-            ? "This room is full (8 players max)."
-            : "Need another Premium player for a larger room. Upgrade on your profile — each Premium unlocks +1 seat (free rooms hold 4).",
-        code: "ROOM_SEAT_LIMIT",
-      });
+      emitQuizError(
+        socket,
+        CODES.ROOM_SEAT_LIMIT,
+        seats.count >= seats.hardCap
+          ? "This room is full (8 players max)."
+          : "Need another Premium player for a larger room. Upgrade on your profile — each Premium unlocks +1 seat (free rooms hold 4)."
+      );
       return;
     }
 
@@ -157,7 +158,7 @@ function registerRoomHandlers(socket, ctx) {
     const room = rooms.get(code);
 
     if (!room) {
-      socket.emit("quiz:error", { message: "Room not found." });
+      emitQuizError(socket, CODES.ROOM_NOT_FOUND);
       return;
     }
     if (room.phase !== "lobby") {
@@ -175,15 +176,13 @@ function registerRoomHandlers(socket, ctx) {
 
     const playerId = getPlayerIdForSocket(room, socket);
     if (!playerId) {
-      socket.emit("quiz:error", {
-        message: "Your session is not in this room. Rejoin with the room code.",
-      });
+      emitQuizError(socket, CODES.SESSION_NOT_IN_ROOM);
       return;
     }
 
     const teamKey = sanitizeTeamKey(team);
     if (!teamKey) {
-      socket.emit("quiz:error", { message: "Pick Blue or Red." });
+      emitQuizError(socket, CODES.PICK_TEAM);
       return;
     }
 
@@ -199,7 +198,7 @@ function registerRoomHandlers(socket, ctx) {
     const room = rooms.get(code);
 
     if (!room) {
-      socket.emit("quiz:error", { message: "Room not found." });
+      emitQuizError(socket, CODES.ROOM_NOT_FOUND);
       return;
     }
     if (room.phase !== "lobby") {

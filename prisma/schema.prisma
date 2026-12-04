@@ -85,6 +85,8 @@ model QuestionErrorReport {
   questionId   String
   playerKey    String
   mode         String   @default("classic")
+  /** Classic questionLang or Undercover wordLang (en/fr/es). */
+  questionLang String?
   questionText String?
   note         String?
   optionsJson  Json?

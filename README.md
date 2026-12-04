@@ -2,7 +2,7 @@
 
 Node + React app built with [Next.js](https://nextjs.org/) 16 and React 19.
 
-Multiplayer quiz game: create a room, invite friends with a 6-letter code, then answer **4 questions** together. The server picks random questions from a built-in bank and tracks scores in real time via Socket.IO.
+Multiplayer quiz game: create a room, invite friends with a 6-letter code, and play **Classic**, **Geography**, or **Undercover** together. The host configures the room; scores and state sync in real time via Socket.IO. The UI supports English, French, and Spanish (Classic questions come from locale banks built from `socket-server/data/trivia/{en,fr,es}`).
 
 ## Requirements
 
@@ -39,13 +39,16 @@ Open [http://localhost:3000](http://localhost:3000) and click **Start a quiz**, 
 | `CLERK_SECRET_KEY` | *(unset)* | Clerk secret (Next.js + socket JWT verify) |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | `/sign-in` | Clerk sign-in path |
 | `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-up` | Clerk sign-up path |
-| `DATABASE_URL` | *(unset)* | Neon Postgres connection string (profiles, history, favorites, credits) |
+| `DATABASE_URL` | *(unset)* | Neon Postgres (profiles, history, favorites, credits, **question error reports**) |
 | `STRIPE_SECRET_KEY` | *(unset)* | Stripe secret key (Checkout + webhooks; direct Stripe, not Clerk Billing) |
 | `STRIPE_WEBHOOK_SECRET` | *(unset)* | Stripe webhook signing secret |
 | `STRIPE_PRICE_PREMIUM_MONTHLY` | *(unset)* | Stripe Price ID for Premium (€5/month EUR) |
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | *(unset)* | Stripe publishable key (optional for hosted Checkout) |
+| `QUESTION_FEEDBACK_ADMIN_KEY` | *(unset)* | Shared secret for `/api/admin/question-reports` and `/admin/question-reports` (Next.js) |
+| `WEB3FORMS_ACCESS_KEY` | *(unset)* | Socket only — free email on question reports ([Web3Forms](https://web3forms.com), **250/month**). Inbox = email used when creating the key |
+| `REPORT_NOTIFY_EMAIL` | `reports@quizin.app` | Socket only — optional Web3Forms form “from” field (not the inbox) |
 
-Copy [`.env.example`](.env.example) to `.env.local` for Next.js. The socket server loads `.env` / `.env.local` via `socket-server/loadEnv.js`, so the same `CLERK_SECRET_KEY` and `DATABASE_URL` are available to both processes locally.
+Copy [`.env.example`](.env.example) to `.env.local` for Next.js. The socket server loads `.env` / `.env.local` via `socket-server/loadEnv.js`, so the same `CLERK_SECRET_KEY` and `DATABASE_URL` are available to both processes locally. Set `WEB3FORMS_ACCESS_KEY` on the **socket** host for email pings.
 
 ## Auth, profiles & database
 
@@ -148,8 +151,10 @@ Render needs a GitHub repo it can fetch. If the org repo is private and not link
 | -------- | ----- |
 | `NODE_ENV` | `production` (Blueprint already sets this) |
 | `NEXT_PUBLIC_APP_ORIGIN` | Vercel URL(s), comma-separated — e.g. `https://quizin-ui.vercel.app` |
-| `DATABASE_URL` | Same Neon string as Vercel |
+| `DATABASE_URL` | Same Neon string as Vercel (durable question reports) |
 | `CLERK_SECRET_KEY` | Same as Vercel (socket JWT verify) |
+| `WEB3FORMS_ACCESS_KEY` | Optional — email on new question reports (250/month free; DB still saves after cap) |
+| `REPORT_NOTIFY_EMAIL` | Optional — Web3Forms form metadata only |
 
 Render injects `PORT`; the socket server listens on `PORT` or `QUIZIN_SOCKET_PORT` (default `4000`).
 
@@ -281,14 +286,35 @@ Each mode can also export `settingsFields` (labels, min/max) so the waiting room
 | `npm run build` | `prisma generate` + production Next.js build |
 | `npm run start` | Start production Next.js server |
 | `npm run lint` | Run ESLint |
+| `npm test` | Run Node unit tests (locale sync + mode logic) |
 | `npm run db:push` | Push Prisma schema to Postgres (Neon) |
 | `npm run db:studio` | Open Prisma Studio |
 
-## How a game works (classic mode)
+## Live game modes
 
-1. **Create or join** a room with your name.
-2. The **host** starts the quiz when everyone is ready.
-3. All players get the **same 4 questions**, one at a time.
-4. Pick an answer before the timer runs out (30s default).
+| Mode | How it plays |
+| ---- | ------------ |
+| **Classic** | Shared multiple-choice trivia; host sets question count, timer, teams, Premium scoring options. Question language follows the UI language (EN/FR/ES banks from OpenTriviaQA-format category files). |
+| **Geography** | Find countries (or flags/capitals) on an interactive map. Country names localize in en/fr/es. |
+| **Undercover** | Social deduction with civilian/undercover words (localized), clues, and votes. Optional Mr White / Fool / Detective. |
+
+Pick the mode on the home page; the lobby locks that mode and only exposes settings.
+
+## How a Classic game works
+
+1. **Create or join** a room with your name (from home → Classic, or `/play?mode=classic`).
+2. The **host** adjusts settings and starts when everyone is ready.
+3. All players get the **same questions**, one at a time (default 4; Premium hosts can go longer).
+4. Pick an answer before the timer runs out (30s default; 0 = no timer).
 5. When everyone has answered (or time is up), the next question appears.
-6. After question 4, see the **leaderboard** and answer key.
+6. After the last question, see the **leaderboard** and answer key. Players can rate difficulty or report bad questions.
+
+## Admin: question reports
+
+Players can flag a bad question (or translation) in Classic / Undercover. Each report:
+
+1. Appends to `socket-server/data/question-error-reports.jsonl` and, when `DATABASE_URL` is set, creates a `QuestionErrorReport` row (includes **question language** `en`/`fr`/`es`).
+2. Optionally emails you via **Web3Forms** if `WEB3FORMS_ACCESS_KEY` is set on the **socket** server (free tier **250 submissions/month**). Past that limit, or if email fails, the report **stays in Postgres** — email is best-effort only.
+3. Is listed at [`/admin/question-reports`](http://localhost:3000/admin/question-reports) with `QUESTION_FEEDBACK_ADMIN_KEY`, or via `GET /api/admin/question-reports`.
+
+Create a free Web3Forms key at [web3forms.com](https://web3forms.com) with your inbox email, then set `WEB3FORMS_ACCESS_KEY` on the socket host.

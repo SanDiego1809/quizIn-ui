@@ -96,14 +96,14 @@
     "faqHeading": "Foire aux questions",
     "faqSeeAll": "Tout voir",
     "faqLink": "FAQ",
-    "faqPageTitle": "FAQ — QuizIn",
+    "faqPageTitle": "Foire aux questions — QuizIn",
     "faqPageDescription": "Réponses sur les salles de quiz multijoueur QuizIn, les modes, le scoring et pour bien démarrer.",
     "faqBackHome": "← Retour à l'accueil",
     "multiplayerNote": "utilisent un code simple de 6 lettres — aucune inscription requise.",
     "faq": [
       {
         "question": "QuizIn est-il gratuit ?",
-        "answer": "Oui. QuizIn est gratuit — créez une salle, invitez vos amis avec un code de 6 lettres et commencez à jouer. Aucun compte ni téléchargement requis."
+        "answer": "Oui. QuizIn est gratuit — créez une salle, invitez vos amis avec un code de 6 lettres et jouez. Aucun compte ni téléchargement requis. Connectez-vous pour le profil, l'historique et Premium."
       },
       {
         "question": "Combien de joueurs peuvent rejoindre une salle ?",
@@ -111,15 +111,15 @@
       },
       {
         "question": "Quels modes de quiz sont disponibles ?",
-        "answer": "Le Quiz classique est un trivia à choix multiple avec un chronomètre partagé. Le Quiz de géographie affiche le nom d'un pays — les joueurs cliquent sur le pays sur une carte interactive."
+        "answer": "Le Quiz classique est un trivia à choix multiple avec chronomètre. Le Quiz de géographie affiche un pays (ou drapeau/capitale) — cliquez-le sur une carte interactive. Undercover est un mode de déduction sociale avec mots secrets, indices et votes. Choisissez le mode sur la page d'accueil."
       },
       {
         "question": "Dois-je installer quelque chose ?",
-        "answer": "Non. QuizIn fonctionne dans votre navigateur. Pour le développement local, le serveur doit être en cours d'exécution ; en production, le site se connecte automatiquement."
+        "answer": "Non. QuizIn fonctionne dans votre navigateur. En développement local le serveur de jeu doit tourner ; en production le site se connecte automatiquement."
       },
       {
         "question": "Comment fonctionne le système de points ?",
-        "answer": "En mode classique, les bonnes réponses plus rapides rapportent plus de points. En géographie, le premier à trouver le pays marque des points. Après la dernière question, vous voyez le classement et la correction."
+        "answer": "En classique, les bonnes réponses rapides rapportent plus (ou règles plates/mort subite selon l'hôte). En géographie, le premier clic correct marque. Undercover se joue par éliminations sur plusieurs manches. Ensuite : classement et correction."
       }
     ]
   },
@@ -240,8 +240,44 @@
   },
   "privacy": {
     "heading": "Politique de confidentialité",
+    "subtitle": "Confidentialité, cookies et informations légales",
+    "pageTitle": "Politique de confidentialité — QuizIn",
+    "pageDescription": "Politique de confidentialité de QuizIn : données collectées, usage et contact.",
+    "effective": "Date d'effet : {date}.",
+    "intro": "Cette politique explique comment QuizIn (« nous » ou « le Service ») collecte, utilise, divulgue et protège les données personnelles lorsque vous utilisez le site et les services associés.",
     "summary": "Cette page explique comment QuizIn gère les données personnelles.",
-    "note": "Pour la version légale complète, consultez la version anglaise ou contactez-nous."
+    "note": "Ce texte est un modèle pratique. Ce n'est pas un conseil juridique.",
+    "contactCredits": "Contact et crédits",
+    "sections": [
+      {
+        "title": "1. Données collectées",
+        "body": "Nous collectons les données de compte/partie (pseudos, codes de salle, avatars), les journaux de connexion (IP, horodatage, User-Agent), l'analytique optionnelle si vous consentez, et des assets publics pour l'affichage."
+      },
+      {
+        "title": "2. Utilisation des données",
+        "body": "Nous utilisons les données pour faire tourner le serveur de jeu, améliorer le Service, prévenir les abus, analyser l'usage avec consentement, et répondre au support ou aux obligations légales."
+      },
+      {
+        "title": "3. Base légale (EEE / Royaume-Uni)",
+        "body": "Nous nous appuyons sur la nécessité contractuelle, l'intérêt légitime (sécurité et amélioration produit) et le consentement pour les cookies d'analyse."
+      },
+      {
+        "title": "4. Cookies et suivi",
+        "body": "Aucun script d'analyse n'est chargé sans votre consentement. Le choix est stocké dans localStorage (quizin_analytics_consent). Effacez-le pour révoquer le consentement."
+      },
+      {
+        "title": "5. Services tiers",
+        "body": "Nous pouvons utiliser Google Analytics, l'hébergement Socket.IO, Clerk, Stripe, Neon Postgres et des bibliothèques open source. Voir Contact et crédits pour les attributions."
+      },
+      {
+        "title": "6. Conservation, sécurité et enfants",
+        "body": "Nous conservons les journaux le temps nécessaire à la prévention des abus. Les connexions utilisent HTTPS. Le Service n'est pas destiné aux enfants de moins de 13 ans (ou l'âge local plus élevé)."
+      },
+      {
+        "title": "7. Vos droits et contact",
+        "body": "Vous pouvez demander l'accès, la correction, la suppression ou la portabilité de vos données. Contactez {email}. Les résidents de l'UE/EEE peuvent aussi saisir une autorité de contrôle."
+      }
+    ]
   },
   "marketing": {
     "whyPlay": "Pourquoi jouer sur QuizIn",
@@ -261,7 +297,6 @@
     "modeLockedFromHome": "Configurez la variante et les règles dans la salle d'attente.",
     "geographyLabel": "Quiz de géographie",
     "classicLabel": "Quiz classique",
-    "pictureLabel": "Manche images",
     "undercoverLabel": "Undercover",
     "connected": "Connecté au serveur de jeu",
     "connecting": "Connexion au serveur…",
@@ -287,7 +322,6 @@
     "buzzerLockedHint": "Une bonne réponse a verrouillé les buzzers.",
     "hostAdvance": "Question suivante",
     "youTag": "vous",
-    "pictureLabel": "Manche images",
     "feedbackCaption": "Noter cette question",
     "feedbackHarder": "Difficile",
     "feedbackEasier": "Facile",
@@ -341,7 +375,7 @@
     "gameInProgress": "Partie en cours",
     "hostTag": "hôte",
     "premiumHostHint": "L'hôte Premium débloque les filtres par continent, les modificateurs de carte, les vies et les parties plus longues.",
-    "premiumClassicHint": "L'hôte Premium débloque la difficulté, les règles de score, la course au buzzer, le rythme hôte, les styles de pupitre, les sons, les catégories et les parties plus longues.",
+    "premiumClassicHint": "L'hôte Premium débloque les règles de score, la course au buzzer, le rythme hôte, les styles de pupitre, les sons, les catégories et les parties plus longues.",
     "premiumUndercoverHint": "L'hôte Premium débloque Fool, Détective, manches blank, résolution rapide, sons, et jusqu'à 10 manches.",
     "upgradeLink": "Passer Premium",
     "seatStatus": "{count} / {max} places · {premium} Premium (+1 chacune)",
@@ -516,27 +550,50 @@
     "blankRounds": {
       "label": "Manches blank",
       "hint": "Parfois personne n'a de mot.",
-      "options": { "off": "Off", "random": "Aléatoire (20%)" }
+      "options": {
+        "off": "Off",
+        "random": "Aléatoire (20%)"
+      }
     },
     "discussionMode": {
       "label": "Discussion",
       "hint": "Parler entre indices et vote.",
-      "options": { "off": "Off", "timer": "Chrono", "ready": "Prêt à voter" }
+      "options": {
+        "off": "Off",
+        "timer": "Chrono",
+        "ready": "Prêt à voter"
+      }
     },
-    "discussionTimeSeconds": { "label": "Temps de discussion (secondes)" },
+    "discussionTimeSeconds": {
+      "label": "Temps de discussion (secondes)"
+    },
     "requireAccuse": {
       "label": "Exiger une accusation",
       "hint": "Une nomination doit être secondée avant le vote."
     },
-    "accuseTimeSeconds": { "label": "Temps d'accusation (secondes)" },
+    "accuseTimeSeconds": {
+      "label": "Temps d'accusation (secondes)"
+    },
     "tieBehavior": {
       "label": "En cas d'égalité",
-      "options": { "revote": "Re-vote", "skip": "Pas d'élimination" }
+      "options": {
+        "revote": "Re-vote",
+        "skip": "Pas d'élimination"
+      }
     },
-    "banSecretWord": { "label": "Interdire le mot secret" },
-    "banDuplicateClue": { "label": "Interdire les indices en double" },
-    "clueOneWord": { "label": "Indices d'un seul mot" },
-    "clueMaxChars": { "label": "Max caractères d'indice", "hint": "0 = illimité" },
+    "banSecretWord": {
+      "label": "Interdire le mot secret"
+    },
+    "banDuplicateClue": {
+      "label": "Interdire les indices en double"
+    },
+    "clueOneWord": {
+      "label": "Indices d'un seul mot"
+    },
+    "clueMaxChars": {
+      "label": "Max caractères d'indice",
+      "hint": "0 = illimité"
+    },
     "speedResolve": {
       "label": "Résolution rapide (un vote finit la manche)",
       "hint": "Une élimination score la manche."
@@ -574,12 +631,6 @@
       "vibe": "Cartes",
       "description": "Le nom d'un pays s'affiche — cliquez le sur la carte interactive avant vos amis. Parfait pour les amoureux de la géographie et les classes.",
       "learnMore": "En savoir plus →"
-    },
-    "picture": {
-      "name": "Manche images",
-      "vibe": "Visuel",
-      "description": "Identifiez ce qui est sur l'image — même plateau et buzzers que le classique.",
-      "learnMore": "Jouer la manche images →"
     },
     "undercover": {
       "name": "Undercover",
@@ -724,7 +775,7 @@
       "bullets": [
         "Codes de salle de 6 lettres — faciles à partager",
         "Scores en direct et classements après chaque partie",
-        "Modes trivia classique et carte géographique",
+        "Modes trivia classique, carte géographie et Undercover",
         "Fonctionne sur navigateurs desktop et mobiles"
       ],
       "howItWorks": [
@@ -738,7 +789,7 @@
         },
         {
           "title": "Choisissez un mode et démarrez",
-          "body": "L'hôte choisit Classic ou Geography, ajuste les paramètres et démarre le quiz."
+          "body": "Choisissez Classic, Geography ou Undercover sur l'accueil, ajustez les paramètres dans le lobby et démarrez."
         }
       ],
       "playHref": "/play",
@@ -815,5 +866,31 @@
         "trivia carte multijoueur"
       ]
     }
+  },
+  "cookies": {
+    "ariaLabel": "Consentement aux cookies",
+    "title": "Nous utilisons des cookies d'analyse",
+    "body": "Nous utilisons Google Analytics pour mesurer l'usage du site. Acceptez pour activer l'analyse, ou refusez pour vous désinscrire.",
+    "privacy": "Confidentialité",
+    "decline": "Refuser",
+    "accept": "Accepter"
+  },
+  "errors": {
+    "ROOM_NOT_FOUND": "Salle introuvable.",
+    "ROOM_NOT_FOUND_SERVER": "Salle introuvable sur ce serveur. Vérifiez que tout le monde utilise la même URL socket.",
+    "SESSION_NOT_IN_ROOM": "Votre session n'est pas dans cette salle. Rejoignez avec le code.",
+    "GAME_ALREADY_STARTED": "La partie a déjà commencé.",
+    "ONLY_HOST_START": "Seul l'hôte peut démarrer la partie.",
+    "ONLY_HOST_RESET": "Seul l'hôte peut réinitialiser la salle.",
+    "ONLY_HOST_REMATCH": "Seul l'hôte peut relancer une partie.",
+    "NEED_ONE_PLAYER": "Il faut au moins un joueur.",
+    "ROOM_SEAT_LIMIT": "Trop de joueurs pour les places Premium actuelles. Il faut un autre joueur Premium, ou quelqu'un doit partir.",
+    "NAME_REQUIRED": "Le nom est requis.",
+    "UNKNOWN_MODE": "Mode de jeu inconnu.",
+    "ALREADY_IN_ROOM": "Vous êtes déjà dans cette salle.",
+    "PICK_TEAM": "Choisissez Bleue ou Rouge.",
+    "CANNOT_START": "Impossible de démarrer la partie pour le moment.",
+    "CONNECTION_FAILED": "Impossible de joindre le serveur de jeu. Dans un second terminal : npm run dev:socket",
+    "DISMISS": "Fermer"
   }
 }

@@ -74,9 +74,18 @@
     "hostCta": "Host a room",
     "stepsHeading": "How it works",
     "steps": [
-      { "title": "Create", "body": "Host a room" },
-      { "title": "Share", "body": "Send the code" },
-      { "title": "Play", "body": "Compete live" }
+      {
+        "title": "Create",
+        "body": "Host a room"
+      },
+      {
+        "title": "Share",
+        "body": "Send the code"
+      },
+      {
+        "title": "Play",
+        "body": "Compete live"
+      }
     ],
     "recentHeading": "Recent games",
     "recentSeeProfile": "Profile",
@@ -94,7 +103,7 @@
     "faq": [
       {
         "question": "Is QuizIn free to play?",
-        "answer": "Yes. QuizIn is free — create a room, invite friends with a 6-letter code, and start playing. No account or download is required."
+        "answer": "Yes. QuizIn is free — create a room, invite friends with a 6-letter code, and start playing. No account or download is required. Sign in optionally for profile, history, and Premium."
       },
       {
         "question": "How many players can join a quiz room?",
@@ -102,7 +111,7 @@
       },
       {
         "question": "What quiz modes are available?",
-        "answer": "Classic Quiz is multiple-choice trivia with a shared timer. Geography Quiz shows a country name — players click the country on an interactive world map. The host picks the mode in the waiting room."
+        "answer": "Classic Quiz is multiple-choice trivia with a shared timer. Geography Quiz shows a country (or flag/capital) — click it on an interactive world map. Undercover is a social deduction mode with secret words, clues, and votes. Pick a mode on the home page when you create a room."
       },
       {
         "question": "Do I need to install anything?",
@@ -110,7 +119,7 @@
       },
       {
         "question": "How does scoring work?",
-        "answer": "In classic mode, faster correct answers earn more points. Geography mode rewards whoever finds the country on the map first. After the last question you see a leaderboard and review."
+        "answer": "In Classic, faster correct answers earn more points (or flat/sudden-death rules if the host enables them). Geography rewards the first correct map click. Undercover scores by eliminating the other side across rounds. After the match you see a leaderboard and review."
       }
     ]
   },
@@ -133,16 +142,32 @@
   },
   "credits": {
     "libraries": {
-      "nextjs": { "note": "App routing, UI, and production build" },
-      "react": { "note": "Components and client state" },
-      "socketio": { "note": "Real-time multiplayer quiz rooms" },
-      "clerk": { "note": "Managed authentication and user sessions" },
-      "prisma": { "note": "Postgres access for profiles, history, and favorites" },
-      "threejs": { "note": "3D avatars, animations, Geography lobby Earth, and Classic studio lobby" },
-      "d3geo": { "note": "Geography mode world map projection" }
+      "nextjs": {
+        "note": "App routing, UI, and production build"
+      },
+      "react": {
+        "note": "Components and client state"
+      },
+      "socketio": {
+        "note": "Real-time multiplayer quiz rooms"
+      },
+      "clerk": {
+        "note": "Managed authentication and user sessions"
+      },
+      "prisma": {
+        "note": "Postgres access for profiles, history, and favorites"
+      },
+      "threejs": {
+        "note": "3D avatars, animations, Geography lobby Earth, and Classic studio lobby"
+      },
+      "d3geo": {
+        "note": "Geography mode world map projection"
+      }
     },
     "assets": {
-      "mixamo": { "note": "Character skins and animation clips in /public/assets/animation" },
+      "mixamo": {
+        "note": "Character skins and animation clips in /public/assets/animation"
+      },
       "geoCountries": {
         "name": "World countries GeoJSON",
         "note": "Country boundaries for the interactive map"
@@ -215,8 +240,44 @@
   },
   "privacy": {
     "heading": "Privacy Policy",
+    "subtitle": "Privacy, cookies, and legal information",
+    "pageTitle": "Privacy Policy — QuizIn",
+    "pageDescription": "Privacy policy for QuizIn: what data we collect, how we use it, and how to contact us.",
+    "effective": "Effective date: {date}.",
+    "intro": "This Privacy Policy explains how QuizIn (\"we\", \"us\", or \"the Service\") collects, uses, discloses, and protects personal data when you use the QuizIn website and related services. By using the Service you agree to the collection and use of information in accordance with this policy.",
     "summary": "This page explains how QuizIn handles personal data.",
-    "note": "For a full legal version, see the English copy or contact us."
+    "note": "This draft is a practical privacy policy template. It is not legal advice.",
+    "contactCredits": "Contact & credits",
+    "sections": [
+      {
+        "title": "1. Data we collect",
+        "body": "We collect account/game data (display names, room codes, avatar choices), connection logs (IP, timestamps, User-Agent), optional analytics if you consent, and public assets used to render the app."
+      },
+      {
+        "title": "2. How we use your data",
+        "body": "We use data to run the real-time game server, improve the Service, prevent abuse, analyze usage with consent, and respond to support or legal requests."
+      },
+      {
+        "title": "3. Legal basis (EEA / UK)",
+        "body": "We rely on contractual necessity, legitimate interests (security and product improvement), and consent for analytics cookies."
+      },
+      {
+        "title": "4. Cookies and tracking",
+        "body": "No analytics scripts load until you grant consent. Consent is stored in localStorage (quizin_analytics_consent). You can clear it to revoke consent."
+      },
+      {
+        "title": "5. Third-party services",
+        "body": "We may use Google Analytics, Socket.IO hosting, Clerk authentication, Stripe billing, Neon Postgres, and open-source libraries. See Contact & credits for attributions."
+      },
+      {
+        "title": "6. Retention, security & children",
+        "body": "We keep logs only as needed for abuse prevention. Connections use HTTPS. The Service is not intended for children under 13 (or higher local minimum age)."
+      },
+      {
+        "title": "7. Your rights & contact",
+        "body": "You may request access, correction, deletion, or portability of your data. Contact {email}. EU/EEA residents may also contact a supervisory authority."
+      }
+    ]
   },
   "marketing": {
     "whyPlay": "Why play on QuizIn",
@@ -236,7 +297,6 @@
     "modeLockedFromHome": "Configure variant and rules in the waiting room.",
     "geographyLabel": "Geography Quiz",
     "classicLabel": "Classic Quiz",
-    "pictureLabel": "Picture Round",
     "undercoverLabel": "Undercover",
     "connected": "Connected to game server",
     "connecting": "Connecting to game server…",
@@ -315,7 +375,7 @@
     "gameInProgress": "Game in progress",
     "hostTag": "host",
     "premiumHostHint": "Premium host unlocks continent filters, map modifiers, lives, and longer games.",
-    "premiumClassicHint": "Premium host unlocks difficulty, scoring rules, buzzer race, host pacing, pulpit styles, sound effects, categories, and longer games.",
+    "premiumClassicHint": "Premium host unlocks scoring rules, buzzer race, host pacing, pulpit styles, sound effects, categories, and longer games.",
     "premiumUndercoverHint": "Premium host unlocks Fool, Detective, blank rounds, speed resolve, sound effects, and up to 10 rounds.",
     "upgradeLink": "Upgrade",
     "seatStatus": "{count} / {max} seats · {premium} Premium (+1 each)",
@@ -566,12 +626,6 @@
       "description": "Shared multiple-choice questions, timed rounds, and speed-based scoring. Great for trivia nights and quick party games.",
       "learnMore": "Learn more →"
     },
-    "picture": {
-      "name": "Picture Round",
-      "vibe": "Visual",
-      "description": "Identify what’s in the picture on the quiz-show stage — same buzzers and pulpits as Classic.",
-      "learnMore": "Play Picture Round →"
-    },
     "geography": {
       "name": "Geography Quiz",
       "vibe": "Maps",
@@ -712,8 +766,7 @@
       "Host picks the mode and starts the game",
       "Compete on the live leaderboard"
     ]
-  }
-  ,
+  },
   "landing": {
     "multiplayer-quiz": {
       "title": "Multiplayer Quiz Online with Friends",
@@ -722,17 +775,30 @@
       "bullets": [
         "6-letter room codes — easy to share in chat or on a call",
         "Live scores and leaderboards after each game",
-        "Classic trivia and geography map modes",
+        "Classic trivia, geography map, and Undercover modes",
         "Works on desktop and mobile browsers"
       ],
       "howItWorks": [
-        { "title": "Create a room", "body": "Enter your name and tap Create room. You become the host." },
-        { "title": "Invite friends", "body": "Share the room code. Friends join with the same code and their names." },
-        { "title": "Pick a mode & start", "body": "The host chooses Classic or Geography, adjusts settings, and starts the quiz." }
+        {
+          "title": "Create a room",
+          "body": "Enter your name and tap Create room. You become the host."
+        },
+        {
+          "title": "Invite friends",
+          "body": "Share the room code. Friends join with the same code and their names."
+        },
+        {
+          "title": "Pick a mode & start",
+          "body": "Choose Classic, Geography, or Undercover on the home page, adjust settings in the lobby, and start."
+        }
+      ],
+      "playHref": "/play",
+      "keywords": [
+        "multiplayer quiz online",
+        "quiz with friends",
+        "online trivia room",
+        "real-time quiz game"
       ]
-    ,
-    "playHref": "/play",
-    "keywords": ["multiplayer quiz online","quiz with friends","online trivia room","real-time quiz game"]
     },
     "classic-quiz": {
       "title": "Classic Trivia Quiz — Multiplayer",
@@ -745,14 +811,27 @@
         "Answer review at the end of the game"
       ],
       "howItWorks": [
-        { "title": "Join or host", "body": "Open the quiz room, create a game, or join with a friend's code." },
-        { "title": "Select Classic Quiz", "body": "The host sets Classic mode and options like question count and time limit." },
-        { "title": "Answer before time runs out", "body": "Pick the right option quickly — faster correct answers score higher." }
+        {
+          "title": "Join or host",
+          "body": "Open the quiz room, create a game, or join with a friend's code."
+        },
+        {
+          "title": "Select Classic Quiz",
+          "body": "The host sets Classic mode and options like question count and time limit."
+        },
+        {
+          "title": "Answer before time runs out",
+          "body": "Pick the right option quickly — faster correct answers score higher."
+        }
+      ],
+      "playHref": "/play?mode=classic",
+      "modeLabel": "Classic Quiz",
+      "keywords": [
+        "classic trivia quiz",
+        "multiple choice quiz online",
+        "multiplayer trivia",
+        "quiz night online"
       ]
-    ,
-    "playHref": "/play?mode=classic",
-    "modeLabel": "Classic Quiz",
-    "keywords": ["classic trivia quiz","multiple choice quiz online","multiplayer trivia","quiz night online"]
     },
     "geography-quiz": {
       "title": "Geography Quiz — World Map Game",
@@ -765,15 +844,53 @@
         "Zoom and pan to explore the map while you play"
       ],
       "howItWorks": [
-        { "title": "Start a geography room", "body": "Create a room and choose Geography Quiz in the lobby (or use the button below)." },
-        { "title": "Read the country", "body": "Each round shows a country name. Find it on the map before others do." },
-        { "title": "Win the round", "body": "First correct click scores the point. Play through all countries and check the final standings." }
+        {
+          "title": "Start a geography room",
+          "body": "Create a room and choose Geography Quiz in the lobby (or use the button below)."
+        },
+        {
+          "title": "Read the country",
+          "body": "Each round shows a country name. Find it on the map before others do."
+        },
+        {
+          "title": "Win the round",
+          "body": "First correct click scores the point. Play through all countries and check the final standings."
+        }
+      ],
+      "playHref": "/play?mode=geography",
+      "modeLabel": "Geography Quiz",
+      "keywords": [
+        "geography quiz online",
+        "world map quiz",
+        "country quiz game",
+        "map trivia multiplayer"
       ]
-    ,
-    "playHref": "/play?mode=geography",
-    "modeLabel": "Geography Quiz",
-    "keywords": ["geography quiz online","world map quiz","country quiz game","map trivia multiplayer"]
     }
+  },
+  "cookies": {
+    "ariaLabel": "Cookie consent",
+    "title": "We use cookies for analytics",
+    "body": "We use Google Analytics to measure site usage. Accept to enable analytics, or decline to opt out.",
+    "privacy": "Privacy",
+    "decline": "Decline",
+    "accept": "Accept"
+  },
+  "errors": {
+    "ROOM_NOT_FOUND": "Room not found.",
+    "ROOM_NOT_FOUND_SERVER": "Room not found on this server. Check that everyone uses the same socket URL.",
+    "SESSION_NOT_IN_ROOM": "Your session is not in this room. Rejoin with the room code.",
+    "GAME_ALREADY_STARTED": "The game has already started.",
+    "ONLY_HOST_START": "Only the host can start the game.",
+    "ONLY_HOST_RESET": "Only the host can reset the room.",
+    "ONLY_HOST_REMATCH": "Only the host can start a rematch.",
+    "NEED_ONE_PLAYER": "Need at least one player.",
+    "ROOM_SEAT_LIMIT": "Too many players for current Premium seats. Need another Premium player, or someone must leave.",
+    "NAME_REQUIRED": "Name is required.",
+    "UNKNOWN_MODE": "Unknown game mode.",
+    "ALREADY_IN_ROOM": "You are already in this room.",
+    "PICK_TEAM": "Pick Blue or Red.",
+    "CANNOT_START": "Cannot start this game yet.",
+    "CONNECTION_FAILED": "Cannot reach the game server. In a second terminal run: npm run dev:socket",
+    "DISMISS": "Dismiss"
   }
 }
-

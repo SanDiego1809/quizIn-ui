@@ -29,19 +29,13 @@ export function useQuizRoom() {
       const onDisconnect = () => setConnected(false);
       const onConnectError = (err) => {
         setConnected(false);
-        const raw = err?.message || "";
-        const friendly =
-          raw.includes("xhr poll error") || raw.includes("websocket error")
-            ? "Cannot reach the game server. In a second terminal run: npm run dev:socket"
-            : raw ||
-              "Cannot reach the game server. Run npm run dev:socket in a second terminal.";
-        setConnectionError(friendly);
+        setConnectionError(err?.message || "CONNECTION_FAILED");
       };
       const onRoomState = (state) => {
         setRoom(state);
         setError(null);
       };
-      const onQuizError = ({ message }) => setError(message);
+      const onQuizError = (payload) => setError(payload || { message: "Error" });
 
       socket.on("connect", onConnect);
       socket.on("disconnect", onDisconnect);

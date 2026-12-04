@@ -7,13 +7,19 @@ import { createPageMetadata } from "@/lib/site/metadata";
 import { getTranslations } from "@/lib/i18n";
 import classes from "./page.module.css";
 
-export const metadata = createPageMetadata({
-  title: "FAQ — QuizIn",
-  description:
-    "Answers about QuizIn multiplayer quiz rooms, modes, scoring, and getting started.",
-  path: "/faq",
-  keywords: ["QuizIn FAQ", "multiplayer quiz help", "quiz modes"],
-});
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const lang = params?.lang || "en";
+  const t = getTranslations(lang).home;
+  return createPageMetadata({
+    title: t.faqPageTitle ?? "FAQ — QuizIn",
+    description:
+      t.faqPageDescription ??
+      "Answers about QuizIn multiplayer quiz rooms, modes, scoring, and getting started.",
+    path: "/faq",
+    keywords: ["QuizIn FAQ", "multiplayer quiz help", "quiz modes"],
+  });
+}
 
 export default async function FaqPage({ searchParams }) {
   const params = await searchParams;

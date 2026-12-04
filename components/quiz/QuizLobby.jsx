@@ -64,8 +64,8 @@ export default function QuizLobby({
           <strong>
             {defaultMode === "geography"
               ? t.geographyLabel
-              : defaultMode === "picture"
-                ? t.pictureLabel ?? "Picture Round"
+              : defaultMode === "undercover"
+                ? t.undercoverLabel ?? "Undercover"
                 : t.classicLabel}
           </strong>
           . {t.modeLockedFromHome ?? "Mode settings are chosen in the waiting room."}
@@ -80,11 +80,7 @@ export default function QuizLobby({
       ) : null}
       {classic ? (
         <p className={classes.hint}>
-          <strong>
-            {defaultMode === "picture"
-              ? t.pictureLabel ?? "Picture Round"
-              : t.classicLabel}
-          </strong>
+          <strong>{t.classicLabel}</strong>
           {" — "}
           {t.modeLockedFromHome ?? "Mode settings are chosen in the waiting room."}
           {" "}

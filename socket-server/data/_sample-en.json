@@ -1,0 +1,1494 @@
+[
+  {
+    "id": "animals-1",
+    "category": "animals",
+    "text": "Three of these animals hibernate. Which one does not?",
+    "options": [
+      "Mouse",
+      "Sloth",
+      "Frog",
+      "Snake"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "animals-2",
+    "category": "animals",
+    "text": "All of these animals are omnivorous except one.",
+    "options": [
+      "Fox",
+      "Mouse",
+      "Opossum",
+      "Snail"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "animals-3",
+    "category": "animals",
+    "text": "Three of these Latin names are names of bears. Which is the odd one?",
+    "options": [
+      "Melursus ursinus",
+      "Helarctos malayanus",
+      "Ursus minimus",
+      "Felis silvestris catus"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "animals-4",
+    "category": "animals",
+    "text": "These are typical Australian animals except one.",
+    "options": [
+      "Platypus",
+      "Dingo",
+      "Echidna",
+      "Sloth"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "animals-5",
+    "category": "animals",
+    "text": "Representatives of three of these species produce venom of their own. Which is the odd species?",
+    "options": [
+      "Lizards",
+      "Scorpions",
+      "Frogs",
+      "Mosquitos"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "animals-6",
+    "category": "animals",
+    "text": "Three of these species shed their skin. Which one does not?",
+    "options": [
+      "Penguins",
+      "Snakes",
+      "Insects",
+      "Crustaceans"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "brain-teasers-1",
+    "category": "brain-teasers",
+    "text": "Which of these is true about the sleep of zebras?",
+    "options": [
+      "All of these",
+      "They sleep standing up.",
+      "They would fall asleep every 5 to 6 hours.",
+      "They need more than 12 hours of sleep a day."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "brain-teasers-2",
+    "category": "brain-teasers",
+    "text": "A farmer had 12 sheep and 3 cows. All of the animals except 9 sheep died. How many animals did he have left in his farm?",
+    "options": [
+      "5 cows and 1 sheep",
+      "9 sheep",
+      "2 cows",
+      "none"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "brain-teasers-3",
+    "category": "brain-teasers",
+    "text": "I dont speak, I cannot hear, but I always tell the truth.",
+    "options": [
+      "The watch",
+      "Fish",
+      "The Mirror",
+      "Old granny"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "brain-teasers-4",
+    "category": "brain-teasers",
+    "text": "Can a Roman Catholic man from California marry his widows sister who is from Texas?",
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "brain-teasers-5",
+    "category": "brain-teasers",
+    "text": "How does this proverb continue: The squeaking wheel gets ...",
+    "options": [
+      "The rust",
+      "Removed",
+      "The broken",
+      "The grease"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "brain-teasers-6",
+    "category": "brain-teasers",
+    "text": "An old man was looking at a photograph of a young man. Somebody asked him who it was. The mans answer was the following: Brothers and sisters, I have none. But that mans father is my fathers son. Who was in the photograph?",
+    "options": [
+      "His cousin",
+      "His grandfather",
+      "His son",
+      "His nephew"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "celebrities-1",
+    "category": "celebrities",
+    "text": "One of Johnny Depps earliest film roles was as Gator Lerner in what 1986 movie?",
+    "options": [
+      "The Color of Money",
+      "Platoon",
+      "Top Gun",
+      "Aliens"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "celebrities-2",
+    "category": "celebrities",
+    "text": "Which of these Tim Burton films, starring Johnny Depp, came first?",
+    "options": [
+      "Charlie and the Chocolate Factory",
+      "Ed Wood",
+      "Sleepy Hollow",
+      "Edward Scissorhands"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "celebrities-3",
+    "category": "celebrities",
+    "text": "This Scottish author, portrayed by Johnny Depp in the movie Finding Neverland, created the fictional character Peter Pan.",
+    "options": [
+      "John Dunne",
+      "George Eliot",
+      "Joseph Grimm",
+      "James Barrie"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "celebrities-4",
+    "category": "celebrities",
+    "text": "In the 2001 movie Blow, Johny Depps role is based on the real life story of his character.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "celebrities-5",
+    "category": "celebrities",
+    "text": "What is the first name of Johnny Depps character in the 2004 film Secret Window?",
+    "options": [
+      "Tom",
+      "Alan",
+      "Lou",
+      "Mort"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "celebrities-6",
+    "category": "celebrities",
+    "text": "Johnny Depp played the role of Inspector Fred Abberline in what 2001 film?",
+    "options": [
+      "From Hell",
+      "Nick of Time",
+      "Chocolat",
+      "The Astronauts Wife"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "entertainment-1",
+    "category": "entertainment",
+    "text": "Greta Garbo was successfully treated for this disease.",
+    "options": [
+      "Tuberculosis",
+      "Breast cancer",
+      "Hepatitis",
+      "Cirrhosis"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "entertainment-2",
+    "category": "entertainment",
+    "text": "In 1952, A.S. Douglas developed the first graphical game to run on a computer. It ran on the EDSAC. What was the name of this game?",
+    "options": [
+      "Go",
+      "Check It",
+      "OXO",
+      "Tennis For Two"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "entertainment-3",
+    "category": "entertainment",
+    "text": "Nolan Bushnell is considered to be the father of the video arcade industry. In 1972 he founded his own game company and together with Ted Dabney and Al Alcorn released the first arcade video game with major success- Pong. What was the name of his company?",
+    "options": [
+      "Nutting Associates",
+      "Nintendo",
+      "Sega",
+      "Atari"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "entertainment-4",
+    "category": "entertainment",
+    "text": "Pong was first installed at a high school.",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "entertainment-5",
+    "category": "entertainment",
+    "text": "In 1972 a company named Waco released the first handheld electronic game. What was its name?",
+    "options": [
+      "Cross",
+      "Tic Tac Toe",
+      "Tetris",
+      "Microvision"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "entertainment-6",
+    "category": "entertainment",
+    "text": "In 1978 Taito released one of the most influential arcade video games. It was called Space Invaders and marked the beginning of the Golden Age of arcade games. What was the thing that the player controlled in Space Invaders?",
+    "options": [
+      "An alien",
+      "An anti-aircraft gun",
+      "A movable laser cannon",
+      "A cowboy"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "for-kids-1",
+    "category": "for-kids",
+    "text": "What is NOT one of Strong Bads favorite bands in the Internet cartoon Homestar Runner?",
+    "options": [
+      "sloshy",
+      "Peter Frampton",
+      "Limozeen",
+      "Taranchula"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "for-kids-2",
+    "category": "for-kids",
+    "text": "Speaking of the famous fairy tale, that girl with the long hair was named which of these plants?",
+    "options": [
+      "Rampion",
+      "Turnip",
+      "Lettuce",
+      "Safflower"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "for-kids-3",
+    "category": "for-kids",
+    "text": "Sleeping Beauty pricked her finger on the part of a spinning wheel that does this.",
+    "options": [
+      "Collects the finished thread",
+      "Powers the wheel",
+      "Twists the fibres into a thread",
+      "Sorts the finished threads"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "for-kids-4",
+    "category": "for-kids",
+    "text": "Why does Cinderella wear a glass slipper?",
+    "options": [
+      "Glass shoes sound like something a princess would wear.",
+      "Vair (fur), was mistaken for verre (glass).",
+      "They were a symbol of her purity.",
+      "Glass shoes were worn by royalty."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "for-kids-5",
+    "category": "for-kids",
+    "text": "The Little Mermaid refused to kill the prince, so she eventually ends up as this.",
+    "options": [
+      "A block-buster animated film.",
+      "Foam on the waves.",
+      "A mermaid again.",
+      "A daughter of the air."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "for-kids-6",
+    "category": "for-kids",
+    "text": "Only one of the following descriptions of the features of Snow White is true. Can you spot it?",
+    "options": [
+      "Hemophiliac lips.",
+      "Rosaceae cheeks.",
+      "Ice crystal eyes.",
+      "Wooden hair."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "general-1",
+    "category": "general",
+    "text": "This drink contains caffeine.",
+    "options": [
+      "Mineral water",
+      "Orange juice",
+      "Coffee",
+      "Beer"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "general-2",
+    "category": "general",
+    "text": "If a TV program is rated G then this is true.",
+    "options": [
+      "It contains moderate violence.",
+      "It contains mild sexual situations.",
+      "It is suitable for all audiences.",
+      "It is suitable for young children."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "general-3",
+    "category": "general",
+    "text": "The theory of relativity was introduced in physics by this man.",
+    "options": [
+      "Galileo Galilei",
+      "Albert Einstein",
+      "Archimedes",
+      "Isaac Newton"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-4",
+    "category": "general",
+    "text": "The symbol for the chemical element iron is this.",
+    "options": [
+      "I",
+      "Fe",
+      "Zn",
+      "Br"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "general-5",
+    "category": "general",
+    "text": "The author of the novel A Portrait of the Artist as a Young Man is this writer.",
+    "options": [
+      "T. S. Eliot",
+      "Samuel Beckett",
+      "William Faulkner",
+      "James Joyce"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "general-6",
+    "category": "general",
+    "text": "The capital of Mongolia is this city.",
+    "options": [
+      "Davao",
+      "Islamabad",
+      "Quezon",
+      "Ulaanbaatar"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "geography-1",
+    "category": "geography",
+    "text": "What is the capital of Afghanistan?",
+    "options": [
+      "Tirana",
+      "Kabul",
+      "Dushanbe",
+      "Tashkent"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "geography-2",
+    "category": "geography",
+    "text": "What is the capital of Australia?",
+    "options": [
+      "Canberra",
+      "Sydney",
+      "Melbourne",
+      "Ottawa"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "geography-3",
+    "category": "geography",
+    "text": "What is the capital of Belgium?",
+    "options": [
+      "Amsterdam",
+      "Luxemburg",
+      "Brussels",
+      "Stockholm"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "geography-4",
+    "category": "geography",
+    "text": "What is the capital of Greece?",
+    "options": [
+      "Ankara",
+      "Athens",
+      "Sofia",
+      "Thessaloniki"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "geography-5",
+    "category": "geography",
+    "text": "What is the capital of Italy?",
+    "options": [
+      "Venice",
+      "Rome",
+      "Naples",
+      "Milan"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "geography-6",
+    "category": "geography",
+    "text": "What is the capital of Israel?",
+    "options": [
+      "Tel Aviv",
+      "Kabul",
+      "Jerusalem",
+      "Islamabad"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "history-1",
+    "category": "history",
+    "text": "In which US state is the active Mount Rainier volcano located?",
+    "options": [
+      "Michigan",
+      "Ohio",
+      "Washington",
+      "New York"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "history-2",
+    "category": "history",
+    "text": "In 1990, this 5000 year old body was found in the Alps. Scientists discovered some tattoos on his leg which indicated that acupuncture was used as far back as the Copper-stone Age.",
+    "options": [
+      "Big Foot",
+      "Sasquatch",
+      "Nessie",
+      "Oetzi"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "history-3",
+    "category": "history",
+    "text": "After unsuccessful talks about oil production and debt repayment, Iraq occupied Kuwait. In January 1991 the US launched an air attack against military targets in Iraq and Kuwait in this operation.",
+    "options": [
+      "Matador",
+      "BOLERO",
+      "Determined Force",
+      "Desert Storm"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "history-4",
+    "category": "history",
+    "text": "It is the process of producing identical copies of a DNA segment asexually. In 1996 the first successful one of an animal was made. The animals name was Dolly. Dolly later died, but Richard Seed announced that he intended try it on humans.",
+    "options": [
+      "Organ Transplant",
+      "Cloning",
+      "Bloodless Surgery",
+      "Laser Surgery"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "history-5",
+    "category": "history",
+    "text": "This kind of music became largely popular in Europe and America in the 1990s. It is a melodic, free form combination between techno and house, having hypnotic qualities. The first distinctive track of this kind was Age Of Love, released in 1990.",
+    "options": [
+      "Electro",
+      "Trance",
+      "Techno",
+      "Dance"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "history-6",
+    "category": "history",
+    "text": "This womans death was arguably the most shocking one of the decade. She died in 1997 in a car crash while evading paparazzi. The woman was taken to a hospital, but the two-hour efforts of surgeons to save her life were unsuccessful.",
+    "options": [
+      "Greta Garbo",
+      "Nancy Marchand",
+      "Madam C. J. Walker",
+      "Princess Diana"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "hobbies-1",
+    "category": "hobbies",
+    "text": "If youve ordered a burn one, take it through the garden, pin a rose on it, what can you expect to be placed in front of you?",
+    "options": [
+      "Hot Dog with Chili and Coleslaw",
+      "Lamb Shish - Kabob",
+      "Hamburger with Lettuce, Tomato and Onion",
+      "Tuna Melt on Rye with Lettuce and Dill Chips"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "hobbies-2",
+    "category": "hobbies",
+    "text": "If the girl next to you orders baled hay, life preserver and java for breakfast, what has she ordered?",
+    "options": [
+      "Cream of wheat , donut and coffee",
+      "Hash browns, omelet, and coffee",
+      "Buckwheat pancakes, danish, and coffee",
+      "Shredded wheat, donut and coffee"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "hobbies-3",
+    "category": "hobbies",
+    "text": "Noahs Boy refers to a fish sandwich.",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "hobbies-4",
+    "category": "hobbies",
+    "text": "Its your first day on the job at your favorite diner! The waitress next to you yells out to the short order cook that she needs two cows, make them cry, and paint em red. What has she requested the short order cook to prepare?",
+    "options": [
+      "Two hamburgers with onions, cover in ketchup",
+      "Two orders of beef liver and onions with ketchup",
+      "Salisbury steak with American sauce.",
+      "Double cheeseburger, no onions, special sauce"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "hobbies-5",
+    "category": "hobbies",
+    "text": "Your friends favorite breakfast is a shingle with shimmy and shake, squeeze one. What does he like to eat for breakfast?",
+    "options": [
+      "French toast and apple juice",
+      "Link sausage,  toast and juice",
+      "Buttered toast with jam and orange juice",
+      "Short stack of pancakes and instant coffee"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "hobbies-6",
+    "category": "hobbies",
+    "text": "A guy orders a drag it through Georgia for his son. What has he ordered?",
+    "options": [
+      "Fried chicken basket",
+      "Chili dog, all the way",
+      "A slice of key lime pie",
+      "Cola with chocolate syrup"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "humanities-1",
+    "category": "humanities",
+    "text": "Which vegetables are considered taboo food in Buddhist tradition?",
+    "options": [
+      "All legumes",
+      "Garlic and onion",
+      "Eggplants and tomatoes",
+      "Cabbage and lettuce"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "humanities-2",
+    "category": "humanities",
+    "text": "Is this the correct usage of the word inferring? By saying that I look good today, are you inferring that I did not look good yesterday?",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "humanities-3",
+    "category": "humanities",
+    "text": "Is this the correct usage of the word continually? Professor Smith gave a speech yesterday. He spoke continually for 3 hours.",
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "humanities-4",
+    "category": "humanities",
+    "text": "Which of these sentences is correct?",
+    "options": [
+      "From hence to eternity, I will search.",
+      "Whence did he come?",
+      "From whence did he come?",
+      "If you build it, thence he will come."
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "humanities-5",
+    "category": "humanities",
+    "text": "Which of these is correct?",
+    "options": [
+      "The capitol building is located in the capitol.",
+      "The capital building is located in the capital.",
+      "The capitol building is located in the capital.",
+      "The capital building is located in the capitol."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "humanities-6",
+    "category": "humanities",
+    "text": "In the following sentence, which word is incorrect? The schools unprincipled principal understands the principle of the argument.",
+    "options": [
+      "principal",
+      "unprincipled",
+      "principle",
+      "None of the words is incorrect; the sentence is correct as is."
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "literature-1",
+    "category": "literature",
+    "text": "What does the word cretin refer to?",
+    "options": [
+      "Cyst on the brain stem",
+      "None of these",
+      "An idiot",
+      "Swelling of the cerebrum caused by spinal fluid"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "literature-2",
+    "category": "literature",
+    "text": "Leaves of Grass",
+    "options": [
+      "Carl Sandberg",
+      "T.S. Eliot",
+      "Robert Frost",
+      "Walt Whitman"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "literature-3",
+    "category": "literature",
+    "text": "At The Mountains of Madness",
+    "options": [
+      "H.P. Lovecraft",
+      "Peter Straub",
+      "Edgar Allan Poe",
+      "C.S. Lewis"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "literature-4",
+    "category": "literature",
+    "text": "Ape and Essance; Eyeless in Gaza; Point Counter Point",
+    "options": [
+      "J.D. Salinger",
+      "Aldous Huxley",
+      "Maya Angelou",
+      "William Butler Yeatts"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "literature-5",
+    "category": "literature",
+    "text": "1984; Animal Farm",
+    "options": [
+      "Herman Hesse",
+      "Rudyard Kipling",
+      "George Orwell",
+      "Aldous Huxley"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "literature-6",
+    "category": "literature",
+    "text": "Return of the Native; Jude the Obscure; Far From the Madding Crowd",
+    "options": [
+      "Thomas Hardy",
+      "William Faulkner",
+      "Rudyard Kipling",
+      "James Dickey"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "movies-1",
+    "category": "movies",
+    "text": "I would rather be a ghost drifting by your side as a condemned soul than enter heaven without you. Because of your love, I will never be a lonely spirit. (2000)",
+    "options": [
+      "Don Juan DeMarco",
+      "Ever After",
+      "Crouching Tiger, Hidden Dragon",
+      "Dracula"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "movies-2",
+    "category": "movies",
+    "text": "There are only four questions of value in life. What is sacred? Of what is the spirit made of? What is worth living for? What is worth dying for? The answer to each is the same. Only love. (1995)",
+    "options": [
+      "When Harry Met Sally",
+      "Don Juan DeMarco",
+      "Cant Hardly Wait",
+      "Ten Things I Hate About You"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "movies-3",
+    "category": "movies",
+    "text": "I have crossed oceans of time to find you. (1992)",
+    "options": [
+      "Moulin Rouge",
+      "Notting Hill",
+      "A Knights Tale",
+      "Dracula"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "movies-4",
+    "category": "movies",
+    "text": "I came here tonight because when you realize you want to spend the rest of your life with somebody, you want the rest of your life to start as soon as possible. (1989)",
+    "options": [
+      "When Harry Met Sally",
+      "Wuthering Heights",
+      "Youve Got Mail",
+      "The Mask of Zorro"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "movies-5",
+    "category": "movies",
+    "text": "Love has given me wings so I must fly. (2001)",
+    "options": [
+      "A Knights Tale",
+      "Phenomenon",
+      "Ever After",
+      "Forget Paris"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "movies-6",
+    "category": "movies",
+    "text": "Love? Above all things I believe in love! Love is like oxygen! Love is a many splendored thing, love lifts us up where we belong, all you need is love! (2001)",
+    "options": [
+      "Hope Floats",
+      "Some Like It Hot",
+      "Casablanca",
+      "Moulin Rouge"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "music-1",
+    "category": "music",
+    "text": "The controversial lyrics of this song by The Rolling Stones include, Its Down to me, the way she talks when shes spoken to",
+    "options": [
+      "Heart of Stone",
+      "Under My Thumb",
+      "Play With Fire",
+      "Its All Over Now"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "music-2",
+    "category": "music",
+    "text": "Mick Jagger sings Baby, baby, theres fever in the funk house now on this song.",
+    "options": [
+      "Tumbling Dice",
+      "Gimme Shelter",
+      "Street Fighting Man",
+      "Jumpin Jack Flash"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "music-3",
+    "category": "music",
+    "text": "Lose Your Dreams and you will lose your mind are lyrics from this 1967 hit by The Rolling Stones.",
+    "options": [
+      "As Tears Go By",
+      "(I Cant Get No) Satisfaction",
+      "Shes A Rainbow",
+      "Ruby Tuesday"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "music-4",
+    "category": "music",
+    "text": "Part of this song by The Rolling Stones goes, We decided that we would have a soda - my favorite flavor, cherry red?",
+    "options": [
+      "Jumpin Jack Flash",
+      "Hot Stuff",
+      "Mothers Little Helper",
+      "You Cant Always Get What You Want"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "music-5",
+    "category": "music",
+    "text": "The lyrics of this song by the Rolling Stones include the phrase Rape, murder!",
+    "options": [
+      "Sympathy for the Devil",
+      "Street Fighting Man",
+      "Harlem Shuffle",
+      "Gimme Shelter"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "music-6",
+    "category": "music",
+    "text": "Jon Bon Jovi, Richie Sambora, Alex John Such, Tico Torres, Dave Bryan",
+    "options": [
+      "Bon Jovi",
+      "Whitesnake",
+      "Cinderella",
+      "Def Leppard"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "people-1",
+    "category": "people",
+    "text": "What music video portrays Kylie Minogue lying amongst many men and women by a poolside?",
+    "options": [
+      "On a Night Like This",
+      "Red Blooded Woman",
+      "Chocolate",
+      "Slow"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "people-2",
+    "category": "people",
+    "text": "Which statesman uttered these words: âThus, by every device from the stick to the carrot, the emaciated Austrian donkey is made to pull the Nazi barrow up an ever-steepening hillâ?",
+    "options": [
+      "Winston Churchill",
+      "Joseph Stalin",
+      "Franklin D. Roosevelt",
+      "Charles DeGaulle"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "people-3",
+    "category": "people",
+    "text": "There is no glory in outstripping donkeysâ was a statement by this Greek Emperor.",
+    "options": [
+      "Romulus Augustus",
+      "Marcus Aurelius",
+      "Tiberius",
+      "Hadrian"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "people-4",
+    "category": "people",
+    "text": "Which modern day comedian annoyed his wife with this saying: âI kept giving her donkey ears.â?",
+    "options": [
+      "Chevy Chase",
+      "Adam Sandler",
+      "Dan Aykroyd",
+      "Ben Stiller"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "people-5",
+    "category": "people",
+    "text": "This Welsh-born English poet said: If a donkey bray at you, dont bray at himâ.",
+    "options": [
+      "George Herbert",
+      "Waldo Williams",
+      "Bertrand Russell",
+      "Dylan Thomas"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "people-6",
+    "category": "people",
+    "text": "âI lived in the US for donkeys years so it has been a journey back in time for me. If you have had personal experience of something, it is always more authentic.â is a quote by this Australian author.",
+    "options": [
+      "Isobelle Carmody",
+      "Kate Morton",
+      "Melina Marchetta",
+      "Colleen McCullough"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "rated-1",
+    "category": "rated",
+    "text": "What year did the sensational movie The Departed first hit the theatres in the United States?",
+    "options": [
+      "2007",
+      "2004",
+      "2006",
+      "2005"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "rated-2",
+    "category": "rated",
+    "text": "What city is the movie The Departed set in?",
+    "options": [
+      "New York",
+      "Boston",
+      "Chicago",
+      "Los Angeles"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "rated-3",
+    "category": "rated",
+    "text": "How does Billy Costigan tell Sullivans girlfriend (the criminal psychiatrist) that he is an informant for the Irish mob?",
+    "options": [
+      "meets her in an alley and divulges the information",
+      "sends her a tape/dvd in the mail",
+      "calls her on the phone",
+      "leaves her a note"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "rated-4",
+    "category": "rated",
+    "text": "Who kills Sgt. Colin Sullivan at the end of the movie The Deprated?",
+    "options": [
+      "Frank Costello",
+      "Billy Costigan",
+      "Capt. George Ellerby",
+      "Staff Sgt. Sean Dignam"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "rated-5",
+    "category": "rated",
+    "text": "The last scene in the movie The Departed shows a rodent crawling on Sullivans balcony railing. The rodent appears after Sullivan was shot in the head. What type of rodent was it?",
+    "options": [
+      "a castoroides",
+      "a mouse",
+      "a capybara",
+      "a rat"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "rated-6",
+    "category": "rated",
+    "text": "What year did the sensational movie Rocky first hit the movie theatres?",
+    "options": [
+      "1975",
+      "1976",
+      "1977",
+      "1978"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "religion-faith-1",
+    "category": "religion-faith",
+    "text": "What Hollywood actor portrayed Casanova in the 2005 movie entitled Casanova, based on the life of the popular adventurer?",
+    "options": [
+      "Johnny Depp",
+      "Antonio Banderas",
+      "Heath Ledger",
+      "Ryan Phillippe"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "religion-faith-2",
+    "category": "religion-faith",
+    "text": "Which of these is NOT a son of Adam and Eve?",
+    "options": [
+      "Enoch",
+      "Cain",
+      "Abel",
+      "Seth"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "religion-faith-3",
+    "category": "religion-faith",
+    "text": "Noah sent these two birds out of the ark to search for land:",
+    "options": [
+      "raven and hawk",
+      "hawk and jay",
+      "raven and dove",
+      "dove and hawk"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "religion-faith-4",
+    "category": "religion-faith",
+    "text": "Jacob had 12 sons. Which of his wives/maids bore the most babies?",
+    "options": [
+      "Zilpah",
+      "Leah",
+      "Rachel",
+      "Bilhah"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "religion-faith-5",
+    "category": "religion-faith",
+    "text": "Which of these animals did the Israelites worship while Moses was on the mountain?",
+    "options": [
+      "bull",
+      "calf",
+      "duck",
+      "ram"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "religion-faith-6",
+    "category": "religion-faith",
+    "text": "Many of King Solomons wise sayings are recorded in Book 10 of Proverbs. Which of these is NOT found there?",
+    "options": [
+      "When you see trouble coming, dont be stupid and walk right into it--be smart and hide.",
+      "Good people are remembered long after they are gone, but the wicked are soon forgotten.",
+      "Children with good sense make their parents happy, but foolish children make them sad.",
+      "You will say the wrong thing if you talk too much--so be sensible and watch what you say."
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "science-technology-1",
+    "category": "science-technology",
+    "text": "Immanuel Kant criticized Emanuel Swedenborg and termed him a âspook hunterâ.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "science-technology-2",
+    "category": "science-technology",
+    "text": "Clouds are made up of these.",
+    "options": [
+      "Carbon atoms",
+      "Water droplets and ice crystals",
+      "Oxygen ions",
+      "Dust mites"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "science-technology-3",
+    "category": "science-technology",
+    "text": "This formation is a conical hill or mountain. It is formed by mantle material being pressed through an opening in the Earths crust.",
+    "options": [
+      "A volcano",
+      "A hill",
+      "An earthquake",
+      "A geyser"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "science-technology-4",
+    "category": "science-technology",
+    "text": "Japan suffers from this event very often. It is the sudden, light or violent movement of the earths surface caused by the release of energy in the earths crust.",
+    "options": [
+      "Volcano",
+      "Earthquake",
+      "Tide",
+      "Tsunami"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "science-technology-5",
+    "category": "science-technology",
+    "text": "It is the only continent that does not have land areas below sea level.",
+    "options": [
+      "Australia",
+      "South America",
+      "Antarctica",
+      "Arctica"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "science-technology-6",
+    "category": "science-technology",
+    "text": "It is the longest river in the world",
+    "options": [
+      "Themes",
+      "The Amazon",
+      "The Nile",
+      "Danube"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-1",
+    "category": "sports",
+    "text": "What science did Aristotle define as âthe knowledge of immaterial beingâ?",
+    "options": [
+      "Psychology",
+      "Logic",
+      "Metaphysics",
+      "Philosophy"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-2",
+    "category": "sports",
+    "text": "Which WWF group does this theme music belong to?",
+    "options": [
+      "Nation of Domination",
+      "D-Generation X",
+      "Legion of Doom",
+      "Hart Foundation"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "sports-3",
+    "category": "sports",
+    "text": "What position is former Major League Baseball player, Rollie Fingers famous for playing?",
+    "options": [
+      "Catcher",
+      "First Base",
+      "Pitcher",
+      "Third Base"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-4",
+    "category": "sports",
+    "text": "What position is former baseball player for the Cincinnati Reds, Johnny Bench famous for playing?",
+    "options": [
+      "Second Base",
+      "Shortstop",
+      "Catcher",
+      "Pitcher"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "sports-5",
+    "category": "sports",
+    "text": "Baltimore Orioles, Cal Ripken Jr. is most known for playing what position?",
+    "options": [
+      "Right Field",
+      "Catcher",
+      "Pitcher",
+      "Shortstop"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "sports-6",
+    "category": "sports",
+    "text": "Steve Garvey is a famous former baseball player, who is known for playing what position?",
+    "options": [
+      "First Base",
+      "Shortstop",
+      "Third Base",
+      "Catcher"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "television-1",
+    "category": "television",
+    "text": "Urban Meyer left the head coach position at the Utah Utes to become head coach of this team.",
+    "options": [
+      "Florida St.",
+      "Bowling Green",
+      "University of Florida",
+      "University of Miami"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "television-2",
+    "category": "television",
+    "text": "Jack Bauer, Nina Myers and George Mason are three of the characters of this TV series.",
+    "options": [
+      "24",
+      "3 South",
+      "60 Minutes",
+      "20/20"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "television-3",
+    "category": "television",
+    "text": "Harry Solomon, Dick Solomon and Dr. Mary Albright.",
+    "options": [
+      "Battlestar Galactica",
+      "3rd Rock from the Sun",
+      "The A-Team",
+      "7th Heaven"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "television-4",
+    "category": "television",
+    "text": "The annoying neighbours, the Ochmoneks are from this TV show.",
+    "options": [
+      "Dawsons Creek",
+      "ALF",
+      "Beverly Hills 90210",
+      "All My Children"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "television-5",
+    "category": "television",
+    "text": "One of these characters is not from Baywatch.",
+    "options": [
+      "Hobie Buchannon",
+      "Jill Riley",
+      "Kelly Taylor",
+      "Craig Pomeroy"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "television-6",
+    "category": "television",
+    "text": "Gilbert (Gil) Arthur Grissom is the night shift team supervisor from this TV show.",
+    "options": [
+      "The City",
+      "CSI: Crime Scene Investigation",
+      "CSI: New York",
+      "CSI: Miami"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "video-games-1",
+    "category": "video-games",
+    "text": "In what fictional city is the TV show Futurama set?",
+    "options": [
+      "New Chicago",
+      "New New York",
+      "New San Francisco",
+      "None of these"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "video-games-2",
+    "category": "video-games",
+    "text": "What is the lowest ranking species in the Covenant hierarchy in the Halo series?",
+    "options": [
+      "Drone",
+      "Brute",
+      "Elite",
+      "Grunt"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "video-games-3",
+    "category": "video-games",
+    "text": "Who controls the Flood in the Halo series?",
+    "options": [
+      "Gravemind",
+      "The Prophet of Truth",
+      "The Arbiter",
+      "No one"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "video-games-4",
+    "category": "video-games",
+    "text": "What is a SPARTAN in the Halo series?",
+    "options": [
+      "A Genetically modified super soldier",
+      "A higher ranking soldier than a ODST",
+      "Troopers that went through military training at the age of five",
+      "All of these"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "video-games-5",
+    "category": "video-games",
+    "text": "What species is the Didact in the Halo series?",
+    "options": [
+      "Forerunner",
+      "Precursor",
+      "Promethean",
+      "Yamne"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "video-games-6",
+    "category": "video-games",
+    "text": "In the Halo series, Zealots use Energy Swords.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": "world-1",
+    "category": "world",
+    "text": "LFD2 was banned in Australia.",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "world-2",
+    "category": "world",
+    "text": "One of the remnants of this states former status as a possession of France is the fact that it was named after a French king.",
+    "options": [
+      "Oklahoma",
+      "Florida",
+      "Louisiana",
+      "Georgia"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "world-3",
+    "category": "world",
+    "text": "No state has as many different species of mammals as this one. The average square mile of land contains 1.4 elk, 1.4 pronghorn antelope, and 3.3 deer.",
+    "options": [
+      "Nebraska",
+      "Nevada",
+      "Colorado",
+      "Montana"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": "world-4",
+    "category": "world",
+    "text": "Arizona became the 48th state on February 14, 1912.",
+    "options": [
+      "False",
+      "True"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": "world-5",
+    "category": "world",
+    "text": "The largest lake in this state is Lake Okeechobee. The state is also home to one of the two naturally round lakes in the world.",
+    "options": [
+      "Hawaii",
+      "Tennessee",
+      "Florida",
+      "Alabama"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": "world-6",
+    "category": "world",
+    "text": "One of the following pairs (state - its capital) is wrong.",
+    "options": [
+      "Kentucky - Frankfort",
+      "Kansas - Topeka",
+      "Maine - Augusta",
+      "North Dakota - Fargo"
+    ],
+    "correctIndex": 3
+  }
+]

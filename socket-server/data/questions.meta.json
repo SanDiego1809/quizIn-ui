@@ -1,40 +1,41 @@
 {
   "source": "https://github.com/uberspot/OpenTriviaQA",
   "license": "CC BY-SA 4.0",
-  "importSource": "C:\\Projects\\Projects\\quizIn-ui\\socket-server\\data\\trivia\\categories",
-  "importedAt": "2026-10-04T16:10:00.855Z",
-  "totalQuestions": 46583,
+  "importSource": "C:\\Projects\\Projects\\quizIn-ui\\socket-server\\data\\trivia\\en\\categories",
+  "lang": "en",
+  "importedAt": "2026-12-04T13:46:43.103Z",
+  "totalQuestions": 46553,
   "categories": {
     "animals": {
       "count": 1364,
-      "skipped": 2
+      "skipped": 0
     },
     "brain-teasers": {
       "count": 203,
-      "skipped": 4
+      "skipped": 0
     },
     "celebrities": {
-      "count": 3190,
-      "skipped": 6
+      "count": 3189,
+      "skipped": 0
     },
     "entertainment": {
-      "count": 280,
+      "count": 279,
       "skipped": 0
     },
     "for-kids": {
       "count": 756,
-      "skipped": 3
+      "skipped": 0
     },
     "general": {
-      "count": 3287,
-      "skipped": 3
+      "count": 3279,
+      "skipped": 0
     },
     "geography": {
-      "count": 842,
+      "count": 841,
       "skipped": 0
     },
     "history": {
-      "count": 1645,
+      "count": 1644,
       "skipped": 0
     },
     "hobbies": {
@@ -42,52 +43,52 @@
       "skipped": 0
     },
     "humanities": {
-      "count": 1096,
-      "skipped": 1
+      "count": 1095,
+      "skipped": 0
     },
     "literature": {
-      "count": 1282,
-      "skipped": 6
+      "count": 1280,
+      "skipped": 0
     },
     "movies": {
-      "count": 4311,
-      "skipped": 2
+      "count": 4308,
+      "skipped": 0
     },
     "music": {
-      "count": 5526,
-      "skipped": 53
+      "count": 5523,
+      "skipped": 0
     },
     "people": {
-      "count": 2740,
-      "skipped": 3
+      "count": 2738,
+      "skipped": 0
     },
     "rated": {
-      "count": 2171,
-      "skipped": 14
+      "count": 2169,
+      "skipped": 0
     },
     "religion-faith": {
       "count": 637,
-      "skipped": 1
+      "skipped": 0
     },
     "science-technology": {
-      "count": 2485,
-      "skipped": 1
+      "count": 2484,
+      "skipped": 0
     },
     "sports": {
       "count": 2840,
       "skipped": 0
     },
     "television": {
-      "count": 5228,
-      "skipped": 2
+      "count": 5226,
+      "skipped": 0
     },
     "video-games": {
       "count": 598,
-      "skipped": 1
+      "skipped": 0
     },
     "world": {
-      "count": 4860,
-      "skipped": 15
+      "count": 4858,
+      "skipped": 0
     }
   }
 }

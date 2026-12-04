@@ -1,4 +1,3 @@
-const QUESTION_BANK = require("../../data/questions.json");
 const { shuffle } = require("../../lib/utils");
 const { clearRoomTimer } = require("../../lib/timers");
 const { isKnownCategory } = require("../../lib/classicCategories");
@@ -14,6 +13,10 @@ const {
   buildFinalResult,
 } = require("../../lib/teams");
 const { getCommunityDifficulty } = require("../../lib/questionFeedback");
+const {
+  getClassicQuestionBank,
+  normalizeQuestionLang,
+} = require("../../lib/classicQuestionBank");
 
 const SPEED_POINTS = [10, 8, 7, 5];
 const FLAT_POINTS = 10;
@@ -73,7 +76,6 @@ function sanitizeSettings(input = {}, defaults, options = {}) {
     ? PREMIUM_CLASSIC_MAX_QUESTIONS
     : FREE_CLASSIC_MAX_QUESTIONS;
 
-  const freeDifficulty = defaults.difficulty || "all";
   const freeScoring = defaults.scoringMode || "speed";
   const freePulpit = defaults.pulpitKit || "gold";
 
@@ -94,9 +96,8 @@ function sanitizeSettings(input = {}, defaults, options = {}) {
     category: premium
       ? sanitizeCategories(input.category ?? defaults.category)
       : [],
-    difficulty: premium
-      ? sanitizeEnum(input.difficulty, DIFFICULTIES, freeDifficulty)
-      : freeDifficulty,
+    // Lobby difficulty filter hidden until the bank has author tags / enough votes.
+    difficulty: "all",
     scoringMode: premium
       ? sanitizeEnum(input.scoringMode, SCORING_MODES, freeScoring)
       : freeScoring,
@@ -112,6 +113,9 @@ function sanitizeSettings(input = {}, defaults, options = {}) {
     audioPack: premium
       ? Boolean(input.audioPack ?? defaults.audioPack ?? false)
       : false,
+    questionLang: normalizeQuestionLang(
+      input.questionLang ?? defaults.questionLang ?? "en"
+    ),
   };
 }
 
@@ -160,7 +164,7 @@ function pickQuestions(
   count,
   categories = [],
   difficulty = "all",
-  bank = QUESTION_BANK
+  bank = getClassicQuestionBank("en")
 ) {
   const selected = Array.isArray(categories)
     ? categories.filter((id) => isKnownCategory(id))
@@ -407,7 +411,12 @@ function validateStart(room) {
 function beginGame(room, startOptions = {}) {
   clearRoomTimer(room);
   const state = room.state;
-  const bank = startOptions.questionBank || QUESTION_BANK;
+  if (startOptions.questionLang) {
+    room.settings.questionLang = normalizeQuestionLang(startOptions.questionLang);
+  }
+  const bank =
+    startOptions.questionBank ||
+    getClassicQuestionBank(room.settings.questionLang);
   const questions = pickQuestions(
     room.settings.questionsPerGame,
     room.settings.category,
@@ -540,5 +549,4 @@ module.exports = {
   advanceQuestion,
   scheduleQuestionTimer,
   pickQuestions,
-  QUESTION_BANK,
 };
