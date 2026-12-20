@@ -1,7 +1,7 @@
 import QuestionReportsClient from "./QuestionReportsClient";
 
 export const metadata = {
-  title: "Question reports — QuizIn Admin",
+  title: "Question reports — SandiParty Admin",
   robots: { index: false, follow: false },
 };
 

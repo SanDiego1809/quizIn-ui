@@ -13,14 +13,27 @@ function questionForClient(country, settings = {}) {
           : "countries")
   ).toLowerCase();
 
-  const question = {
-    id: country.id,
-    countryCode: country.countryCode,
-    countryName: country.countryName,
-    variant,
-  };
-  if (variant === "capitals") {
+  const reveal = Boolean(settings.revealAnswer);
+  const question = { variant };
+
+  // During play, send only the prompt. The country code is the answer,
+  // except in flag mode where the flag image itself is the prompt.
+  if (reveal) {
+    question.id = country.id;
+    question.countryCode = country.countryCode;
+    question.countryName = country.countryName;
+    if (variant === "capitals") {
+      question.capitalName = country.capitalName || null;
+    }
+    return question;
+  }
+
+  if (variant === "flags") {
+    question.countryCode = country.countryCode;
+  } else if (variant === "capitals") {
     question.capitalName = country.capitalName || null;
+  } else {
+    question.countryName = country.countryName;
   }
   return question;
 }
@@ -71,7 +84,12 @@ function buildPayload(room, playerId) {
     yourTeamId,
     currentQuestionIndex: inPlay ? state.currentQuestionIndex : null,
     totalQuestions: state.countries.length || room.settings.questionsPerGame,
-    question: inPlay ? questionForClient(country, room.settings) : null,
+    question: inPlay
+      ? questionForClient(country, {
+          ...room.settings,
+          revealAnswer: room.phase === "reveal",
+        })
+      : null,
     hasAnswered: inPlay ? yourAnswer !== null : false,
     yourGuess: inPlay ? yourGuess : null,
     yourGuessKind: room.phase === "reveal" ? yourGuessKind : null,

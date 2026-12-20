@@ -60,7 +60,7 @@ if (SOCKET_IDLE_MS > 0) {
 }
 
 server.listen(PORT, HOST, () => {
-  console.log(`QuizIn socket server listening on http://${HOST}:${PORT}`);
+  console.log(`SandiParty socket server listening on http://${HOST}:${PORT}`);
   if (SOCKET_IDLE_MS > 0) {
     console.log(`Idle disconnect after ${SOCKET_IDLE_MS}ms (QUIZIN_SOCKET_IDLE_MS=0 to disable)`);
   }

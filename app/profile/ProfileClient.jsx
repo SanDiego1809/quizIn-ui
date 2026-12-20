@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Show, SignInButton } from "@clerk/nextjs";
 import { useLang } from "@/components/site/LangProvider";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import { DEFAULT_VICTORY_ANIMATION } from "@/lib/quiz/animations";
 import {
   DEFAULT_SKIN,
@@ -352,6 +353,29 @@ function ProfilePanel() {
           </ul>
         )}
       </section>
+
+      <section className={classes.panel}>
+        <button
+          type="button"
+          className={classes.secondary}
+          disabled={billingBusy}
+          onClick={async () => {
+            if (!window.confirm(t.deleteConfirm)) return;
+            setBillingBusy(true);
+            try {
+              const res = await fetch("/api/me", { method: "DELETE" });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(data.error || t.deleteError);
+              window.location.href = "/";
+            } catch (err) {
+              setBillingMessage(err?.message || t.deleteError);
+              setBillingBusy(false);
+            }
+          }}
+        >
+          {billingBusy ? t.deleteBusy : t.deleteAccount}
+        </button>
+      </section>
     </div>
   );
 }
@@ -365,7 +389,7 @@ export default function ProfileClient() {
     return (
       <main className={classes.main}>
         <p className={classes.hint}>{t.authNotConfigured}</p>
-        <Link href={`/?lang=${lang}`} className={classes.back}>
+        <Link href={localizedPath("/", lang)} className={classes.back}>
           {t.backHome}
         </Link>
       </main>
@@ -388,7 +412,7 @@ export default function ProfileClient() {
       <Show when="signed-in">
         <ProfilePanel />
       </Show>
-      <Link href={`/?lang=${lang}`} className={classes.back}>
+      <Link href={localizedPath("/", lang)} className={classes.back}>
         {t.backHome}
       </Link>
     </main>

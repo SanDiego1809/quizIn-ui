@@ -530,6 +530,14 @@ function submitAnswer(room, playerId, countryCode, ctx) {
   return { ok: true };
 }
 
+function onPlayerLeft(room, _removed, ctx) {
+  if (!room || room.phase !== "playing") return;
+  if (!allActivePlayersAnswered(room, room.state)) return;
+  clearRoomTimer(room);
+  room.phaseDeadline = null;
+  advanceQuestion(room.code, ctx);
+}
+
 function reset(room) {
   clearRoomTimer(room);
   room.phase = "lobby";
@@ -544,6 +552,7 @@ module.exports = {
   start,
   handleAction,
   reset,
+  onPlayerLeft,
   findCountryByCode,
   advanceQuestion,
   scheduleQuestionTimer,

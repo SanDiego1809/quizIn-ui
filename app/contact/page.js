@@ -5,17 +5,24 @@ import { CONTACT, getLocalizedCredits } from "@/lib/site/credits";
 import { organizationJsonLd, webPageJsonLd } from "@/lib/site/jsonLd";
 import { createPageMetadata } from "@/lib/site/metadata";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import classes from "./page.module.css";
 
 const PAGE_DESCRIPTION =
-  "Contact QuizIn for feedback and support. Credits for open-source libraries, assets, and tutorials used to build this multiplayer quiz.";
+  "Contact SandiParty for feedback and support. Credits for open-source libraries, assets, and tutorials used to build this multiplayer quiz.";
 
-export const metadata = createPageMetadata({
-  title: "Contact & credits",
-  description: PAGE_DESCRIPTION,
-  path: "/contact",
-  keywords: ["QuizIn contact", "quiz app credits", "open source libraries"],
-});
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const lang = params?.lang || "en";
+  const t = getTranslations(lang).contact ?? {};
+  return createPageMetadata({
+    title: t.pageTitle ?? "Contact & credits",
+    description: t.pageDescription ?? PAGE_DESCRIPTION,
+    path: "/contact",
+    keywords: ["SandiParty contact", "quiz app credits", "open source libraries"],
+    lang,
+  });
+}
 
 function CreditList({ items }) {
   return (
@@ -56,6 +63,7 @@ export default async function ContactPage({ searchParams }) {
       title: t.pageTitle,
       description: t.pageDescription,
       path: "/contact",
+      lang,
     }),
     organizationJsonLd(),
   ];
@@ -82,7 +90,7 @@ export default async function ContactPage({ searchParams }) {
             <a href={`mailto:${CONTACT.email}`} className={classes.contactLink}>
               {CONTACT.email}
             </a>
-            <Link href={`/play?lang=${lang}`} className={classes.contactLink}>
+            <Link href={localizedPath("/play", lang)} className={classes.contactLink}>
               {t.play}
             </Link>
           </div>
@@ -131,7 +139,7 @@ export default async function ContactPage({ searchParams }) {
           )}
         </section>
 
-        <Link href={`/?lang=${lang}`} className={classes.backLink}>
+        <Link href={localizedPath("/", lang)} className={classes.backLink}>
           {t.backHome}
         </Link>
       </main>

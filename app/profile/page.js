@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import ProfileClient from "./ProfileClient";
 
 export const metadata = {
-  title: "Profile — QuizIn",
+  title: "Profile — SandiParty",
   robots: { index: false, follow: false },
 };
 

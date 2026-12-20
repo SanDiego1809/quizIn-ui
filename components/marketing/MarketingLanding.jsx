@@ -9,6 +9,7 @@ import classes from "./MarketingLanding.module.css";
 
 import { getTranslations } from "@/lib/i18n";
 import { getLandingPageLocalized } from "@/lib/site/landingPages";
+import { localizedPath } from "@/lib/site/localePath";
 
 export default function MarketingLanding({ slug, lang = "en" }) {
   const page = getLandingPageLocalized(slug, lang) || getLandingPage(slug);
@@ -19,6 +20,7 @@ export default function MarketingLanding({ slug, lang = "en" }) {
       title: page.title,
       description: page.description,
       path: `/${slug}`,
+      lang,
     }),
     organizationJsonLd(),
   ];
@@ -29,9 +31,7 @@ export default function MarketingLanding({ slug, lang = "en" }) {
   const description = page.description;
   const bullets = page.bullets;
   const howItWorks = page.howItWorks;
-  const playHref = page.playHref.includes("?")
-    ? `${page.playHref}&lang=${lang}`
-    : `${page.playHref}?lang=${lang}`;
+  const playHref = localizedPath(page.playHref, lang);
 
   return (
     <>
@@ -75,13 +75,14 @@ export default function MarketingLanding({ slug, lang = "en" }) {
 
         <nav className={classes.related} aria-label={t.relatedNav}>
           <span className={classes.relatedLabel}>{t.explore}</span>
-          <Link href={`/multiplayer-quiz?lang=${lang}`}>{t.relatedMultiplayer}</Link>
-          <Link href={`/classic-quiz?lang=${lang}`}>{t.relatedClassic}</Link>
-          <Link href={`/geography-quiz?lang=${lang}`}>{t.relatedGeography}</Link>
-          <Link href={`/contact?lang=${lang}`}>{t.relatedContact}</Link>
+          <Link href={localizedPath("/multiplayer-quiz", lang)}>{t.relatedMultiplayer}</Link>
+          <Link href={localizedPath("/classic-quiz", lang)}>{t.relatedClassic}</Link>
+          <Link href={localizedPath("/geography-quiz", lang)}>{t.relatedGeography}</Link>
+          <Link href={localizedPath("/undercover-quiz", lang)}>{t.relatedUndercover}</Link>
+          <Link href={localizedPath("/contact", lang)}>{t.relatedContact}</Link>
         </nav>
 
-        <Link href={`/?lang=${lang}`} className={classes.backLink}>
+        <Link href={localizedPath("/", lang)} className={classes.backLink}>
           {t.backHome}
         </Link>
       </main>

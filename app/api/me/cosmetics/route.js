@@ -73,46 +73,85 @@ export async function POST(request) {
     );
   }
 
-  const profile = await ensureUserProfile(userId);
-  const unlocked = normalizeUnlocked(profile.unlockedCosmetics);
-  if (unlocked.includes(entry.catalogId)) {
-    return Response.json({
-      profile: serializeProfile(profile),
-      alreadyOwned: true,
+  await ensureUserProfile(userId);
+
+  try {
+    const updated = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "UserProfile" WHERE "clerkUserId" = ${userId} FOR UPDATE`;
+      const profile = await tx.userProfile.findUnique({
+        where: { clerkUserId: userId },
+      });
+      if (!profile) {
+        const error = new Error("Profile not found.");
+        error.status = 404;
+        throw error;
+      }
+      const unlocked = normalizeUnlocked(profile.unlockedCosmetics);
+      if (unlocked.includes(entry.catalogId)) {
+        return { profile, alreadyOwned: true };
+      }
+      if (profile.plan === "premium" && !entry.earnOnly) {
+        const error = new Error("Premium already includes this cosmetic.");
+        error.status = 400;
+        error.code = "PREMIUM_INCLUDES";
+        throw error;
+      }
+      if (profile.credits < entry.creditCost) {
+        const error = new Error(
+          `Need ${entry.creditCost} credits (you have ${profile.credits}).`
+        );
+        error.status = 402;
+        error.code = "INSUFFICIENT_CREDITS";
+        throw error;
+      }
+
+      const spent = await tx.userProfile.updateMany({
+        where: {
+          clerkUserId: userId,
+          credits: { gte: entry.creditCost },
+        },
+        data: { credits: { decrement: entry.creditCost } },
+      });
+      if (spent.count !== 1) {
+        const error = new Error("Not enough credits.");
+        error.status = 402;
+        error.code = "INSUFFICIENT_CREDITS";
+        throw error;
+      }
+
+      const next = await tx.userProfile.findUnique({
+        where: { clerkUserId: userId },
+      });
+      const nextUnlocked = normalizeUnlocked(next.unlockedCosmetics);
+      if (nextUnlocked.includes(entry.catalogId)) {
+        await tx.userProfile.update({
+          where: { clerkUserId: userId },
+          data: { credits: { increment: entry.creditCost } },
+        });
+        return { profile: next, alreadyOwned: true };
+      }
+
+      const saved = await tx.userProfile.update({
+        where: { clerkUserId: userId },
+        data: { unlockedCosmetics: [...nextUnlocked, entry.catalogId] },
+      });
+      return { profile: saved, alreadyOwned: false };
     });
-  }
 
-  // Premium includes non–earn-only cosmetics; earn-only (Gold) still needs credits.
-  if (profile.plan === "premium" && !entry.earnOnly) {
+    if (updated.alreadyOwned) {
+      return Response.json({
+        profile: serializeProfile(updated.profile),
+        alreadyOwned: true,
+      });
+    }
+    return Response.json({
+      profile: serializeProfile(updated.profile),
+      unlocked: entry,
+    });
+  } catch (err) {
     return Response.json(
-      {
-        error: "Premium already includes this cosmetic.",
-        code: "PREMIUM_INCLUDES",
-      },
-      { status: 400 }
+      { error: err?.message || "Could not unlock cosmetic.", code: err?.code },
+      { status: err?.status || 500 }
     );
   }
-
-  if (profile.credits < entry.creditCost) {
-    return Response.json(
-      {
-        error: `Need ${entry.creditCost} credits (you have ${profile.credits}).`,
-        code: "INSUFFICIENT_CREDITS",
-      },
-      { status: 402 }
-    );
-  }
-
-  const updated = await prisma.userProfile.update({
-    where: { clerkUserId: userId },
-    data: {
-      credits: { decrement: entry.creditCost },
-      unlockedCosmetics: [...unlocked, entry.catalogId],
-    },
-  });
-
-  return Response.json({
-    profile: serializeProfile(updated),
-    unlocked: entry,
-  });
 }

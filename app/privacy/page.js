@@ -7,11 +7,12 @@ export async function generateMetadata({ searchParams }) {
   const lang = params?.lang || "en";
   const t = getTranslations(lang).privacy ?? {};
   return createPageMetadata({
-    title: t.pageTitle ?? "Privacy Policy — QuizIn",
+    title: t.pageTitle ?? "Privacy Policy — SandiParty",
     description:
       t.pageDescription ??
-      "Privacy policy for QuizIn: what data we collect, how we use it, and how to contact us.",
+      "Privacy policy for SandiParty: what data we collect, how we use it, and how to contact us.",
     path: "/privacy",
+    lang,
   });
 }
 

@@ -87,6 +87,7 @@ function buildRoomPayload(room, playerId) {
         plan,
         skinKey,
         teamKey,
+        socketId,
       }) => ({
         id,
         name,
@@ -96,6 +97,7 @@ function buildRoomPayload(room, playerId) {
         plan: plan === "premium" ? "premium" : "free",
         skinKey: skinKey || "default",
         teamKey: teamKey === "blue" || teamKey === "red" ? teamKey : null,
+        connected: Boolean(socketId),
       })
     ),
     hostId: room.hostId,
@@ -107,6 +109,7 @@ function buildRoomPayload(room, playerId) {
     seatInfo,
     settings: room.settings,
     yourPlayerId: playerId,
+    reconnectToken: you?.reconnectToken || null,
     phaseDeadline: room.phaseDeadline,
     ...modePayload,
   };

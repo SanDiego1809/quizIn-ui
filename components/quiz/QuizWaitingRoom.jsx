@@ -15,6 +15,7 @@ import geographyModePickerTheme from "@/components/quiz/modePickerThemes/geograp
 import classicModePickerTheme from "@/components/quiz/modePickerThemes/classic";
 import ContestantRow from "@/components/quiz/modes/classic/ContestantRow";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import {
   resolveAvailableModes,
   resolveRoomMode,
@@ -219,7 +220,7 @@ export default function QuizWaitingRoom({
           {seats.count >= seats.max && seats.max < seats.hardCap ? (
             <>
               {" "}
-              <Link href={`/profile?lang=${lang}`} className={classes.seatLink}>
+              <Link href={localizedPath("/profile", lang)} className={classes.seatLink}>
                 {t.needPremiumSeat ?? "Need another Premium for a larger room"}
               </Link>
             </>

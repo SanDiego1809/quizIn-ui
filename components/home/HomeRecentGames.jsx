@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useClerkSession } from "@/components/auth/ClerkSessionProvider";
 import { useLang } from "@/components/site/LangProvider";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import classes from "./HomePage.module.css";
 
 function formatPlayedAt(value, lang) {
@@ -58,19 +59,21 @@ export default function HomeRecentGames() {
         <h2 id="home-recent" className={classes.sectionTitle}>
           {t.recentHeading}
         </h2>
-        <Link href={`/profile?lang=${lang}`} className={classes.sectionLink}>
+        <Link href={localizedPath("/profile", lang)} className={classes.sectionLink}>
           {t.recentSeeProfile}
         </Link>
       </div>
       <ul className={classes.recentList}>
         {items.map((row) => {
           const modeLabel = modes?.[row.mode]?.name || row.mode;
-          const playHref =
+          const playHref = localizedPath(
             row.mode === "geography"
-              ? `/play?mode=geography&lang=${lang}`
+              ? "/play?mode=geography"
               : row.mode === "undercover"
-                ? `/play?mode=undercover&lang=${lang}`
-                : `/play?mode=classic&lang=${lang}`;
+                ? "/play?mode=undercover"
+                : "/play?mode=classic",
+            lang
+          );
           return (
             <li key={row.id}>
               <Link href={playHref} className={classes.recentItem}>

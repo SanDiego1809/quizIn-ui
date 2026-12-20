@@ -293,11 +293,8 @@ function scheduleClueTurn(room, ctx) {
   const activeId = getCurrentCluePlayerId(state);
   if (!activeId) return;
   state.sfxEvent = { id: "your_turn", at: Date.now() };
-  const seconds = room.settings.clueTimeSeconds;
-  if (seconds <= 0) {
-    room.phaseDeadline = null;
-    return;
-  }
+  const configuredClue = room.settings.clueTimeSeconds;
+  const seconds = configuredClue > 0 ? configuredClue : 120;
   const roomCode = room.code;
   room.phaseDeadline = Date.now() + seconds * 1000;
   room.phaseTimeoutId = setTimeout(() => {
@@ -321,8 +318,8 @@ function startVotePhase(room, ctx) {
   state.votes = {};
   room.phaseDeadline = null;
 
-  const seconds = room.settings.voteTimeSeconds;
-  if (seconds <= 0) return;
+  const configuredVote = room.settings.voteTimeSeconds;
+  const seconds = configuredVote > 0 ? configuredVote : 120;
 
   const roomCode = room.code;
   room.phaseDeadline = Date.now() + seconds * 1000;
@@ -1209,7 +1206,29 @@ function handleAction(room, action, ctx) {
   return { ok: false, message: `Unknown action: ${type}` };
 }
 
+function onPlayerLeft(room, _removed, ctx) {
+  if (!room || room.phase !== "playing") return;
+  const state = room.state;
+  if (state?.subPhase === "clue") {
+    const currentId = getCurrentCluePlayerId(state);
+    const stillHere = room.players.some(
+      (player) => player.id === currentId && player.socketId
+    );
+    if (!stillHere) advanceClueTurn(room, ctx);
+    return;
+  }
+  if (state?.subPhase === "vote") {
+    const alive = getAlivePlayers(room);
+    if (alive.length && alive.every((player) => Boolean(state.votes[player.id]))) {
+      clearRoomTimer(room);
+      room.phaseDeadline = null;
+      finalizeVote(room, ctx);
+    }
+  }
+}
+
 module.exports = {
+  onPlayerLeft,
   createInitialState,
   sanitizeSettings,
   validateStart,

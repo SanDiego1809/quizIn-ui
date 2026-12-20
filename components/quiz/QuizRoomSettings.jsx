@@ -8,6 +8,7 @@ import {
 } from "@/lib/quiz/modes/registry";
 import classes from "./QuizRoomSettings.module.css";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import { CONTINENT_OPTIONS } from "@/lib/quiz/continents";
 import NumberStepper from "@/components/stepper/NumberStepper";
 import ExpandableMultiSelect from "@/components/ui/ExpandableMultiSelect";
@@ -413,7 +414,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
           <p className={classes.premiumHint}>
             {t.premiumHostHint ??
               "Premium host unlocks continent filters, map modifiers, lives, and longer games."}{" "}
-            <Link href={`/profile?lang=${lang}`} className={classes.premiumLink}>
+            <Link href={localizedPath("/profile", lang)} className={classes.premiumLink}>
               {t.upgradeLink ?? "Upgrade"}
             </Link>
           </p>
@@ -564,7 +565,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
           <p className={classes.premiumHint}>
             {t.premiumClassicHint ??
               "Premium host unlocks scoring rules, buzzer race, host pacing, pulpit styles, sound effects, categories, and longer games."}{" "}
-            <Link href={`/profile?lang=${lang}`} className={classes.premiumLink}>
+            <Link href={localizedPath("/profile", lang)} className={classes.premiumLink}>
               {t.upgradeLink ?? "Upgrade"}
             </Link>
           </p>
@@ -763,7 +764,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
           <p className={classes.premiumHint}>
             {t.premiumUndercoverHint ??
               "Premium host unlocks Fool, Detective, blank rounds, speed resolve, sound effects, and up to 10 rounds."}{" "}
-            <Link href={`/profile?lang=${lang}`} className={classes.premiumLink}>
+            <Link href={localizedPath("/profile", lang)} className={classes.premiumLink}>
               {t.upgradeLink ?? "Upgrade"}
             </Link>
           </p>
@@ -790,7 +791,7 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
         <p className={classes.premiumHint}>
           {t.premiumHostHint ??
             "Premium host unlocks category filters and longer games."}{" "}
-          <Link href={`/profile?lang=${lang}`} className={classes.premiumLink}>
+          <Link href={localizedPath("/profile", lang)} className={classes.premiumLink}>
             {t.upgradeLink ?? "Upgrade"}
           </Link>
         </p>

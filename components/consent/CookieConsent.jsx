@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/components/site/LangProvider";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import classes from "./CookieConsent.module.css";
 
-const STORAGE_KEY = "quizin_analytics_consent";
+const STORAGE_KEY = "sandiparty_analytics_consent";
+const LEGACY_STORAGE_KEY = "quizin_analytics_consent";
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 function loadGtag(id) {
@@ -32,7 +34,10 @@ function loadGtag(id) {
 
 function readStoredConsent() {
   try {
-    return localStorage.getItem(STORAGE_KEY);
+    return (
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem(LEGACY_STORAGE_KEY)
+    );
   } catch {
     return null;
   }
@@ -56,6 +61,9 @@ export default function CookieConsent() {
   useEffect(() => {
     setMounted(true);
     setConsent(readStoredConsent());
+    const reopen = () => setConsent(null);
+    window.addEventListener("sandiparty:cookie-settings", reopen);
+    return () => window.removeEventListener("sandiparty:cookie-settings", reopen);
   }, []);
 
   useEffect(() => {
@@ -69,7 +77,7 @@ export default function CookieConsent() {
     setConsent(value);
   }
 
-  if (!mounted || consent === undefined || consent) {
+  if (!GA_ID || !mounted || consent === undefined || consent) {
     return null;
   }
 
@@ -87,7 +95,7 @@ export default function CookieConsent() {
         <div className={classes.body}>
           {t.body ??
             "We use Google Analytics to measure site usage. Accept to enable analytics, or decline to opt out."}{" "}
-          <a href={`/privacy?lang=${lang}`} className={classes.privacy}>
+          <a href={localizedPath("/privacy", lang)} className={classes.privacy}>
             {t.privacy ?? "Privacy"}
           </a>
         </div>

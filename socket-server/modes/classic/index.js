@@ -52,6 +52,17 @@ const SETTINGS_FIELDS = [
     hint: "0 = no timer",
   },
   {
+    key: "difficulty",
+    label: "Difficulty",
+    type: "select",
+    options: [
+      { value: "all", label: "All difficulties" },
+      { value: "easy", label: "Easy" },
+      { value: "medium", label: "Medium" },
+      { value: "hard", label: "Hard" },
+    ],
+  },
+  {
     key: "scoringMode",
     label: "Scoring",
     type: "select",
@@ -125,6 +136,7 @@ const classicMode = {
   start: logic.start,
   handleAction: logic.handleAction,
   reset: logic.reset,
+  onPlayerLeft: logic.onPlayerLeft,
   buildPayload,
 };
 

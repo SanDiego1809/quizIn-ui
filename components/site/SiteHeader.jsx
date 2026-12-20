@@ -3,6 +3,7 @@
 import Link from "next/link";
 import AuthControls from "@/components/auth/AuthControls";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import { SITE_NAME } from "@/lib/site/site";
 import LanguageDropdown from "./LanguageDropdown";
 import { useLang } from "./LangProvider";
@@ -18,17 +19,17 @@ export default function SiteHeader({ overlay = false }) {
     >
       <div className={classes.inner}>
         <Link
-          href={`/?lang=${lang}`}
+          href={localizedPath("/", lang)}
           className={classes.brand}
           aria-label={SITE_NAME}
         >
           {/* Plain img avoids Next/Image sizing quirks with transparent PNGs */}
           <img
-            src="/quizin-logo-dark.png"
+            src="/sandiparty-logo.png"
             alt={SITE_NAME}
             className={classes.brandLogo}
-            width={949}
-            height={429}
+            width={1943}
+            height={481}
             decoding="async"
           />
         </Link>

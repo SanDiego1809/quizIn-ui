@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLang } from "@/components/site/LangProvider";
 import { getHomeFaq } from "@/lib/site/faq";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import classes from "./HomePage.module.css";
 
 const ROTATE_MS = 6000;
@@ -45,7 +46,7 @@ export default function HomeFaqTeaser() {
         <h2 id="home-faq-teaser" className={classes.sectionTitle}>
           {t.faqHeading}
         </h2>
-        <Link href={`/faq?lang=${lang}`} className={classes.sectionLink}>
+        <Link href={localizedPath("/faq", lang)} className={classes.sectionLink}>
           {t.faqSeeAll}
         </Link>
       </div>

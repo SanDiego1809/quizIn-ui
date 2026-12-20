@@ -5,6 +5,7 @@ import Link from "next/link";
 import classes from "./QuizLobby.module.css";
 import Button from "@/components/button/Button";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 
 export default function QuizLobby({
   onCreate,
@@ -112,7 +113,7 @@ export default function QuizLobby({
           : t.avatarGuestDefault ??
             "Guests use the default avatar. Sign in to set a victory emote and skin."}{" "}
         {isSignedIn ? (
-          <Link href={`/profile?lang=${lang}`} className={classes.profileLink}>
+          <Link href={localizedPath("/profile", lang)} className={classes.profileLink}>
             {t.editAvatarProfile ?? "Edit on profile"}
           </Link>
         ) : null}

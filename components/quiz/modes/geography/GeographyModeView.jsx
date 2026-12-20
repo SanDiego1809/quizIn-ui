@@ -15,6 +15,7 @@ export default function GeographyModeView({
   onReset,
   onRematch,
   onAction,
+  onQuestionFeedback,
   onUpdateConfig,
   onPickTeam,
   onCreate,
@@ -78,6 +79,7 @@ export default function GeographyModeView({
           onSubmit={(countryCode) =>
             onAction({ type: "submit_country", countryCode })
           }
+          onQuestionFeedback={onQuestionFeedback}
           lang={lang}
         />
       ) : null}

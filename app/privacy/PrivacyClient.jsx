@@ -5,13 +5,14 @@ import Title from "@/components/title/Title";
 import { useLang } from "@/components/site/LangProvider";
 import { CONTACT } from "@/lib/site/credits";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 
 const EFFECTIVE_DATE = "2026-09-27";
 
 export default function PrivacyClient() {
   const { lang } = useLang();
   const t = getTranslations(lang).privacy ?? {};
-  const contactEmail = CONTACT.email || "quizinmail@gmail.com";
+  const contactEmail = CONTACT.email;
   const sections = Array.isArray(t.sections) ? t.sections : [];
 
   return (
@@ -35,7 +36,7 @@ export default function PrivacyClient() {
 
       <section style={{ marginTop: 18 }}>
         <p style={{ color: "#94a3b8" }}>
-          <Link href={`/contact?lang=${lang}`}>{t.contactCredits}</Link>
+          <Link href={localizedPath("/contact", lang)}>{t.contactCredits}</Link>
         </p>
         <p style={{ color: "#94a3b8", marginTop: 12 }}>{t.note}</p>
         <p style={{ marginTop: 12 }}>

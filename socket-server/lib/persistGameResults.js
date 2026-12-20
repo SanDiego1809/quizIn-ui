@@ -36,10 +36,15 @@ async function persistGameResults(room) {
 
     tasks.push(
       (async () => {
-        const profile = await prisma.userProfile.findUnique({
+        const profile = await prisma.userProfile.upsert({
           where: { clerkUserId },
+          create: {
+            clerkUserId,
+            displayName: String(player?.name || "Player").trim().slice(0, 30) || "Player",
+            unlockedCosmetics: [],
+          },
+          update: {},
         });
-        if (!profile) return;
 
         const ops = [
           prisma.gameResult.create({

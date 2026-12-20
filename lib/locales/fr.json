@@ -7,7 +7,11 @@
     "faq": "FAQ",
     "signIn": "Connexion",
     "signUp": "S'inscrire",
-    "profile": "Profil"
+    "profile": "Profil",
+    "terms": "Conditions",
+    "refund": "Remboursements",
+    "imprint": "Mentions légales",
+    "cookieSettings": "Cookies"
   },
   "profile": {
     "heading": "Votre profil",
@@ -42,6 +46,10 @@
     "signIn": "Connexion",
     "authNotConfigured": "L'authentification n'est pas encore configurée sur ce serveur.",
     "backHome": "← Retour à l'accueil",
+    "deleteAccount": "Supprimer le compte",
+    "deleteConfirm": "Supprimer votre compte SandiParty, le profil, l'historique et les favoris ? Cette action est définitive.",
+    "deleteBusy": "Suppression…",
+    "deleteError": "Impossible de supprimer le compte.",
     "skin": "Skin du personnage",
     "locked": "verrouillé",
     "premiumPerks": "Premium : favoris illimités, +1 place en salle (jusqu'à 8), filtres de catégorie et parties plus longues, skins Mixamo et emotes (Ember, Aurora et Gold uniquement en jouant).",
@@ -96,14 +104,14 @@
     "faqHeading": "Foire aux questions",
     "faqSeeAll": "Tout voir",
     "faqLink": "FAQ",
-    "faqPageTitle": "Foire aux questions — QuizIn",
-    "faqPageDescription": "Réponses sur les salles de quiz multijoueur QuizIn, les modes, le scoring et pour bien démarrer.",
+    "faqPageTitle": "Foire aux questions — SandiParty",
+    "faqPageDescription": "Réponses sur les salles de quiz multijoueur SandiParty, les modes, le scoring et pour bien démarrer.",
     "faqBackHome": "← Retour à l'accueil",
     "multiplayerNote": "utilisent un code simple de 6 lettres — aucune inscription requise.",
     "faq": [
       {
-        "question": "QuizIn est-il gratuit ?",
-        "answer": "Oui. QuizIn est gratuit — créez une salle, invitez vos amis avec un code de 6 lettres et jouez. Aucun compte ni téléchargement requis. Connectez-vous pour le profil, l'historique et Premium."
+        "question": "SandiParty est-il gratuit ?",
+        "answer": "Oui. SandiParty est gratuit — créez une salle, invitez vos amis avec un code de 6 lettres et jouez. Aucun compte ni téléchargement requis. Connectez-vous pour le profil, l'historique et Premium."
       },
       {
         "question": "Combien de joueurs peuvent rejoindre une salle ?",
@@ -115,7 +123,7 @@
       },
       {
         "question": "Dois-je installer quelque chose ?",
-        "answer": "Non. QuizIn fonctionne dans votre navigateur. En développement local le serveur de jeu doit tourner ; en production le site se connecte automatiquement."
+        "answer": "Non. SandiParty fonctionne dans votre navigateur. En développement local le serveur de jeu doit tourner ; en production le site se connecte automatiquement."
       },
       {
         "question": "Comment fonctionne le système de points ?",
@@ -129,16 +137,16 @@
     "github": "Dépôt GitHub",
     "play": "Jouer un quiz",
     "getInTouch": "Nous contacter",
-    "getInTouchBody": "QuizIn est un projet de quiz multijoueur. Pour les bugs, idées de fonctionnalités ou toute autre question, écrivez-nous à {email}.",
+    "getInTouchBody": "SandiParty est un projet de quiz multijoueur. Pour les bugs, idées de fonctionnalités ou toute autre question, écrivez-nous à {email}.",
     "librariesTitle": "Bibliothèques et outils",
     "librariesLead": "Merci aux projets open source qui font tourner ce site.",
     "assetsTitle": "Assets et données",
     "videosTitle": "Tutoriels et vidéos",
-    "videosLead": "Merci aux créateurs dont les guides ont aidé à façonner QuizIn.",
-    "videosEmpty": "Ajoutez vos liens de tutoriels dans lib/site/credits.js sous LEARNING_VIDEOS.",
+    "videosLead": "Merci aux créateurs dont les guides ont aidé à façonner SandiParty.",
+    "videosEmpty": "Aucun lien de tutoriel pour le moment.",
     "backHome": "← Retour à l'accueil",
     "pageTitle": "Contact et crédits",
-    "pageDescription": "Contactez QuizIn pour vos retours et votre support. Crédits des bibliothèques open source, assets et tutoriels utilisés pour ce quiz multijoueur."
+    "pageDescription": "Contactez SandiParty pour vos retours et votre support. Crédits des bibliothèques open source, assets et tutoriels utilisés pour ce quiz multijoueur."
   },
   "credits": {
     "libraries": {
@@ -175,6 +183,10 @@
       "openTriviaQa": {
         "name": "OpenTriviaQA",
         "note": "Banque de questions du quiz classique (CC BY-SA 4.0)"
+      },
+      "undercoverWords": {
+        "name": "Paires de mots Undercover",
+        "note": "Paires de mots utilisées dans Undercover, issues de undercoverword.com"
       },
       "flagcdn": {
         "name": "FlagCDN",
@@ -241,12 +253,12 @@
   "privacy": {
     "heading": "Politique de confidentialité",
     "subtitle": "Confidentialité, cookies et informations légales",
-    "pageTitle": "Politique de confidentialité — QuizIn",
-    "pageDescription": "Politique de confidentialité de QuizIn : données collectées, usage et contact.",
+    "pageTitle": "Politique de confidentialité — SandiParty",
+    "pageDescription": "Politique de confidentialité de SandiParty : données collectées, usage et contact.",
     "effective": "Date d'effet : {date}.",
-    "intro": "Cette politique explique comment QuizIn (« nous » ou « le Service ») collecte, utilise, divulgue et protège les données personnelles lorsque vous utilisez le site et les services associés.",
-    "summary": "Cette page explique comment QuizIn gère les données personnelles.",
-    "note": "Ce texte est un modèle pratique. Ce n'est pas un conseil juridique.",
+    "intro": "Cette politique explique comment SandiParty (« nous » ou « le Service ») collecte, utilise, divulgue et protège les données personnelles lorsque vous utilisez le site et les services associés.",
+    "summary": "Cette page explique comment SandiParty gère les données personnelles.",
+    "note": "Pour une question ou une demande relative à vos données, écrivez à l'adresse ci-dessous. Vous pouvez aussi supprimer votre compte depuis votre profil.",
     "contactCredits": "Contact et crédits",
     "sections": [
       {
@@ -280,7 +292,7 @@
     ]
   },
   "marketing": {
-    "whyPlay": "Pourquoi jouer sur QuizIn",
+    "whyPlay": "Pourquoi jouer sur SandiParty",
     "explore": "Explorer",
     "cta": "Jouer maintenant — gratuit",
     "howItWorks": "Comment ça marche",
@@ -289,9 +301,11 @@
     "relatedMultiplayer": "Quiz multijoueur",
     "relatedClassic": "Trivia classique",
     "relatedGeography": "Quiz carte du monde",
+    "relatedUndercover": "Jeu Undercover",
     "relatedContact": "Contact et crédits"
   },
   "play": {
+    "leaveRoom": "Quitter la salle",
     "joinHeading": "Rejoindre une salle de quiz",
     "newRoomsStart": "Les nouvelles salles démarrent en",
     "modeLockedFromHome": "Configurez la variante et les règles dans la salle d'attente.",
@@ -391,6 +405,15 @@
       "label": "Temps par question (secondes)",
       "hint": "0 = pas de minuterie"
     },
+    "difficulty": {
+      "label": "Difficulté",
+      "options": {
+        "all": "Toutes",
+        "easy": "Facile",
+        "medium": "Moyen",
+        "hard": "Difficile"
+      }
+    },
     "variant": {
       "label": "Format",
       "labelClassic": "Mode équipes",
@@ -463,7 +486,7 @@
         "movies": "Cinéma",
         "music": "Musique",
         "people": "Personnalités",
-        "rated": "Classé",
+        "rated": "Films classés",
         "religion-faith": "Religion et foi",
         "science-technology": "Science et technologie",
         "sports": "Sports",
@@ -865,6 +888,25 @@
         "jeu pays",
         "trivia carte multijoueur"
       ]
+    },
+    "undercover-quiz": {
+      "title": "Jeu Undercover en ligne entre amis",
+      "headline": "Trouvez le joueur undercover",
+      "description": "Jouez à Undercover en ligne. La plupart des joueurs partagent un mot secret, les undercovers ont un mot proche, puis la table donne des indices et vote.",
+      "bullets": [
+        "Un code de salle pour toute la table",
+        "Indices, discussion et votes dans le navigateur",
+        "Paires de mots en anglais, français et espagnol",
+        "Sur ordinateur et mobile"
+      ],
+      "howItWorks": [
+        { "title": "Créer une salle", "body": "Créez une salle, choisissez Undercover, puis partagez le code." },
+        { "title": "Donner un indice", "body": "Chaque joueur décrit son mot sans le dire." },
+        { "title": "Voter", "body": "La table élimine un joueur jusqu'à la victoire des civils ou des undercovers." }
+      ],
+      "playHref": "/play?mode=undercover",
+      "modeLabel": "Undercover",
+      "keywords": ["jeu undercover en ligne", "undercover entre amis", "jeu de mots secret", "undercover multijoueur"]
     }
   },
   "cookies": {
@@ -890,7 +932,7 @@
     "ALREADY_IN_ROOM": "Vous êtes déjà dans cette salle.",
     "PICK_TEAM": "Choisissez Bleue ou Rouge.",
     "CANNOT_START": "Impossible de démarrer la partie pour le moment.",
-    "CONNECTION_FAILED": "Impossible de joindre le serveur de jeu. Dans un second terminal : npm run dev:socket",
+    "CONNECTION_FAILED": "Impossible de joindre le serveur de jeu. Réessayez dans un instant.",
     "DISMISS": "Fermer"
   }
 }

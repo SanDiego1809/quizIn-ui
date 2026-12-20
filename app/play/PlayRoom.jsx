@@ -18,6 +18,7 @@ import {
   formatQuizError,
 } from "@/lib/quiz/formatQuizError";
 import { useQuizRoom } from "@/hooks/useQuizRoom";
+import { localizedPath } from "@/lib/site/localePath";
 import { usePlayerProfile } from "@/hooks/usePlayerProfile";
 import classes from "./page.module.css";
 
@@ -48,6 +49,7 @@ export default function PlayRoom() {
     sendGameAction,
     resetGame,
     rematchGame,
+    leaveRoom,
     sendQuestionFeedback,
     clearError,
   } = useQuizRoom();
@@ -129,6 +131,7 @@ export default function PlayRoom() {
           onReset={resetGame}
           onRematch={rematchGame}
           onAction={sendGameAction}
+          onQuestionFeedback={sendQuestionFeedback}
           onUpdateConfig={updateRoomConfig}
           onPickTeam={pickTeam}
           onCreate={createRoom}
@@ -210,8 +213,14 @@ export default function PlayRoom() {
         />
       )}
 
+      {room ? (
+        <button type="button" className={classes.leaveRoom} onClick={leaveRoom}>
+          {getTranslations(lang).play.leaveRoom ?? "Leave room"}
+        </button>
+      ) : null}
+
       {!hidePlayTitle ? (
-        <Link href={`/?lang=${lang}`} className={classes.backLink}>
+        <Link href={localizedPath("/", lang)} className={classes.backLink}>
           ← Back home
         </Link>
       ) : null}

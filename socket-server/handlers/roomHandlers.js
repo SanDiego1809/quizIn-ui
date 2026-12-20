@@ -1,6 +1,7 @@
 const {
   uniqueRoomCode,
   randomPlayerId,
+  randomReconnectToken,
   sanitizeName,
   normalizeRoomCode,
 } = require("../lib/utils");
@@ -10,6 +11,7 @@ const { sanitizeTeamKey, isTeamsSettings } = require("../lib/teams");
 const {
   bindSocketToPlayer,
   removeSocketFromAllRooms,
+  rejoinPlayer,
   isHostSocket,
   getPlayerIdForSocket,
 } = require("../lib/roomLifecycle");
@@ -85,6 +87,7 @@ function registerRoomHandlers(socket, ctx) {
     room.players[0].skinKey = cosmetics.skinKey;
     room.players[0].victoryAnimation = cosmetics.victoryAnimation;
     room.players[0].teamKey = null;
+    room.players[0].reconnectToken = randomReconnectToken();
     room.settings = getMode(mode).sanitizeSettings(room.settings, {
       premium: access.plan === "premium",
     });
@@ -93,6 +96,25 @@ function registerRoomHandlers(socket, ctx) {
     socket.join(roomCode);
     bindSocketToPlayer(socket, roomCode, playerId);
     emitRoom(roomCode);
+  });
+
+  socket.on("quiz:room_leave", () => {
+    removeSocketFromAllRooms(socket, ctx);
+  });
+
+  socket.on("quiz:room_rejoin", ({ roomCode, playerId, reconnectToken }) => {
+    const code = normalizeRoomCode(roomCode);
+    const result = rejoinPlayer(socket, {
+      rooms,
+      roomCode: code,
+      playerId,
+      reconnectToken,
+    });
+    if (!result.ok) {
+      emitQuizError(socket, result.code);
+      return;
+    }
+    emitRoom(code);
   });
 
   socket.on("quiz:room_join", async ({ roomCode, name }) => {
@@ -146,6 +168,7 @@ function registerRoomHandlers(socket, ctx) {
       plan: access.plan,
       unlockedCosmetics: access.unlockedCosmetics,
       teamKey: null,
+      reconnectToken: randomReconnectToken(),
     });
 
     socket.join(code);

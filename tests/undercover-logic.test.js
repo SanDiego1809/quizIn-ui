@@ -2,6 +2,7 @@ const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
 const undercover = require("../socket-server/modes/undercover");
 const undercoverLogic = require("../socket-server/modes/undercover/logic");
+const { clearRoomTimer } = require("../socket-server/lib/timers");
 
 describe("undercover mode logic", () => {
   it("sanitizes wordLang to en/fr/es", () => {
@@ -82,5 +83,6 @@ describe("undercover mode logic", () => {
     assert.ok(room.state.commonWord);
     assert.ok(room.state.undercoverWord);
     assert.notEqual(room.state.commonWord, room.state.undercoverWord);
+    clearRoomTimer(room);
   });
 });

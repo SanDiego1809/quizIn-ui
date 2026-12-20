@@ -22,9 +22,21 @@ export function useQuizRoom() {
         : getQuizSocket();
       if (!socket || cancelled) return undefined;
 
+      const tryRejoin = () => {
+        try {
+          const raw = sessionStorage.getItem("sandiparty_room_session");
+          const session = raw ? JSON.parse(raw) : null;
+          if (session?.roomCode && session?.playerId && session?.reconnectToken) {
+            socket.emit("quiz:room_rejoin", session);
+          }
+        } catch {
+          sessionStorage.removeItem("sandiparty_room_session");
+        }
+      };
       const onConnect = () => {
         setConnected(true);
         setConnectionError(null);
+        tryRejoin();
       };
       const onDisconnect = () => setConnected(false);
       const onConnectError = (err) => {
@@ -34,8 +46,24 @@ export function useQuizRoom() {
       const onRoomState = (state) => {
         setRoom(state);
         setError(null);
+        if (state?.roomCode && state?.yourPlayerId && state?.reconnectToken) {
+          sessionStorage.setItem(
+            "sandiparty_room_session",
+            JSON.stringify({
+              roomCode: state.roomCode,
+              playerId: state.yourPlayerId,
+              reconnectToken: state.reconnectToken,
+            })
+          );
+        }
       };
-      const onQuizError = (payload) => setError(payload || { message: "Error" });
+      const onQuizError = (payload) => {
+        if (payload?.code === "SESSION_NOT_IN_ROOM") {
+          sessionStorage.removeItem("sandiparty_room_session");
+          return;
+        }
+        setError(payload || { message: "Error" });
+      };
 
       socket.on("connect", onConnect);
       socket.on("disconnect", onDisconnect);
@@ -47,6 +75,7 @@ export function useQuizRoom() {
       if (socket.connected) {
         setConnected(true);
         setConnectionError(null);
+        tryRejoin();
       }
 
       return () => {
@@ -144,6 +173,12 @@ export function useQuizRoom() {
     getQuizSocket()?.emit("quiz:game_reset", { roomCode: room.roomCode });
   }, [room?.roomCode]);
 
+  const leaveRoom = useCallback(() => {
+    sessionStorage.removeItem("sandiparty_room_session");
+    getQuizSocket()?.emit("quiz:room_leave");
+    setRoom(null);
+  }, []);
+
   const rematchGame = useCallback(
     (extraSettings) => {
       if (!room?.roomCode) return;
@@ -212,6 +247,7 @@ export function useQuizRoom() {
     sendQuestionFeedback,
     resetGame,
     rematchGame,
+    leaveRoom,
     clearError: () => setError(null),
   };
 }

@@ -7,7 +7,11 @@
     "faq": "FAQ",
     "signIn": "Sign in",
     "signUp": "Sign up",
-    "profile": "Profile"
+    "profile": "Profile",
+    "terms": "Terms",
+    "refund": "Refunds",
+    "imprint": "Imprint",
+    "cookieSettings": "Cookie settings"
   },
   "profile": {
     "heading": "Your profile",
@@ -42,6 +46,10 @@
     "signIn": "Sign in",
     "authNotConfigured": "Auth is not configured on this server yet.",
     "backHome": "← Back home",
+    "deleteAccount": "Delete account",
+    "deleteConfirm": "Delete your SandiParty account, profile, history, and favorites? This cannot be undone.",
+    "deleteBusy": "Deleting…",
+    "deleteError": "Could not delete the account.",
     "skin": "Character skin",
     "locked": "locked",
     "premiumPerks": "Premium: unlimited favorites, +1 room seat (stack to 8), host category filters & longer games, Mixamo skins & victory emotes (Ember, Aurora, and Gold are play-to-earn only).",
@@ -96,14 +104,14 @@
     "faqHeading": "Frequently asked questions",
     "faqSeeAll": "See all",
     "faqLink": "FAQ",
-    "faqPageTitle": "FAQ — QuizIn",
-    "faqPageDescription": "Answers about QuizIn multiplayer quiz rooms, modes, scoring, and getting started.",
+    "faqPageTitle": "FAQ — SandiParty",
+    "faqPageDescription": "Answers about SandiParty multiplayer quiz rooms, modes, scoring, and getting started.",
     "faqBackHome": "← Back home",
     "multiplayerNote": "use a simple 6-letter code — no sign-up required.",
     "faq": [
       {
-        "question": "Is QuizIn free to play?",
-        "answer": "Yes. QuizIn is free — create a room, invite friends with a 6-letter code, and start playing. No account or download is required. Sign in optionally for profile, history, and Premium."
+        "question": "Is SandiParty free to play?",
+        "answer": "Yes. SandiParty is free — create a room, invite friends with a 6-letter code, and start playing. No account or download is required. Sign in optionally for profile, history, and Premium."
       },
       {
         "question": "How many players can join a quiz room?",
@@ -115,7 +123,7 @@
       },
       {
         "question": "Do I need to install anything?",
-        "answer": "No. QuizIn runs in your browser. For local development the game server must be running; in production the site connects automatically."
+        "answer": "No. SandiParty runs in your browser. For local development the game server must be running; in production the site connects automatically."
       },
       {
         "question": "How does scoring work?",
@@ -129,16 +137,16 @@
     "github": "GitHub repository",
     "play": "Play a quiz",
     "getInTouch": "Get in touch",
-    "getInTouchBody": "QuizIn is a multiplayer quiz project. For bugs, feature ideas, or any other questions, reach us by email {email}.",
+    "getInTouchBody": "SandiParty is a multiplayer quiz project. For bugs, feature ideas, or any other questions, reach us by email {email}.",
     "librariesTitle": "Libraries & tools",
     "librariesLead": "Shoutout to the open-source projects that power this site.",
     "assetsTitle": "Assets & data",
     "videosTitle": "Tutorials & videos",
-    "videosLead": "Thanks to the creators whose walkthroughs helped shape QuizIn.",
-    "videosEmpty": "Add your tutorial links in lib/site/credits.js under LEARNING_VIDEOS.",
+    "videosLead": "Thanks to the creators whose walkthroughs helped shape SandiParty.",
+    "videosEmpty": "No tutorial links yet.",
     "backHome": "← Back home",
     "pageTitle": "Contact & credits",
-    "pageDescription": "Contact QuizIn for feedback and support. Credits for open-source libraries, assets, and tutorials used to build this multiplayer quiz."
+    "pageDescription": "Contact SandiParty for feedback and support. Credits for open-source libraries, assets, and tutorials used to build this multiplayer quiz."
   },
   "credits": {
     "libraries": {
@@ -175,6 +183,10 @@
       "openTriviaQa": {
         "name": "OpenTriviaQA",
         "note": "Classic quiz question bank (CC BY-SA 4.0)"
+      },
+      "undercoverWords": {
+        "name": "Undercover word pairs",
+        "note": "Word pairs used in Undercover, sourced from undercoverword.com"
       },
       "flagcdn": {
         "name": "FlagCDN",
@@ -241,12 +253,12 @@
   "privacy": {
     "heading": "Privacy Policy",
     "subtitle": "Privacy, cookies, and legal information",
-    "pageTitle": "Privacy Policy — QuizIn",
-    "pageDescription": "Privacy policy for QuizIn: what data we collect, how we use it, and how to contact us.",
+    "pageTitle": "Privacy Policy — SandiParty",
+    "pageDescription": "Privacy policy for SandiParty: what data we collect, how we use it, and how to contact us.",
     "effective": "Effective date: {date}.",
-    "intro": "This Privacy Policy explains how QuizIn (\"we\", \"us\", or \"the Service\") collects, uses, discloses, and protects personal data when you use the QuizIn website and related services. By using the Service you agree to the collection and use of information in accordance with this policy.",
-    "summary": "This page explains how QuizIn handles personal data.",
-    "note": "This draft is a practical privacy policy template. It is not legal advice.",
+    "intro": "This Privacy Policy explains how SandiParty (\"we\", \"us\", or \"the Service\") collects, uses, discloses, and protects personal data when you use the SandiParty website and related services. By using the Service you agree to the collection and use of information in accordance with this policy.",
+    "summary": "This page explains how SandiParty handles personal data.",
+    "note": "Questions about this policy or a data request can be sent to the contact email below. You can also delete your account from your profile.",
     "contactCredits": "Contact & credits",
     "sections": [
       {
@@ -280,7 +292,7 @@
     ]
   },
   "marketing": {
-    "whyPlay": "Why play on QuizIn",
+    "whyPlay": "Why play on SandiParty",
     "explore": "Explore",
     "cta": "Play now — free",
     "howItWorks": "How it works",
@@ -289,9 +301,11 @@
     "relatedMultiplayer": "Multiplayer quiz",
     "relatedClassic": "Classic trivia",
     "relatedGeography": "Geography map quiz",
+    "relatedUndercover": "Undercover word game",
     "relatedContact": "Contact & credits"
   },
   "play": {
+    "leaveRoom": "Leave room",
     "joinHeading": "Join a quiz room",
     "newRoomsStart": "New rooms start in",
     "modeLockedFromHome": "Configure variant and rules in the waiting room.",
@@ -390,6 +404,15 @@
     "questionTimeSeconds": {
       "label": "Time per question (seconds)",
       "hint": "0 = no timer"
+    },
+    "difficulty": {
+      "label": "Difficulty",
+      "options": {
+        "all": "All difficulties",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard"
+      }
     },
     "variant": {
       "label": "Format",
@@ -609,7 +632,7 @@
         "movies": "Movies",
         "music": "Music",
         "people": "People",
-        "rated": "Rated",
+        "rated": "Rated movies",
         "religion-faith": "Religion Faith",
         "science-technology": "Science Technology",
         "sports": "Sports",
@@ -865,6 +888,30 @@
         "country quiz game",
         "map trivia multiplayer"
       ]
+    },
+    "undercover-quiz": {
+      "title": "Undercover Word Game Online with Friends",
+      "headline": "Find the undercover player",
+      "description": "Play Undercover online with friends. Most players share a secret word, undercovers get a close cousin, and the table gives clues and votes.",
+      "bullets": [
+        "One shared room code for the whole table",
+        "Clues, discussion, and votes in the browser",
+        "English, French, and Spanish word pairs",
+        "Works on desktop and mobile"
+      ],
+      "howItWorks": [
+        { "title": "Host a room", "body": "Create a room and choose Undercover, then share the code." },
+        { "title": "Give a clue", "body": "Each player describes their word without saying it." },
+        { "title": "Vote", "body": "The table votes out a player until civilians or undercovers win." }
+      ],
+      "playHref": "/play?mode=undercover",
+      "modeLabel": "Undercover",
+      "keywords": [
+        "undercover word game online",
+        "undercover game with friends",
+        "secret word party game",
+        "multiplayer undercover"
+      ]
     }
   },
   "cookies": {
@@ -890,7 +937,7 @@
     "ALREADY_IN_ROOM": "You are already in this room.",
     "PICK_TEAM": "Pick Blue or Red.",
     "CANNOT_START": "Cannot start this game yet.",
-    "CONNECTION_FAILED": "Cannot reach the game server. In a second terminal run: npm run dev:socket",
+    "CONNECTION_FAILED": "Cannot reach the game server. Try again in a moment.",
     "DISMISS": "Dismiss"
   }
 }

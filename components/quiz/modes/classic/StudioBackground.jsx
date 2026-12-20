@@ -21,9 +21,9 @@ function makeScreenTexture() {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "rgba(251, 191, 36, 0.9)";
-  ctx.font = "bold 52px sans-serif";
+  ctx.font = "bold 42px sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("QUIZIN", canvas.width / 2, canvas.height / 2 + 12);
+  ctx.fillText("SANDIPARTY", canvas.width / 2, canvas.height / 2 + 12);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;

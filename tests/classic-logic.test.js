@@ -33,12 +33,12 @@ const TINY_BANK = [
 ];
 
 describe("classic mode logic", () => {
-  it("forces difficulty to all even if client sends easy", () => {
+  it("keeps a valid difficulty filter from the host", () => {
     const settings = classic.sanitizeSettings(
       { difficulty: "easy", questionsPerGame: 4 },
       { premium: true }
     );
-    assert.equal(settings.difficulty, "all");
+    assert.equal(settings.difficulty, "easy");
   });
 
   it("stores questionLang from settings", () => {
@@ -67,9 +67,10 @@ describe("classic mode logic", () => {
     assert.ok(fr[0].text && !/^[A-Z][a-z]+ of these/.test(fr[0].text));
   });
 
-  it("does not expose difficulty in settingsFields", () => {
+  it("exposes difficulty in settingsFields", () => {
     const keys = classic.settingsFields.map((field) => field.key);
-    assert.equal(keys.includes("difficulty"), false);
+    assert.equal(keys.includes("difficulty"), true);
+
   });
 
   it("validateStart requires both teams when variant is teams", () => {

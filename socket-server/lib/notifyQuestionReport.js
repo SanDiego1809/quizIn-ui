@@ -14,7 +14,7 @@ async function notifyQuestionReport(report) {
   }
 
   const lines = [
-    "QuizIn — question error report",
+    "SandiParty — question error report",
     `Mode: ${report.mode || "classic"}`,
     `Lang: ${report.questionLang || "(unknown)"}`,
     `Question id: ${report.questionId}`,
@@ -36,10 +36,10 @@ async function notifyQuestionReport(report) {
     const langTag = report.questionLang ? ` [${report.questionLang}]` : "";
     const body = {
       access_key: web3Key,
-      subject: `[QuizIn] Question report${langTag}: ${report.questionId}`,
-      from_name: "QuizIn reports",
+      subject: `[SandiParty] Question report${langTag}: ${report.questionId}`,
+      from_name: "SandiParty reports",
       message: lines.join("\n"),
-      email: process.env.REPORT_NOTIFY_EMAIL || "reports@quizin.app",
+      email: process.env.REPORT_NOTIFY_EMAIL || "hello@sandiparty.com",
     };
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",

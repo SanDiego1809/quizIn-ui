@@ -9,6 +9,7 @@ import {
 } from "@clerk/nextjs";
 import { useLang } from "@/components/site/LangProvider";
 import { getTranslations } from "@/lib/i18n";
+import { localizedPath } from "@/lib/site/localePath";
 import classes from "./AuthControls.module.css";
 
 export default function AuthControls() {
@@ -34,7 +35,7 @@ export default function AuthControls() {
         </SignUpButton>
       </Show>
       <Show when="signed-in">
-        <Link href={`/profile?lang=${lang}`} className={classes.profile}>
+        <Link href={localizedPath("/profile", lang)} className={classes.profile}>
           {t.profile}
         </Link>
         <UserButton afterSignOutUrl="/" />

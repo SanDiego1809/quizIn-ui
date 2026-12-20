@@ -1,10 +1,11 @@
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { auth, clerkClient, currentUser } from "@clerk/nextjs/server";
+import { getStripe, isStripeConfigured } from "@/lib/stripe/client";
 import {
   ensureUserProfile,
   serializeProfile,
   updateUserProfile,
 } from "@/lib/db/profile";
-import { isDatabaseConfigured } from "@/lib/db/prisma";
+import { prisma, isDatabaseConfigured } from "@/lib/db/prisma";
 import { isClerkEnabled } from "@/lib/auth/clerk";
 
 export async function GET() {
@@ -72,4 +73,41 @@ export async function PATCH(request) {
       { status: 400 }
     );
   }
+}
+
+export async function DELETE() {
+  if (!isClerkEnabled()) {
+    return Response.json({ error: "Auth is not configured." }, { status: 503 });
+  }
+  if (!isDatabaseConfigured()) {
+    return Response.json(
+      { error: "Database is not configured." },
+      { status: 503 }
+    );
+  }
+
+  const { userId } = await auth();
+  if (!userId) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const profile = await prisma.userProfile.findUnique({
+    where: { clerkUserId: userId },
+  });
+
+  if (profile?.stripeSubscriptionId && isStripeConfigured()) {
+    try {
+      await getStripe().subscriptions.cancel(profile.stripeSubscriptionId);
+    } catch (err) {
+      console.error("[api/me] cancel subscription", err?.message);
+    }
+  }
+
+  if (profile) {
+    await prisma.userProfile.delete({ where: { id: profile.id } });
+  }
+
+  const client = await clerkClient();
+  await client.users.deleteUser(userId);
+  return Response.json({ ok: true });
 }

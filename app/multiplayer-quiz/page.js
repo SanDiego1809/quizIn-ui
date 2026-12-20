@@ -1,7 +1,10 @@
 import MarketingLanding from "@/components/marketing/MarketingLanding";
 import { buildLandingMetadata } from "@/lib/site/landingMetadata";
 
-export const metadata = buildLandingMetadata("multiplayer-quiz");
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  return buildLandingMetadata("multiplayer-quiz", params?.lang || "en");
+}
 
 export default async function MultiplayerQuizPage({ searchParams }) {
   const params = await searchParams;

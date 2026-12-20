@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { getTranslations } from "@/lib/i18n";
 import { getCapitalLabel, getCountryLabel } from "@/lib/quiz/geoLabels";
 import LiveRanking from "./LiveRanking";
+import QuestionFeedbackBar from "@/components/quiz/QuestionFeedbackBar";
 import classes from "./GeoQuizQuestion.module.css";
 
 const WorldMap = dynamic(() => import("./WorldMap"), { ssr: false });
@@ -27,7 +28,12 @@ function flagUrl(countryCode) {
   return `https://flagcdn.com/w320/${code}.png`;
 }
 
-export default function GeoQuizQuestion({ room, onSubmit, lang = "en" }) {
+export default function GeoQuizQuestion({
+  room,
+  onSubmit,
+  onQuestionFeedback,
+  lang = "en",
+}) {
   const [countdown, setCountdown] = useState(null);
   const [pendingCode, setPendingCode] = useState(null);
   const questionNumber = (room.currentQuestionIndex ?? 0) + 1;
@@ -228,6 +234,18 @@ export default function GeoQuizQuestion({ room, onSubmit, lang = "en" }) {
       </div>
 
       <p className={classes.hint}>{hintText}</p>
+      {isReveal && room.question?.countryCode && onQuestionFeedback ? (
+        <QuestionFeedbackBar
+          questionId={`geo:${room.question.countryCode}`}
+          onFeedback={(kind, extra = {}) =>
+            onQuestionFeedback({
+              questionId: `geo:${room.question.countryCode}`,
+              kind,
+              note: extra.note,
+            })
+          }
+        />
+      ) : null}
     </section>
   );
 }

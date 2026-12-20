@@ -119,6 +119,7 @@ const geographyMode = {
   start: logic.start,
   handleAction: logic.handleAction,
   reset: logic.reset,
+  onPlayerLeft: logic.onPlayerLeft,
   buildPayload,
 };
 

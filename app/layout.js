@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import { headers } from "next/headers";
 import { rootMetadata } from "@/lib/site/metadata";
 import CookieConsent from "@/components/consent/CookieConsent";
 import Analytics from "@/components/analytics/Analytics";
@@ -14,13 +15,18 @@ const displayFont = Bricolage_Grotesque({
   display: "swap",
 });
 
-export const metadata = rootMetadata();
+export async function generateMetadata() {
+  const headerStore = await headers();
+  return rootMetadata(headerStore.get("x-sandiparty-lang") || "en");
+}
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const headerStore = await headers();
+  const lang = headerStore.get("x-sandiparty-lang") || "en";
   return (
-    <html lang="en" className={displayFont.variable} suppressHydrationWarning>
+    <html lang={lang} className={displayFont.variable} suppressHydrationWarning>
       <body>
-        <LangProvider>
+        <LangProvider initialLang={lang}>
           <ClerkLocaleProvider>
             <AuthProvider>
               <SiteChrome>{children}</SiteChrome>

@@ -12,6 +12,7 @@ import {
   softwareApplicationJsonLd,
   webSiteJsonLd,
 } from "@/lib/site/jsonLd";
+import { localizedPath } from "@/lib/site/localePath";
 import { SITE_NAME } from "@/lib/site/site";
 import { getTranslations } from "@/lib/i18n";
 import EarthGlobe from "./EarthGlobe";
@@ -25,7 +26,7 @@ import classes from "./HomePage.module.css";
 const MODES = [
   { id: "classic", infoHref: "/classic-quiz" },
   { id: "geography", infoHref: "/geography-quiz" },
-  { id: "undercover", infoHref: "/play?mode=undercover" },
+  { id: "undercover", infoHref: "/undercover-quiz" },
 ];
 
 function ModeInfoIcon() {
@@ -65,7 +66,7 @@ export default function HomeClient() {
     event.preventDefault();
     const code = normalizeRoomCode(roomCode);
     if (code.length < 4) return;
-    router.push(`/play?code=${encodeURIComponent(code)}&lang=${lang}`);
+    router.push(localizedPath(`/play?code=${encodeURIComponent(code)}`, lang));
   }
 
   return (
@@ -75,14 +76,7 @@ export default function HomeClient() {
         <main className={classes.main}>
           <header className={classes.hero}>
             <h1 className={classes.heroBrand}>
-              <img
-                src="/quizin-logo-dark.png"
-                alt={SITE_NAME}
-                className={classes.heroLogo}
-                width={949}
-                height={429}
-                decoding="async"
-              />
+              {SITE_NAME}: {t.title}
             </h1>
 
             {steps.length > 0 ? (
@@ -104,7 +98,7 @@ export default function HomeClient() {
                     return (
                       <li key={step.title} className={classes.stepItem}>
                         {index === 0 ? (
-                          <Link href={`/play?lang=${lang}`} className={classes.stepLink}>
+                          <Link href={localizedPath("/play", lang)} className={classes.stepLink}>
                             {inner}
                           </Link>
                         ) : (
@@ -142,7 +136,7 @@ export default function HomeClient() {
                 >
                   {t.joinCta}
                 </button>
-                <Link href={`/play?lang=${lang}`} className={classes.hostButton}>
+                <Link href={localizedPath("/play", lang)} className={classes.hostButton}>
                   {t.hostCta}
                 </Link>
               </div>
@@ -156,9 +150,7 @@ export default function HomeClient() {
             <div className={classes.modeGrid}>
               {MODES.map(({ id, infoHref }, index) => {
                 const mode = all.modes[id];
-                const infoHrefWithLang = infoHref.includes("?")
-                  ? `${infoHref}&lang=${lang}`
-                  : `${infoHref}?lang=${lang}`;
+                const infoHrefWithLang = localizedPath(infoHref, lang);
                 return (
                   <article
                     key={id}
@@ -177,7 +169,7 @@ export default function HomeClient() {
                       <ModeFavoriteButton modeId={id} />
                     </div>
                     <Link
-                      href={`/play?mode=${id}&lang=${lang}`}
+                      href={localizedPath(`/play?mode=${id}`, lang)}
                       className={classes.modePlay}
                     >
                       {id === "classic" ? (

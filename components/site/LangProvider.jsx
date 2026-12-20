@@ -8,6 +8,7 @@ import {
   readStoredLang,
   writeStoredLang,
 } from "@/lib/lang";
+import { localeFromPathname, localizedPath, stripLocalePrefix } from "@/lib/site/localePath";
 
 const LangContext = createContext({
   lang: "en",
@@ -24,11 +25,12 @@ export default function LangProvider({ children, initialLang } = {}) {
   const [lang, setLangState] = useState(() => normalizeLang(initialLang) || "en");
 
   useEffect(() => {
+    const fromPath = localeFromPathname(pathname);
     const fromQuery =
       typeof window !== "undefined"
         ? normalizeLang(new URL(window.location.href).searchParams.get("lang"))
         : null;
-    const next = fromQuery || readStoredLang() || detectNavigatorLang() || "en";
+    const next = fromPath || fromQuery || readStoredLang() || detectNavigatorLang() || "en";
     setLangState(next);
     writeStoredLang(next);
     if (typeof document !== "undefined") {
@@ -45,8 +47,9 @@ export default function LangProvider({ children, initialLang } = {}) {
     }
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
-    url.searchParams.set("lang", next);
-    router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
+    url.searchParams.delete("lang");
+    const nextPath = localizedPath(stripLocalePrefix(url.pathname), next);
+    router.replace(`${nextPath}${url.search}${url.hash}`, { scroll: false });
   }
 
   return (

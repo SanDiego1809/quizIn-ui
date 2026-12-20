@@ -1,12 +1,16 @@
-const { randomUUID } = require("crypto");
+const { randomUUID, randomInt, randomBytes } = require("crypto");
 
 function randomRoomCode() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
   for (let i = 0; i < 6; i += 1) {
-    code += chars[Math.floor(Math.random() * chars.length)];
+    code += chars[randomInt(chars.length)];
   }
   return code;
+}
+
+function randomReconnectToken() {
+  return randomBytes(24).toString("hex");
 }
 
 function uniqueRoomCode(rooms) {
@@ -38,6 +42,7 @@ function touchSocketActivity(socket) {
 
 module.exports = {
   randomRoomCode,
+  randomReconnectToken,
   uniqueRoomCode,
   randomPlayerId,
   shuffle,

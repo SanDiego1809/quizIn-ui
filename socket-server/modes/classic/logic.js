@@ -96,8 +96,11 @@ function sanitizeSettings(input = {}, defaults, options = {}) {
     category: premium
       ? sanitizeCategories(input.category ?? defaults.category)
       : [],
-    // Lobby difficulty filter hidden until the bank has author tags / enough votes.
-    difficulty: "all",
+    difficulty: sanitizeEnum(
+      input.difficulty,
+      new Set(["all", "easy", "medium", "hard"]),
+      defaults.difficulty || "all"
+    ),
     scoringMode: premium
       ? sanitizeEnum(input.scoringMode, SCORING_MODES, freeScoring)
       : freeScoring,
@@ -532,6 +535,14 @@ function submitAnswer(room, playerId, optionIndex, ctx) {
   return { ok: true };
 }
 
+function onPlayerLeft(room, _removed, ctx) {
+  if (!room || room.phase !== "playing") return;
+  if (!allPlayersAnswered(room, room.state)) return;
+  clearRoomTimer(room);
+  room.phaseDeadline = null;
+  advanceQuestion(room.code, ctx);
+}
+
 function reset(room) {
   clearRoomTimer(room);
   room.phase = "lobby";
@@ -546,6 +557,7 @@ module.exports = {
   start,
   handleAction,
   reset,
+  onPlayerLeft,
   advanceQuestion,
   scheduleQuestionTimer,
   pickQuestions,
