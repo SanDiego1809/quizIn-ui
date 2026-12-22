@@ -59,6 +59,8 @@
 }
 
 .playerName {
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   font-size: 0.75rem;

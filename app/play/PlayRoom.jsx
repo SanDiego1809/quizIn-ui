@@ -102,9 +102,7 @@ export default function PlayRoom() {
         isPlaying
           ? classes.playingMain
           : isFinalResults
-            ? `${classes.resultsMain}${
-                isClassicSession ? ` ${classes.resultsMainClassic}` : ""
-              }`
+            ? classes.resultsMain
             : useImmersiveLobby
               ? classes.geoLobbyMain
               : undefined

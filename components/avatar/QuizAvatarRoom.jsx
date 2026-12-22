@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { FBXLoader } from "three/examples/jsm/loaders/FBXLoader.js";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -13,8 +13,10 @@ import {
   tickPedestalScreen,
 } from "./libs/createQuizPedestal.js";
 import { layoutPlayersForArc } from "./libs/playerArcLayout.js";
+import { createContestantStage } from "./libs/contestantStage.js";
+import { podiumPose } from "@/lib/quiz/podium";
 import { skinUrl, animationUrl } from "@/lib/quiz/avatarAssets";
-import { DEFAULT_ANIMATION } from "@/lib/quiz/animations";
+import { DEFAULT_ANIMATION, DEFAULT_VICTORY_ANIMATION } from "@/lib/quiz/animations";
 import { DEFAULT_SKIN, getSkin, getSkinScale } from "@/lib/quiz/cosmetics";
 import {
   detectMixamoPrefix,
@@ -44,62 +46,45 @@ function loadFbx(loader, url) {
   });
 }
 
-/** Framing for the strip above the question block (heads + pulpits). */
-function applyStageCamera(camera, width, height, playerCount) {
-  const aspect = Math.max(0.35, width / Math.max(height, 1));
-  const crowd = Math.max(0, playerCount - 2) * 0.18;
-  camera.fov = aspect > 2.2 ? 38 : 44;
-  camera.aspect = aspect;
-  /* Aim a bit higher so pulpits sit near the bottom edge (closer to questions). */
-  camera.position.set(0, 1.55, 7.1 + crowd);
-  camera.lookAt(0, -0.2, 0.15);
-  camera.updateProjectionMatrix();
-}
-
 export default function QuizAvatarRoom({
   players,
   yourPlayerId,
   className = "",
-  /** "studio" = self-contained dark room; "stage" = transparent over quiz-show backdrop */
+  /** "studio" = dark room; "stage" = live desks; "podium" = awards cast */
   backdrop = "studio",
   onReady,
   showLoadingOverlay = true,
   /** Pedestal chrome: gold | neon | wood | chrome */
   pulpitKit = "gold",
-  /** Highlight top ranks on results (playerId → 1|2|3). */
-  podiumRanks = null,
+  podiumTime = 0,
 }) {
-  const stageBackdrop = backdrop === "stage";
+  const podium = backdrop === "podium";
+  const stageBackdrop = backdrop !== "studio";
+  const drawPodium = useRef(null);
+  const timeRef = useRef(podiumTime);
+  const playersRef = useRef(players);
   const onReadyRef = useRef(onReady);
-  onReadyRef.current = onReady;
+  useLayoutEffect(() => {
+    playersRef.current = players;
+    onReadyRef.current = onReady;
+  }, [players, onReady]);
+  useLayoutEffect(() => {
+    timeRef.current = podiumTime;
+    drawPodium.current?.();
+  }, [podiumTime]);
   const mountRef = useRef(null);
   const controllersRef = useRef(new Map());
   const clipCacheRef = useRef(new Map());
-  const playAnimationRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
 
-  const playerKey = players.map((player) => player.id).join(",");
-  const playerAnimationKey = useMemo(
-    () =>
-      players
-        .map(
-          (player) =>
-            `${player.id}:${player.animation ?? DEFAULT_ANIMATION}:${player.skinKey ?? DEFAULT_SKIN}:${player.answerOutcome ?? (player.answered ? "pending" : "idle")}`
-        )
-        .join("|"),
-    [players]
-  );
-
-  const playerSkinKey = useMemo(
-    () =>
-      players
-        .map((player) => `${player.id}:${player.skinKey ?? DEFAULT_SKIN}`)
-        .join("|"),
-    [players]
-  );
+  // Answer changes update the existing mixers; only a different cast needs new models.
+  const castKey = JSON.stringify(players.map((p) => [
+    p.id, p.name, p.skinKey, podium && p.animation, p.rank,
+  ]));
 
   useEffect(() => {
+    if (podium) return;
     for (const player of players) {
       const controller = controllersRef.current.get(player.id);
       if (!controller) continue;
@@ -111,9 +96,10 @@ export default function QuizAvatarRoom({
         (player.answered ? "pending" : "idle");
       setPedestalScreen(controller.screenMaterial, outcome);
     }
-  }, [playerAnimationKey, players]);
+  }, [players, podium]);
 
   useEffect(() => {
+    const players = playersRef.current;
     const mount = mountRef.current;
     if (!mount || !players.length) return undefined;
 
@@ -135,47 +121,56 @@ export default function QuizAvatarRoom({
     const playerCount = players.length;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
-    if (stageBackdrop) {
-      applyStageCamera(camera, width, height, playerCount);
-    } else {
+    const camera = stageBackdrop
+      ? new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100)
+      : new THREE.PerspectiveCamera(50, width / height, 0.1, 1000);
+    const arrangeStage = stageBackdrop && !podium
+      ? createContestantStage(scene, camera, players, yourPlayerId)
+      : null;
+    if (!stageBackdrop) {
       camera.position.set(0, 0.45, 5.5 + Math.max(0, playerCount - 2) * 0.4);
     }
 
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      premultipliedAlpha: false,
-    });
+    const compact = podium && width < 640;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: !compact,
+        alpha: true,
+        premultipliedAlpha: false,
+      });
+    } catch {
+      setLoading(false);
+      setLoadError("Could not load avatar.");
+      onReadyRef.current?.(false);
+      return;
+    }
+    const handleLoss = () => onReadyRef.current?.(false);
+    if (podium) {
+      onReadyRef.current?.(null);
+      renderer.domElement.addEventListener("webglcontextlost", handleLoss);
+    }
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.25 : 2));
     renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !podium;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.display = "block";
     renderer.domElement.style.background = "transparent";
     mount.appendChild(renderer.domElement);
 
-    labelRenderer = new CSS2DRenderer();
-    labelRenderer.setSize(width, height);
-    labelRenderer.domElement.style.position = "absolute";
-    labelRenderer.domElement.style.inset = "0";
-    labelRenderer.domElement.style.pointerEvents = "none";
-    mount.appendChild(labelRenderer.domElement);
+    if (!podium) {
+      labelRenderer = new CSS2DRenderer();
+      labelRenderer.setSize(width, height);
+      labelRenderer.domElement.style.position = "absolute";
+      labelRenderer.domElement.style.inset = "0";
+      labelRenderer.domElement.style.pointerEvents = "none";
+      mount.appendChild(labelRenderer.domElement);
+    }
 
     const textureLoader = new THREE.TextureLoader();
     let matcapTexture = null;
 
-    if (stageBackdrop) {
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(40, 24),
-        new THREE.ShadowMaterial({ opacity: 0.38 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.set(0, -1.5, 0.4);
-      ground.receiveShadow = true;
-      scene.add(ground);
-    } else {
+    if (!stageBackdrop) {
       const plane = new THREE.Mesh(
         new THREE.CircleGeometry(18, 64),
         new THREE.MeshStandardMaterial({
@@ -194,16 +189,16 @@ export default function QuizAvatarRoom({
       0xfff1c9,
       stageBackdrop ? 4.4 : 5.8
     );
-    sunLight.position.set(2.2, 6, 3.5);
+    sunLight.position.set(2.2, arrangeStage ? 14 : 6, 5);
     sunLight.castShadow = true;
     if (stageBackdrop) {
       sunLight.shadow.mapSize.set(1024, 1024);
       sunLight.shadow.camera.near = 1;
       sunLight.shadow.camera.far = 24;
-      sunLight.shadow.camera.left = -8;
-      sunLight.shadow.camera.right = 8;
-      sunLight.shadow.camera.top = 8;
-      sunLight.shadow.camera.bottom = -8;
+      sunLight.shadow.camera.left = -13;
+      sunLight.shadow.camera.right = 13;
+      sunLight.shadow.camera.top = 13;
+      sunLight.shadow.camera.bottom = -13;
     }
     scene.add(sunLight);
 
@@ -223,6 +218,9 @@ export default function QuizAvatarRoom({
       stageBackdrop ? 0.75 : 0.55
     );
     scene.add(studioGlow);
+    if (stageBackdrop) {
+      scene.add(new THREE.HemisphereLight(0xffedd4, 0x718cd3, 1.25));
+    }
 
     if (!stageBackdrop) {
       scene.add(
@@ -247,19 +245,24 @@ export default function QuizAvatarRoom({
       );
     }
 
-    const roomScaleFactor = playerCount > 4 ? 0.85 : 1;
-    const slots = layoutPlayersForArc(players, yourPlayerId, {
-      stageLine: stageBackdrop,
-    });
+    const roomScaleFactor = !stageBackdrop && playerCount > 4 ? 0.85 : 1;
+    const slots = stageBackdrop
+      ? players.map((player) => ({ player, x: 0, z: 0, rotationY: 0 }))
+      : layoutPlayersForArc(players, yourPlayerId);
 
     function startClip(controller, clip) {
       const remapped = remapMixamoClip(clip, controller.mixamoPrefix);
       const playerClip = remapped.clone();
       const nextAction = controller.mixer.clipAction(playerClip);
+      const previous = controller.currentActionRef.current;
 
-      controller.currentActionRef.current?.fadeOut(0.35);
       nextAction.reset();
-      nextAction.fadeIn(0.35);
+      if (previous) {
+        previous.fadeOut(0.35);
+        nextAction.fadeIn(0.35);
+      } else {
+        nextAction.setEffectiveWeight(1);
+      }
       nextAction.play();
       controller.currentActionRef.current = nextAction;
       return nextAction;
@@ -267,7 +270,8 @@ export default function QuizAvatarRoom({
 
     function playAnimationForPlayer(playerId, name) {
       const controller = controllers.get(playerId);
-      if (!controller || !active) return;
+      if (!controller || !active || controller.requested === name) return;
+      controller.requested = name;
 
       const cached = clipCacheRef.current.get(name);
       if (cached) {
@@ -285,7 +289,7 @@ export default function QuizAvatarRoom({
           clipCacheRef.current.set(name, clip);
 
           const liveController = controllers.get(playerId);
-          if (!liveController) return;
+          if (liveController?.requested !== name) return;
           startClip(liveController, clip);
         },
         undefined,
@@ -296,8 +300,6 @@ export default function QuizAvatarRoom({
       );
     }
 
-    playAnimationRef.current = playAnimationForPlayer;
-
     const uniqueSkinKeys = [
       ...new Set(
         slots.map((slot) => slot.player.skinKey ?? DEFAULT_SKIN)
@@ -306,29 +308,43 @@ export default function QuizAvatarRoom({
 
     (async () => {
       try {
-        const templateBySkin = new Map();
-        await Promise.all(
-          uniqueSkinKeys.map(async (key) => {
-            const skin = getSkin(key);
-            const fbx = await loadFbx(loader, skinUrl(skin.file));
-            templateBySkin.set(key, fbx);
-          })
+        const templates = new Map();
+        const files = new Set(uniqueSkinKeys.map((key) => getSkin(key).file));
+        const clips = new Map();
+        const clipNames = new Set(
+          podium
+            ? players.map((p) => p.animation || DEFAULT_VICTORY_ANIMATION)
+            : players.map((p) => p.animation ?? DEFAULT_ANIMATION)
         );
+        await Promise.all([
+          ...Array.from(files, async (file) => {
+            const fbx = await loadFbx(loader, skinUrl(file));
+            templates.set(file, fbx);
+          }),
+          ...Array.from(clipNames, async (name) => {
+            const fbx = await loadFbx(loader, animationUrl(name));
+            clips.set(name, fbx.animations[0]);
+          }),
+        ]);
         if (!active) return;
+        for (const [name, clip] of clips) clipCacheRef.current.set(name, clip);
 
         if (uniqueSkinKeys.some((key) => skinUsesMatcap(key))) {
-          matcapTexture = textureLoader.load(
-            "/assets/animation/fire-edge-blue.jpg"
-          );
+          matcapTexture = await textureLoader.loadAsync("/assets/animation/fire-edge-blue.jpg");
+          if (!active) {
+            matcapTexture.dispose();
+            return;
+          }
           matcapTexture.colorSpace = THREE.SRGBColorSpace;
         }
 
         for (const slot of slots) {
+          const player = playersRef.current.find((p) => p.id === slot.player.id) ?? slot.player;
           const slotGroup = new THREE.Group();
           slotGroup.position.set(slot.x, -1.5, slot.z);
           slotGroup.rotation.y = slot.rotationY;
 
-          if (stageBackdrop) {
+          if (arrangeStage) {
             const contact = new THREE.Mesh(
               new THREE.CircleGeometry(0.72, 28),
               new THREE.MeshBasicMaterial({
@@ -339,12 +355,15 @@ export default function QuizAvatarRoom({
               })
             );
             contact.rotation.x = -Math.PI / 2;
-            contact.position.set(0, 0.015, 0.85);
+            contact.position.set(0, 0.015, 1.15);
             slotGroup.add(contact);
+            const feet = contact.clone();
+            feet.position.z = -0.4;
+            slotGroup.add(feet);
           }
 
           const skinKey = slot.player.skinKey ?? DEFAULT_SKIN;
-          const template = templateBySkin.get(skinKey);
+          const template = templates.get(getSkin(skinKey).file);
           const material = skinUsesMatcap(skinKey)
             ? createSkinMaterial(matcapTexture, skinKey)
             : null;
@@ -356,28 +375,30 @@ export default function QuizAvatarRoom({
           const mixer = new THREE.AnimationMixer(character);
           mixers.push(mixer);
           slotGroup.add(character);
+          scene.add(slotGroup);
+
+          if (podium) {
+            const prefix = detectMixamoPrefix(character);
+            const clipName = slot.player.animation || DEFAULT_VICTORY_ANIMATION;
+            const celebration = mixer.clipAction(
+              remapMixamoClip(clips.get(clipName), prefix)
+            );
+            celebration.play();
+            mixer.update(0);
+            controllers.set(slot.player.id, {
+              group: slotGroup, mixer, rank: slot.player.rank, celebration,
+            });
+            continue;
+          }
 
           const { group: pedestal, screenMaterial } = createQuizPedestal({
             kit: pulpitKit,
           });
           setPedestalScreen(
             screenMaterial,
-            slot.player.answerOutcome ??
-              (slot.player.answered ? "pending" : "idle")
+            player.answerOutcome ?? (player.answered ? "pending" : "idle")
           );
           slotGroup.add(pedestal);
-
-          const place = podiumRanks?.[slot.player.id];
-          if (place === 1 || place === 2 || place === 3) {
-            const light = new THREE.PointLight(
-              place === 1 ? 0xfbbf24 : place === 2 ? 0xcbd5e1 : 0xd97706,
-              place === 1 ? 2.4 : 1.5,
-              3.2,
-              2
-            );
-            light.position.set(0, 2.2, 1.1);
-            slotGroup.add(light);
-          }
 
           const nameLabel = createPlayerNameLabel(slot.player.name, {
             isYou: slot.player.id === yourPlayerId,
@@ -386,10 +407,10 @@ export default function QuizAvatarRoom({
           });
           slotGroup.add(nameLabel);
 
-          scene.add(slotGroup);
-
           const currentActionRef = { current: null };
           const controller = {
+            group: slotGroup,
+            label: nameLabel,
             mixer,
             currentActionRef,
             mixamoPrefix: detectMixamoPrefix(character),
@@ -398,26 +419,35 @@ export default function QuizAvatarRoom({
               playAnimationForPlayer(slot.player.id, animationName),
           };
           controllers.set(slot.player.id, controller);
-          controller.playAnimation(slot.player.animation ?? DEFAULT_ANIMATION);
+          controller.playAnimation(player.animation ?? DEFAULT_ANIMATION);
+          mixer.update(0);
         }
 
         controllersRef.current = controllers;
+        handleResize();
         setLoadError(null);
         setLoading(false);
-        onReadyRef.current?.();
+        onReadyRef.current?.(true);
       } catch (error) {
         if (!active) return;
         console.error("Avatar model failed to load:", error);
         setLoadError("Could not load avatar.");
         setLoading(false);
-        onReadyRef.current?.();
+        onReadyRef.current?.(false);
       }
     })();
+
+    const reduceMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function animate() {
       if (!active) return;
       animationId = requestAnimationFrame(animate);
       const delta = clock.getDelta();
+      if (podium) {
+        renderPodium(delta);
+        return;
+      }
       for (const mixer of mixers) mixer.update(delta);
       for (const controller of controllersRef.current.values()) {
         tickPedestalScreen(controller.screenMaterial, delta);
@@ -426,33 +456,70 @@ export default function QuizAvatarRoom({
       labelRenderer?.render(scene, camera);
     }
 
+    // Ceremony clock still places the cast; celebrations keep playing on their own.
+    function renderPodium(delta = 0) {
+      const freeze = reduceMotion();
+      for (const controller of controllers.values()) {
+        const { group, rank, mixer, celebration } = controller;
+        const pose = podiumPose(rank, playerCount, timeRef.current);
+        group.visible = pose.visible;
+        if (!pose.visible) {
+          controller.celebrating = false;
+          continue;
+        }
+        group.position.set((pose.x - 0.5) * camera.right * 2, pose.height * camera.top, 0);
+        group.scale.setScalar(Math.min(1, camera.right / 5.3) * pose.progress);
+        if (!controller.celebrating) {
+          celebration.reset();
+          celebration.setEffectiveWeight(1);
+          celebration.play();
+          controller.celebrating = true;
+          mixer.update(freeze ? 0.7 : 0);
+        } else if (!freeze) {
+          mixer.update(delta);
+        }
+      }
+      renderer.render(scene, camera);
+    }
+
     function handleResize() {
       const nextWidth = mount.clientWidth;
       const nextHeight = mount.clientHeight;
       if (!nextWidth || !nextHeight || !renderer) return;
-      if (stageBackdrop) {
-        applyStageCamera(camera, nextWidth, nextHeight, playerCount);
+      if (podium) {
+        camera.position.z = 12;
+        camera.top = 7.8;
+        camera.bottom = 0;
+        camera.right = camera.top * nextWidth / nextHeight / 2;
+        camera.left = -camera.right;
+        camera.updateProjectionMatrix();
+      } else if (arrangeStage) {
+        arrangeStage(nextWidth, nextHeight, controllers);
       } else {
         camera.aspect = nextWidth / nextHeight;
         camera.updateProjectionMatrix();
       }
       renderer.setSize(nextWidth, nextHeight);
       labelRenderer?.setSize(nextWidth, nextHeight);
+      if (podium) renderPodium();
     }
 
     resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(mount);
     handleResize();
+    if (podium) drawPodium.current = () => renderPodium(0);
     animate();
 
     return () => {
       active = false;
       controllersRef.current = new Map();
-      playAnimationRef.current = null;
+      drawPodium.current = null;
+      matcapTexture?.dispose();
       resizeObserver?.disconnect();
       if (animationId) cancelAnimationFrame(animationId);
 
       if (renderer) {
+        renderer.domElement.removeEventListener("webglcontextlost", handleLoss);
         if (mount.contains(renderer.domElement)) {
           mount.removeChild(renderer.domElement);
         }
@@ -477,7 +544,7 @@ export default function QuizAvatarRoom({
         }
       });
     };
-  }, [playerKey, playerSkinKey, yourPlayerId, stageBackdrop, pulpitKit, podiumRanks]);
+  }, [castKey, yourPlayerId, stageBackdrop, pulpitKit, podium]);
 
   return (
     <div
@@ -494,7 +561,7 @@ export default function QuizAvatarRoom({
           <span className={styles.loadingLabel}>Loading avatars…</span>
         </div>
       ) : null}
-      {loadError ? (
+      {loadError && !podium ? (
         <p className={styles.error} role="alert">
           {loadError}
         </p>

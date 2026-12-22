@@ -226,19 +226,26 @@
   display: none;
 }
 
-/* Sit directly above the question block (overlay, not stage-frame floor). */
+/* Symmetric gutters keep the deck centered and clear of the ranking. */
 .classicShow .sceneArea {
   position: relative;
-  flex: 0 0 auto;
-  width: min(100%, 64rem);
-  height: clamp(11rem, 30vh, 18rem);
-  margin: 0 auto -0.65rem;
+  flex: 1 1 auto;
+  width: min(76rem, 100% - 28rem);
+  margin: 0 auto;
   align-items: flex-end;
   justify-content: center;
   padding: 0;
   overflow: visible;
   z-index: 2;
   pointer-events: none;
+}
+
+@media (min-width: 901px) {
+  .classicShow .questionBarChrome {
+    max-height: 54dvh;
+    overflow-y: auto;
+    padding-bottom: 4.25rem;
+  }
 }
 
 .classicShow .room {

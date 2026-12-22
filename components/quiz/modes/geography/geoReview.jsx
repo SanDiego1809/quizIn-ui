@@ -9,7 +9,7 @@ import { getCountryLabel } from "@/lib/quiz/geoLabels";
 export function renderGeoReviewItem(
   q,
   index,
-  { yourPlayerId, classes, lang = "en" }
+  { yourPlayerId, classes, lang = "en", noAnswerLabel }
 ) {
   const yourAnswer = q.answers?.[yourPlayerId];
   const missed = !yourAnswer;
@@ -31,7 +31,7 @@ export function renderGeoReviewItem(
           <span className={classes.wrong}>❌ {wrongLabel}</span>
         ) : null}
         {missed ? (
-          <span className={classes.wrong}>❌ Pas de réponse</span>
+          <span className={classes.wrong}>❌ {noAnswerLabel}</span>
         ) : null}
       </div>
     </article>

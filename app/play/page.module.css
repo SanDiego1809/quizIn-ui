@@ -87,18 +87,20 @@
 }
 
 .resultsMain {
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
+  width: 100%;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
   gap: 0;
   min-height: 100dvh;
 }
 
 @media (max-width: 900px) {
-  .resultsMainClassic {
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0;
+  .resultsMain {
+    height: 100dvh;
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    overflow: hidden;
+    background: #040917;
   }
 }
 

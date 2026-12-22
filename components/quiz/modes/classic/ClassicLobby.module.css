@@ -3,8 +3,6 @@
   --stage-floor: 72%;
   --stage-band: 34%;
   --question-bar-space: 148px;
-  --stage-design-w: 1600px;
-  --stage-design-h: 900px;
   position: relative;
   width: 100%;
   flex: 1 1 auto;
@@ -16,16 +14,10 @@
   background: #0b1020;
 }
 
-/* Locked 16:9 photo stage behind the play UI. */
+/* Cover the entire set, including the raised rear row on narrow screens. */
 .stageFrame {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--stage-design-w);
-  height: var(--stage-design-h);
-  transform: translate(-50%, -50%)
-    scale(min(100vw / var(--stage-design-w), 100dvh / var(--stage-design-h)));
-  transform-origin: center center;
+  inset: 0;
   overflow: hidden;
   z-index: 1;
   pointer-events: none;

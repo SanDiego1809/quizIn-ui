@@ -37,27 +37,18 @@ export default function ClassicModeView({
   const isQuestion =
     room?.phase === "playing" || room?.phase === "reveal";
   const isResults = room?.phase === "final_results";
-  const isPlay = isQuestion || isResults;
-  const showShell = isEntry || isLobby || isPlay;
+  const showShell = isEntry || isLobby || isQuestion;
 
   const isMobilePlay = useMobilePlay();
   const [stageReady, setStageReady] = useState(false);
   const [avatarsReady, setAvatarsReady] = useState(false);
-  const playSceneReady =
-    isMobilePlay || (stageReady && (isResults || avatarsReady));
+  const playSceneReady = isMobilePlay || (stageReady && avatarsReady);
 
   useEffect(() => {
-    if (!isPlay) {
+    if (!isQuestion) {
       setAvatarsReady(false);
     }
-  }, [isPlay]);
-
-  // Rematch jumps final_results → playing without leaving isPlay; reload avatars.
-  useEffect(() => {
-    if (room?.phase === "playing" && room?.currentQuestionIndex === 0) {
-      setAvatarsReady(false);
-    }
-  }, [room?.phase, room?.currentQuestionIndex]);
+  }, [isQuestion]);
 
   useEffect(() => {
     if (!isLobby || !isHost || !onUpdateConfig) return;
@@ -73,16 +64,28 @@ export default function ClassicModeView({
     onRematch?.({ questionLang: lang });
   }
 
+  if (isResults) {
+    return (
+      <QuizResults
+        room={room}
+        isHost={isHost}
+        onReset={onReset}
+        onRematch={rematchWithPageLang}
+        lang={lang}
+      />
+    );
+  }
+
   return (
     <>
       {showShell ? (
         <div
           className={`${lobbyClasses.shell}${
-            isPlay ? ` ${lobbyClasses.shellPlay}` : ""
+            isQuestion ? ` ${lobbyClasses.shellPlay}` : ""
           }`}
           style={{ "--stage-floor": STAGE_FLOOR }}
         >
-          {isPlay ? (
+          {isQuestion ? (
             <>
               {!isMobilePlay && !playSceneReady ? (
                 <div
@@ -115,31 +118,16 @@ export default function ClassicModeView({
                   playSceneReady ? "" : ` ${lobbyClasses.overlayPlayPending}`
                 }`}
               >
-                {isQuestion ? (
-                  <QuizQuestion
-                    room={room}
-                    onSubmit={onSubmit}
-                    onAdvance={onAdvance}
-                    onQuestionFeedback={onQuestionFeedback}
-                    isHost={isHost}
-                    lang={lang}
-                    variant="classicShow"
-                    onSceneReady={() => {
-                      setAvatarsReady(true);
-                    }}
-                  />
-                ) : null}
-
-                {isResults ? (
-                  <QuizResults
-                    room={room}
-                    isHost={isHost}
-                    onReset={onReset}
-                    onRematch={rematchWithPageLang}
-                    lang={lang}
-                    variant="classicShow"
-                  />
-                ) : null}
+                <QuizQuestion
+                  room={room}
+                  onSubmit={onSubmit}
+                  onAdvance={onAdvance}
+                  onQuestionFeedback={onQuestionFeedback}
+                  isHost={isHost}
+                  lang={lang}
+                  variant="classicShow"
+                  onSceneReady={() => setAvatarsReady(true)}
+                />
               </div>
             </>
           ) : (

@@ -905,7 +905,13 @@ export default function UndercoverModeView({
       ) : null}
 
       {isFinal ? (
-        <>
+        <QuizResults
+          room={room}
+          isHost={isHost}
+          onReset={onReset}
+          onRematch={rematchWithPageLang}
+          lang={lang}
+        >
           {achievementIds(
             room?.achievements ||
               room?.achievementsUnlocked ||
@@ -922,14 +928,7 @@ export default function UndercoverModeView({
                 .join(" · ")}
             </p>
           ) : null}
-          <QuizResults
-            room={room}
-            isHost={isHost}
-            onReset={onReset}
-            onRematch={rematchWithPageLang}
-            lang={lang}
-          />
-        </>
+        </QuizResults>
       ) : null}
     </>
   );
