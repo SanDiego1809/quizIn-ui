@@ -125,6 +125,7 @@ export function formatRoomSettingsSummary(room, lang = "en") {
           field.key === "variant"
         )
     )
+    .filter((field) => field.key !== "difficulty")
     .map((field) => formatSettingSummary(field, settings[field.key], all))
     .filter(Boolean);
 
@@ -312,7 +313,8 @@ export default function QuizRoomSettings({ room, isHost, onUpdateConfig, lang = 
 
   const visibleFields = activeMode.settingsFields
     .filter((field) => fieldIsVisible(field, draftSettings))
-    .filter((field) => !(isClassic && field.key === "variant"));
+    .filter((field) => !(isClassic && field.key === "variant"))
+    .filter((field) => field.key !== "difficulty");
 
   if (isGeography) {
     const numberFields = visibleFields.filter((field) => field.type === "number");

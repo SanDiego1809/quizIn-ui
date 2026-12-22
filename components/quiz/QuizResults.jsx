@@ -10,6 +10,7 @@ import {
   DEFAULT_VICTORY_ANIMATION,
 } from "@/lib/quiz/animations";
 import { DEFAULT_SKIN } from "@/lib/quiz/cosmetics";
+import useMobilePlay from "@/hooks/useMobilePlay";
 
 const AvatarScene = dynamic(() => import("@/components/avatar/AvatarScene"), {
   ssr: false,
@@ -132,6 +133,7 @@ export default function QuizResults({
   const showDetails = phase === PHASE.DETAILS;
   const isYouWinner = winnerEntry?.playerId === yourPlayerId;
   const classicShow = variant === "classicShow";
+  const hideAvatars = classicShow && useMobilePlay();
   const podiumEntries = (result?.playerRankings ?? rankings).slice(0, 3);
   const noAnswerLabel = t.noAnswer ?? "No answer";
 
@@ -243,7 +245,7 @@ export default function QuizResults({
               </div>
             )}
 
-            {showCelebration && winnerEntry ? (
+            {showCelebration && winnerEntry && !hideAvatars ? (
               classicShow && castPlayers.length ? (
                 <div className={classes.castScene}>
                   <QuizAvatarRoom
@@ -278,14 +280,20 @@ export default function QuizResults({
             </header>
 
             {winnerEntry ? (
-              <div className={classes.winnerSummary}>
-                <div className={classes.winnerSummaryScene}>
-                  <AvatarScene
-                    animation={DEFAULT_ANIMATION}
-                    skinKey={victorySkin}
-                    className={classes.victoryCanvasSmall}
-                  />
-                </div>
+              <div
+                className={`${classes.winnerSummary}${
+                  hideAvatars ? ` ${classes.winnerSummaryPlain}` : ""
+                }`}
+              >
+                {hideAvatars ? null : (
+                  <div className={classes.winnerSummaryScene}>
+                    <AvatarScene
+                      animation={DEFAULT_ANIMATION}
+                      skinKey={victorySkin}
+                      className={classes.victoryCanvasSmall}
+                    />
+                  </div>
+                )}
                 <div className={classes.winnerSummaryBody}>
                   <p className={classes.winnerLabel}>{t.winnerLabel}</p>
                   <h3 className={classes.winnerNameCompact}>

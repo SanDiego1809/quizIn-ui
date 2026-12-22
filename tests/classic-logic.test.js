@@ -67,10 +67,9 @@ describe("classic mode logic", () => {
     assert.ok(fr[0].text && !/^[A-Z][a-z]+ of these/.test(fr[0].text));
   });
 
-  it("exposes difficulty in settingsFields", () => {
+  it("hides difficulty from lobby settings until questions are rated", () => {
     const keys = classic.settingsFields.map((field) => field.key);
-    assert.equal(keys.includes("difficulty"), true);
-
+    assert.equal(keys.includes("difficulty"), false);
   });
 
   it("validateStart requires both teams when variant is teams", () => {

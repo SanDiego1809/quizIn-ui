@@ -27,6 +27,20 @@
   box-sizing: border-box;
 }
 
+@media (max-width: 640px) {
+  .board {
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
+@media (max-height: 500px) {
+  .board {
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
 .boardWithClues {
   padding-right: 8.5rem;
 }
@@ -410,15 +424,15 @@
 @media (max-width: 720px) {
   .boardWithClues {
     padding-right: 1rem;
-    padding-bottom: 7.5rem;
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
   }
 
   .cluePostIt {
     top: auto;
-    bottom: 4.25rem;
-    right: 0.65rem;
-    left: auto;
-    width: min(9.5rem, calc(100% - 1.5rem));
+    bottom: calc(4.35rem + env(safe-area-inset-bottom, 0px));
+    left: 0.65rem;
+    right: auto;
+    width: min(9.5rem, calc(100% - 8.5rem));
     transform: rotate(-1.5deg);
   }
 }

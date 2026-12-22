@@ -51,17 +51,18 @@ const SETTINGS_FIELDS = [
     step: 5,
     hint: "0 = no timer",
   },
-  {
-    key: "difficulty",
-    label: "Difficulty",
-    type: "select",
-    options: [
-      { value: "all", label: "All difficulties" },
-      { value: "easy", label: "Easy" },
-      { value: "medium", label: "Medium" },
-      { value: "hard", label: "Hard" },
-    ],
-  },
+  // Hidden until questions have difficulty ratings.
+  // {
+  //   key: "difficulty",
+  //   label: "Difficulty",
+  //   type: "select",
+  //   options: [
+  //     { value: "all", label: "All difficulties" },
+  //     { value: "easy", label: "Easy" },
+  //     { value: "medium", label: "Medium" },
+  //     { value: "hard", label: "Hard" },
+  //   ],
+  // },
   {
     key: "scoringMode",
     label: "Scoring",

@@ -92,8 +92,10 @@ model QuestionErrorReport {
   optionsJson  Json?
   correctIndex Int?
   createdAt    DateTime @default(now())
+  resolvedAt   DateTime?
 
   @@unique([questionId, playerKey])
   @@index([createdAt])
   @@index([questionId])
+  @@index([resolvedAt])
 }

@@ -42,14 +42,26 @@
     inset: auto;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.75rem;
-    padding: 0.75rem;
+    min-height: 100dvh;
+    padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 0.75rem
+      calc(0.75rem + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(
       180deg,
       rgba(2, 6, 23, 0.55) 0%,
       rgba(2, 6, 23, 0.25) 40%,
       rgba(2, 6, 23, 0.55) 100%
     );
+  }
+
+  .overlay > * {
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+
+  .overlayEntry {
+    justify-content: center;
   }
 }
 
@@ -60,19 +72,23 @@
   overflow-x: hidden;
   overflow-y: auto;
   box-sizing: border-box;
-  /* Clear transparent site chrome header */
-  padding: 5.25rem 0 0;
+  /* Play is immersive: the site header is hidden. */
+  padding:
+    calc(0.75rem + env(safe-area-inset-top, 0px))
+    env(safe-area-inset-right, 0px)
+    calc(0.75rem + env(safe-area-inset-bottom, 0px))
+    env(safe-area-inset-left, 0px);
 }
 
 .playRoot {
   position: relative;
   width: min(1120px, 100%);
   margin: 0 auto;
-  padding: 0.65rem 0.75rem 1.5rem;
+  padding: 0.65rem 0.75rem calc(3.6rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  min-height: calc(100dvh - 5.25rem);
+  min-height: calc(100dvh - 1.5rem);
 }
 
 .playRoot > section {
@@ -337,9 +353,9 @@
 }
 
 .feedbackCorner :global(button) {
-  min-height: 1.55rem;
-  min-width: 1.55rem;
-  padding: 0.15rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem;
   border-color: transparent;
   background: transparent;
   color: rgba(148, 163, 184, 0.55);
@@ -725,7 +741,11 @@
   .playOverlay {
     position: relative;
     inset: auto;
-    padding: 0.75rem 0 0;
+    padding:
+      calc(0.75rem + env(safe-area-inset-top, 0px))
+      env(safe-area-inset-right, 0px)
+      calc(0.75rem + env(safe-area-inset-bottom, 0px))
+      env(safe-area-inset-left, 0px);
   }
 }
 

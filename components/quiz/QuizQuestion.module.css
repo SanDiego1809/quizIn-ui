@@ -117,7 +117,7 @@
   width: 100%;
   max-width: 64rem;
   margin: 0 auto;
-  padding: 1.1rem 1.25rem 1.35rem;
+  padding: 1.1rem 1.25rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
   background:
     linear-gradient(180deg, rgb(30 41 59 / 0.97) 0%, rgb(15 23 42 / 0.98) 100%);
   border-top: 1px solid rgb(251 191 36 / 0.35);
@@ -325,20 +325,26 @@
   min-height: 3.4rem;
   padding: 0.7rem 0.85rem;
   border-radius: 0.75rem;
-  border: 2px solid transparent;
+  border: 2px solid rgba(148, 163, 184, 0.38);
   font: inherit;
   text-align: left;
   cursor: pointer;
   color: #f8fafc;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
   transform: translateY(0);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease;
   box-shadow:
-    0 6px 0 rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 4px 0 rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .buzzer:hover:not(:disabled) {
-  filter: brightness(1.06);
+  border-color: rgba(226, 232, 240, 0.55);
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
 }
 
 .buzzer:focus-visible {
@@ -351,40 +357,33 @@
 }
 
 .buzzerPressed {
-  transform: translateY(4px);
+  transform: translateY(3px);
+  border-color: #7dd3fc;
   box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(125, 211, 252, 0.35);
 }
 
 .buzzerCorrect {
-  outline: 2px solid #4ade80;
-  filter: brightness(1.1);
+  border-color: #4ade80;
+  background: linear-gradient(180deg, #166534 0%, #14532d 100%);
+  color: #f0fdf4;
+  box-shadow:
+    0 0 0 1px rgba(74, 222, 128, 0.45),
+    0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
 .buzzerWrong {
-  filter: grayscale(0.35) brightness(0.75);
+  border-color: #f87171;
+  background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+  color: #fef2f2;
+  box-shadow:
+    0 0 0 1px rgba(248, 113, 113, 0.4),
+    0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
-.buzzer_amber {
-  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-  border-color: #fcd34d;
-  color: #111827;
-}
-
-.buzzer_sky {
-  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-  border-color: #7dd3fc;
-}
-
-.buzzer_rose {
-  background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
-  border-color: #fda4af;
-}
-
-.buzzer_violet {
-  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
-  border-color: #c4b5fd;
+.buzzerIdle {
+  opacity: 0.55;
 }
 
 .buzzerKey {
@@ -394,13 +393,14 @@
   display: grid;
   place-items: center;
   border-radius: 0.35rem;
-  background: rgba(15, 23, 42, 0.28);
+  background: rgba(15, 23, 42, 0.55);
   font-size: 0.85rem;
   font-weight: 800;
 }
 
-.buzzer_amber .buzzerKey {
-  background: rgba(15, 23, 42, 0.18);
+.buzzerCorrect .buzzerKey,
+.buzzerWrong .buzzerKey {
+  background: rgba(2, 6, 23, 0.35);
 }
 
 .buzzerText {
@@ -408,10 +408,99 @@
   line-height: 1.25;
 }
 
+@media (max-width: 900px) {
+  .classicShow {
+    position: relative;
+    inset: auto;
+    justify-content: flex-start;
+    height: 100%;
+    min-height: 100%;
+    overflow: auto;
+    pointer-events: auto;
+    padding:
+      calc(0.65rem + env(safe-area-inset-top, 0px))
+      calc(0.75rem + env(safe-area-inset-right, 0px))
+      0.75rem
+      calc(0.75rem + env(safe-area-inset-left, 0px));
+  }
+
+  .classicShow .sceneArea {
+    display: none;
+  }
+
+  .classicShow .questionBarChrome {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    margin: 0.75rem 0 0;
+    padding: 0.15rem 0 0;
+    background: transparent;
+    backdrop-filter: none;
+    border-top: 0;
+    box-shadow: none;
+  }
+
+  .classicShow .questionBarChrome::before {
+    display: none;
+  }
+
+}
+
+@media (max-width: 900px) and (min-height: 620px) {
+  .classicShow .buzzerGrid {
+    margin-top: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .options,
   .buzzerGrid {
     grid-template-columns: 1fr;
+  }
+
+  .stage:not(.classicShow) {
+    min-height: 100dvh;
+    max-height: 100dvh;
+    overflow: auto;
+  }
+
+  .room {
+    height: clamp(10rem, 28vh, 16rem);
+  }
+
+  .questionBar {
+    padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-height: 500px) {
+  .room {
+    height: clamp(6.5rem, 18vh, 9rem);
+  }
+
+  .stage:not(.classicShow),
+  .classicShow {
+    overflow: auto;
+  }
+
+  .classicShow {
+    padding-top: calc(0.4rem + env(safe-area-inset-top, 0px));
+  }
+
+  .classicShow .questionBarChrome {
+    margin-top: 0.4rem;
+  }
+
+  .classicShow .question {
+    margin: 0.2rem 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .classicShow .headerLowerThird {
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.25rem;
   }
 }
 

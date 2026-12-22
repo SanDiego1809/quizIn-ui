@@ -311,10 +311,12 @@ Pick the mode on the home page; the lobby locks that mode and only exposes setti
 
 ## Admin: question reports
 
-Players can flag a bad question (or translation) in Classic / Undercover. Each report:
+Players can flag a bad question (or translation) in Classic, Geography, and Undercover. Each report:
 
 1. Appends to `socket-server/data/question-error-reports.jsonl` and, when `DATABASE_URL` is set, creates a `QuestionErrorReport` row (includes **question language** `en`/`fr`/`es`).
 2. Optionally emails you via **Web3Forms** if `WEB3FORMS_ACCESS_KEY` is set on the **socket** server (free tier **250 submissions/month**). Past that limit, or if email fails, the report **stays in Postgres** — email is best-effort only.
-3. Is listed at [`/admin/question-reports`](http://localhost:3000/admin/question-reports) with `QUESTION_FEEDBACK_ADMIN_KEY`, or via `GET /api/admin/question-reports`.
+3. Is listed at [`/admin/question-reports`](http://localhost:3000/admin/question-reports) with `QUESTION_FEEDBACK_ADMIN_KEY`, or via `GET /api/admin/question-reports`. The admin page shows community hard/easy votes, filters open vs resolved reports, and can mark a report resolved (`PATCH /api/admin/question-reports`).
+
+After pulling schema changes, run `npm run db:push` so `QuestionErrorReport.resolvedAt` exists.
 
 Create a free Web3Forms key at [web3forms.com](https://web3forms.com) with your inbox email, then set `WEB3FORMS_ACCESS_KEY` on the socket host.

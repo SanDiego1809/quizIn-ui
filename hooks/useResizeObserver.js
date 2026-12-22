@@ -15,11 +15,23 @@ export function useResizeObserver(ref) {
     if (!target || typeof ResizeObserver === "undefined") return undefined;
 
     const resizeObserver = new ResizeObserver((entries) => {
-      entries.forEach((entry) => setDimensions(entry.contentRect));
+      entries.forEach((entry) => {
+        const { width, height } = entry.contentRect;
+        setDimensions((previous) => {
+          if (
+            previous &&
+            Math.abs(previous.width - width) < 0.5 &&
+            Math.abs(previous.height - height) < 0.5
+          ) {
+            return previous;
+          }
+          return { width, height };
+        });
+      });
     });
     resizeObserver.observe(target);
 
-    return () => resizeObserver.unobserve(target);
+    return () => resizeObserver.disconnect();
   }, [ref]);
 
   return dimensions;

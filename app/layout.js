@@ -20,6 +20,12 @@ export async function generateMetadata() {
   return rootMetadata(headerStore.get("x-sandiparty-lang") || "en");
 }
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default async function RootLayout({ children }) {
   const headerStore = await headers();
   const lang = headerStore.get("x-sandiparty-lang") || "en";

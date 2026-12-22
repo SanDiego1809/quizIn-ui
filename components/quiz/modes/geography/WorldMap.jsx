@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geoEquirectangular, geoPath } from "d3-geo";
 import useResizeObserver from "@/hooks/useResizeObserver";
 import classes from "./WorldMap.module.css";
@@ -153,15 +153,62 @@ export default function WorldMap({
   const width = dimensions?.width || 960;
   const height = dimensions?.height || 500;
   const sizeRef = useRef({ width, height });
-  useEffect(() => {
-    sizeRef.current = { width, height };
-  }, [width, height]);
+  const projectionRef = useRef(null);
+  const fittedSizeRef = useRef(null);
 
-  const pathGenerator = useMemo(() => {
+  const projection = useMemo(() => {
     if (!geoData || !width || !height) return null;
-    const projection = geoEquirectangular().fitSize([width, height], WORLD_FRAME);
-    return geoPath().projection(projection);
+    return geoEquirectangular().fitSize([width, height], WORLD_FRAME);
   }, [geoData, width, height]);
+
+  const pathGenerator = useMemo(
+    () => (projection ? geoPath().projection(projection) : null),
+    [projection]
+  );
+
+  // fitSize() recenters the world when the box changes. The zoom transform is
+  // stored in the previous box's pixels, so a resize (answer reveal shrinking
+  // the map, mobile browser chrome, rotation) would otherwise fling a zoomed
+  // view across the map. Re-anchor the geographic point under the viewport
+  // center and keep countries the same on-screen size.
+  useLayoutEffect(() => {
+    const previousSize = fittedSizeRef.current;
+    const previousProjection = projectionRef.current;
+    sizeRef.current = { width, height };
+
+    if (
+      projection &&
+      previousProjection &&
+      previousSize &&
+      previousSize.width > 0 &&
+      previousSize.height > 0 &&
+      (previousSize.width !== width || previousSize.height !== height)
+    ) {
+      const current = transformRef.current;
+      const previousCenter = [
+        (previousSize.width / 2 - current.x) / current.scale,
+        (previousSize.height / 2 - current.y) / current.scale,
+      ];
+      const geoCenter = previousProjection.invert?.(previousCenter);
+      const nextCenter = geoCenter ? projection(geoCenter) : null;
+      if (nextCenter) {
+        const previousProjectionScale = previousProjection.scale() || 1;
+        const nextProjectionScale = projection.scale() || previousProjectionScale;
+        const nextScale =
+          current.scale * (previousProjectionScale / nextProjectionScale);
+        applyTransform({
+          scale: nextScale,
+          x: width / 2 - nextCenter[0] * nextScale,
+          y: height / 2 - nextCenter[1] * nextScale,
+        });
+      }
+    }
+
+    if (projection) {
+      fittedSizeRef.current = { width, height };
+      projectionRef.current = projection;
+    }
+  }, [projection, width, height]);
 
   function applyTransform(next) {
     const { width: mapWidth, height: mapHeight } = sizeRef.current;

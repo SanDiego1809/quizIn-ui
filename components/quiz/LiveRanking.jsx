@@ -17,8 +17,7 @@ function easeOutCubic(t) {
 /**
  * Live scoreboard for quiz rounds.
  * On reveal: counts up awarded points and FLIP-animates rank swaps.
- * @param {"default"|"classic"} variant — classic keeps ranking top-left on mobile
- *   so it does not collide with the avatar strip above the question bar.
+ * @param {"default"|"classic"} variant — classic ranking sits in the play layout.
  */
 export default function LiveRanking({
   players = [],

@@ -15,44 +15,77 @@ function readStoredKey() {
 
 export default function QuestionReportsClient() {
   const [adminKey, setAdminKey] = useState("");
+  const [statusFilter, setStatusFilter] = useState("unresolved");
   const [reports, setReports] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [loadedOnce, setLoadedOnce] = useState(false);
+  const [busyId, setBusyId] = useState(null);
 
   useEffect(() => {
     setAdminKey(readStoredKey());
   }, []);
 
-  const loadReports = useCallback(async () => {
-    setLoading(true);
+  const loadReports = useCallback(
+    async (nextStatus = statusFilter) => {
+      setLoading(true);
+      setError(null);
+      try {
+        try {
+          localStorage.setItem(STORAGE_KEY, adminKey);
+        } catch {
+          // ignore
+        }
+        const res = await fetch(
+          `/api/admin/question-reports?limit=100&status=${encodeURIComponent(nextStatus)}`,
+          {
+            headers: { "x-question-feedback-key": adminKey },
+          }
+        );
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setReports([]);
+          setError(data.error || `Request failed (${res.status})`);
+          setLoadedOnce(true);
+          return;
+        }
+        setReports(Array.isArray(data.reports) ? data.reports : []);
+        setLoadedOnce(true);
+      } catch (err) {
+        setError(err?.message || "Could not load reports.");
+        setReports([]);
+        setLoadedOnce(true);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [adminKey, statusFilter]
+  );
+
+  const setResolved = async (report, resolved) => {
+    setBusyId(report.id);
     setError(null);
     try {
-      try {
-        localStorage.setItem(STORAGE_KEY, adminKey);
-      } catch {
-        // ignore
-      }
-      const res = await fetch("/api/admin/question-reports?limit=100", {
-        headers: { "x-question-feedback-key": adminKey },
+      const res = await fetch("/api/admin/question-reports", {
+        method: "PATCH",
+        headers: {
+          "content-type": "application/json",
+          "x-question-feedback-key": adminKey,
+        },
+        body: JSON.stringify({ id: report.id, resolved }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setReports([]);
         setError(data.error || `Request failed (${res.status})`);
-        setLoadedOnce(true);
         return;
       }
-      setReports(Array.isArray(data.reports) ? data.reports : []);
-      setLoadedOnce(true);
+      await loadReports(statusFilter);
     } catch (err) {
-      setError(err?.message || "Could not load reports.");
-      setReports([]);
-      setLoadedOnce(true);
+      setError(err?.message || "Could not update the report.");
     } finally {
-      setLoading(false);
+      setBusyId(null);
     }
-  }, [adminKey]);
+  };
 
   return (
     <main className={classes.page}>
@@ -68,7 +101,7 @@ export default function QuestionReportsClient() {
         className={classes.form}
         onSubmit={(event) => {
           event.preventDefault();
-          loadReports();
+          loadReports(statusFilter);
         }}
       >
         <label className={classes.label} htmlFor="admin-key">
@@ -83,7 +116,32 @@ export default function QuestionReportsClient() {
           onChange={(e) => setAdminKey(e.target.value)}
           placeholder="QUESTION_FEEDBACK_ADMIN_KEY"
         />
-        <button type="submit" className={classes.button} disabled={loading || !adminKey}>
+        <div className={classes.filters} role="group" aria-label="Report status">
+          {[
+            ["unresolved", "Unresolved"],
+            ["resolved", "Resolved"],
+            ["all", "All"],
+          ].map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={
+                statusFilter === value ? classes.filterActive : classes.filter
+              }
+              onClick={() => {
+                setStatusFilter(value);
+                if (adminKey) loadReports(value);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="submit"
+          className={classes.button}
+          disabled={loading || !adminKey}
+        >
           {loading ? "Loading…" : "Load reports"}
         </button>
       </form>
@@ -95,44 +153,73 @@ export default function QuestionReportsClient() {
       ) : null}
 
       {!error && !loading && loadedOnce && reports.length === 0 ? (
-        <p className={classes.empty}>No reports yet.</p>
+        <p className={classes.empty}>No reports in this filter.</p>
       ) : null}
 
       <ul className={classes.list}>
-        {reports.map((report) => (
-          <li key={report.id} className={classes.card}>
-            <div className={classes.meta}>
-              <strong>{report.mode}</strong>
-              <span className={classes.lang}>
-                {(report.questionLang || "?").toUpperCase()}
-              </span>
-              <span>{report.questionId}</span>
-              <time dateTime={report.createdAt}>
-                {report.createdAt
-                  ? new Date(report.createdAt).toLocaleString()
-                  : "—"}
-              </time>
-            </div>
-            {report.questionText ? (
-              <p className={classes.text}>{report.questionText}</p>
-            ) : null}
-            {report.note ? <p className={classes.note}>Note: {report.note}</p> : null}
-            {Array.isArray(report.optionsJson) ? (
-              <ol className={classes.options}>
-                {report.optionsJson.map((option, index) => (
-                  <li
-                    key={`${report.id}-${index}`}
-                    className={
-                      index === report.correctIndex ? classes.correct : undefined
-                    }
-                  >
-                    {option}
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-          </li>
-        ))}
+        {reports.map((report) => {
+          const votes = report.difficulty || {};
+          const resolved = Boolean(report.resolvedAt);
+          return (
+            <li key={report.id} className={classes.card}>
+              <div className={classes.meta}>
+                <strong>{report.mode}</strong>
+                <span className={classes.lang}>
+                  {(report.questionLang || "?").toUpperCase()}
+                </span>
+                <span>{report.questionId}</span>
+                <time dateTime={report.createdAt}>
+                  {report.createdAt
+                    ? new Date(report.createdAt).toLocaleString()
+                    : "—"}
+                </time>
+                {resolved ? (
+                  <span className={classes.resolved}>Resolved</span>
+                ) : (
+                  <span className={classes.open}>Open</span>
+                )}
+              </div>
+              {report.questionText ? (
+                <p className={classes.text}>{report.questionText}</p>
+              ) : null}
+              {report.note ? (
+                <p className={classes.note}>Note: {report.note}</p>
+              ) : null}
+              {Array.isArray(report.optionsJson) ? (
+                <ol className={classes.options}>
+                  {report.optionsJson.map((option, index) => (
+                    <li
+                      key={`${report.id}-${index}`}
+                      className={
+                        index === report.correctIndex
+                          ? classes.correct
+                          : undefined
+                      }
+                    >
+                      {option}
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              <p className={classes.votes}>
+                Hard {votes.upVotes ?? 0} · Easy {votes.downVotes ?? 0} ·
+                Reports {votes.reportCount ?? 0}
+              </p>
+              <button
+                type="button"
+                className={classes.action}
+                disabled={!adminKey || busyId === report.id}
+                onClick={() => setResolved(report, !resolved)}
+              >
+                {busyId === report.id
+                  ? "Saving…"
+                  : resolved
+                    ? "Reopen"
+                    : "Mark resolved"}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

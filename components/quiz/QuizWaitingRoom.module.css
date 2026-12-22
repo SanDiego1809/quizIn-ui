@@ -43,8 +43,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border-radius: 0.55rem;
   border: 1px solid rgba(165, 180, 252, 0.4);
@@ -258,11 +258,13 @@
 }
 
 @media (max-width: 900px) {
+  .panel,
   .geoPanel,
   .classicPanel,
   .undercoverPanel {
-    width: 100%;
+    width: min(100%, 24rem);
     max-height: none;
+    margin-inline: auto;
   }
 
   .geoPanelRight {
@@ -278,6 +280,7 @@
     left: auto;
     bottom: auto;
     width: 100%;
+    align-items: center;
     transform: none;
     padding: 0.25rem 0;
   }

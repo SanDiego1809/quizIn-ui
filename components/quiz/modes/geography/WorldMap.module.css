@@ -7,7 +7,9 @@
      resolve against an ancestor whose own height comes from
      flex-grow rather than a literal `height` value. */
   position: relative;
+  flex: 1 1 auto;
   width: 100%;
+  min-width: 100%;
   min-height: 0;
   display: flex;
   align-items: center;
@@ -72,19 +74,25 @@
   fill: #b45309;
 }
 
-.country.correct {
+.country.correct,
+.country.correct:hover,
+.country.disabled.correct:hover {
   fill: #22c55e;
   stroke: #bbf7d0;
   stroke-width: 1;
 }
 
-.country.wrong {
+.country.wrong,
+.country.wrong:hover,
+.country.disabled.wrong:hover {
   fill: #ef4444;
   stroke: #fecaca;
   stroke-width: 1;
 }
 
-.country.heat {
+.country.heat,
+.country.heat:hover,
+.country.disabled.heat:hover {
   fill: #f97316;
   stroke: #fed7aa;
   stroke-width: 0.85;
@@ -105,17 +113,23 @@
   stroke: none;
 }
 
-.silhouette .country.correct {
+.silhouette .country.correct,
+.silhouette .country.correct:hover,
+.silhouette .country.disabled.correct:hover {
   fill: #22c55e;
   stroke: none;
 }
 
-.silhouette .country.wrong {
+.silhouette .country.wrong,
+.silhouette .country.wrong:hover,
+.silhouette .country.disabled.wrong:hover {
   fill: #ef4444;
   stroke: none;
 }
 
-.silhouette .country.heat {
+.silhouette .country.heat,
+.silhouette .country.heat:hover,
+.silhouette .country.disabled.heat:hover {
   fill: #f97316;
   stroke: none;
 }
@@ -131,8 +145,8 @@
 }
 
 .controlButton {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 0.45rem;
   border: 1px solid #475569;
   background: rgb(15 23 42 / 0.9);

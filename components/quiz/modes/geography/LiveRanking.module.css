@@ -182,9 +182,9 @@
 @media (max-width: 640px) {
   .root {
     top: auto;
-    bottom: 0.65rem;
-    left: 0.5rem;
-    right: 0.5rem;
+    bottom: calc(3.7rem + env(safe-area-inset-bottom, 0px));
+    left: calc(0.5rem + env(safe-area-inset-left, 0px));
+    right: calc(0.5rem + env(safe-area-inset-right, 0px));
     width: auto;
     max-height: 7.5rem;
   }

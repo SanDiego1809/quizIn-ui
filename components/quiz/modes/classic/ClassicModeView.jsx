@@ -8,6 +8,7 @@ import QuizResults from "@/components/quiz/QuizResults";
 import QuizShowBackground, {
   STAGE_FLOOR,
 } from "./QuizShowBackground";
+import useMobilePlay from "@/hooks/useMobilePlay";
 import lobbyClasses from "./ClassicLobby.module.css";
 
 export default function ClassicModeView({
@@ -39,9 +40,11 @@ export default function ClassicModeView({
   const isPlay = isQuestion || isResults;
   const showShell = isEntry || isLobby || isPlay;
 
+  const isMobilePlay = useMobilePlay();
   const [stageReady, setStageReady] = useState(false);
   const [avatarsReady, setAvatarsReady] = useState(false);
-  const playSceneReady = stageReady && (isResults || avatarsReady);
+  const playSceneReady =
+    isMobilePlay || (stageReady && (isResults || avatarsReady));
 
   useEffect(() => {
     if (!isPlay) {
@@ -74,12 +77,14 @@ export default function ClassicModeView({
     <>
       {showShell ? (
         <div
-          className={lobbyClasses.shell}
+          className={`${lobbyClasses.shell}${
+            isPlay ? ` ${lobbyClasses.shellPlay}` : ""
+          }`}
           style={{ "--stage-floor": STAGE_FLOOR }}
         >
           {isPlay ? (
             <>
-              {!playSceneReady ? (
+              {!isMobilePlay && !playSceneReady ? (
                 <div
                   className={lobbyClasses.playLoader}
                   aria-busy="true"
@@ -93,14 +98,16 @@ export default function ClassicModeView({
                 </div>
               ) : null}
 
-              <div className={lobbyClasses.stageFrame}>
-                <QuizShowBackground
-                  framed
-                  showDesk={false}
-                  visible={playSceneReady}
-                  onReady={() => setStageReady(true)}
-                />
-              </div>
+              {!isMobilePlay ? (
+                <div className={lobbyClasses.stageFrame}>
+                  <QuizShowBackground
+                    framed
+                    showDesk={false}
+                    visible={playSceneReady}
+                    onReady={() => setStageReady(true)}
+                  />
+                </div>
+              ) : null}
 
               {/* Avatars + ranking + questions — viewport-relative above the bar. */}
               <div

@@ -46,6 +46,18 @@
   transform: rotate(180deg);
 }
 
+@media (max-width: 640px) {
+  .trigger {
+    gap: 0.2rem;
+    padding: 0.28rem 0.38rem 0.28rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .code {
+    min-width: 1.15rem;
+  }
+}
+
 .menu {
   position: absolute;
   top: calc(100% + 0.35rem);

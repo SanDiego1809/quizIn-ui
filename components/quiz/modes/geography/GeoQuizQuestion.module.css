@@ -154,6 +154,18 @@
   overflow: hidden;
 }
 
+.answerFooter {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  /* Keep the map box from shrinking when the reveal hint and rating
+     controls appear. A size change recenters the projection and, while
+     zoomed, throws the current view off the country that was tapped. */
+  min-height: 5.75rem;
+}
+
 .hint {
   margin: 0.85rem auto 0;
   max-width: 64rem;
@@ -161,4 +173,55 @@
   color: #94a3b8;
   font-size: 0.9rem;
   text-align: center;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    min-height: 100dvh;
+    max-height: 100dvh;
+    padding:
+      calc(0.7rem + env(safe-area-inset-top, 0px))
+      calc(0.75rem + env(safe-area-inset-right, 0px))
+      calc(8.4rem + env(safe-area-inset-bottom, 0px))
+      calc(0.75rem + env(safe-area-inset-left, 0px));
+    overflow: auto;
+  }
+
+  .promptBlock {
+    gap: 0.45rem;
+    margin: 0.45rem auto 0.55rem;
+  }
+
+  .flag {
+    width: min(100%, 11.5rem);
+  }
+
+  .mapArea {
+    min-height: clamp(12.5rem, 42dvh, 22rem);
+  }
+
+  .answerFooter {
+    min-height: 6.75rem;
+  }
+
+  .hint {
+    margin-top: 0.5rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .stage {
+    overflow: auto;
+    max-height: 100dvh;
+    padding-bottom: calc(3.8rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mapArea {
+    min-height: 10rem;
+  }
+
+  .flag {
+    width: min(100%, 8.5rem);
+  }
 }

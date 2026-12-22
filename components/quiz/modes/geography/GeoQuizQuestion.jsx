@@ -200,7 +200,7 @@ export default function GeoQuizQuestion({
             </>
           ) : null}
         </h2>
-        {!isReveal && flagSrc ? (
+        {flagSrc ? (
           <img
             className={classes.flag}
             src={flagSrc}
@@ -233,19 +233,21 @@ export default function GeoQuizQuestion({
         />
       </div>
 
-      <p className={classes.hint}>{hintText}</p>
-      {isReveal && room.question?.countryCode && onQuestionFeedback ? (
-        <QuestionFeedbackBar
-          questionId={`geo:${room.question.countryCode}`}
-          onFeedback={(kind, extra = {}) =>
-            onQuestionFeedback({
-              questionId: `geo:${room.question.countryCode}`,
-              kind,
-              note: extra.note,
-            })
-          }
-        />
-      ) : null}
+      <div className={classes.answerFooter}>
+        <p className={classes.hint}>{hintText}</p>
+        {isReveal && room.question?.countryCode && onQuestionFeedback ? (
+          <QuestionFeedbackBar
+            questionId={`geo:${room.question.countryCode}`}
+            onFeedback={(kind, extra = {}) =>
+              onQuestionFeedback({
+                questionId: `geo:${room.question.countryCode}`,
+                kind,
+                note: extra.note,
+              })
+            }
+          />
+        ) : null}
+      </div>
     </section>
   );
 }

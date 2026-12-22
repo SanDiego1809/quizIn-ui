@@ -8,6 +8,9 @@ const {
 const { buildSeatInfo } = require("../lib/premiumSeats");
 const { hostIsPremium } = require("../lib/hostLimits");
 const { submitQuestionFeedback } = require("../lib/questionFeedback");
+const {
+  resolveQuestionFeedbackTarget,
+} = require("../lib/questionFeedbackTarget");
 const { CODES, emitQuizError } = require("../lib/quizErrors");
 
 function dispatchGameAction(socket, { roomCode, action }, ctx) {
@@ -137,51 +140,28 @@ function registerGameHandlers(socket, ctx) {
       return;
     }
 
-    const questionId = String(payload.questionId || "");
-    const mode = room.mode || "classic";
-    let questionText = null;
-    let options = null;
-    let correctIndex = null;
-    let questionLang = null;
-
-    if (mode === "undercover") {
-      const pairId = room.state?.wordPairId;
-      if (!pairId || pairId !== questionId) {
-        socket.emit("quiz:question_feedback_result", {
-          ok: false,
-          message: "That word pair is not active.",
-        });
-        return;
-      }
-      const common = room.state?.commonWord || "";
-      const undercover = room.state?.undercoverWord || "";
-      questionText = `${common} / ${undercover}`.trim();
-      questionLang = room.settings?.wordLang || null;
-    } else {
-      const current = room.state?.questions?.[room.state.currentQuestionIndex];
-      if (!current || current.id !== questionId) {
-        socket.emit("quiz:question_feedback_result", {
-          ok: false,
-          message: "That question is not active.",
-        });
-        return;
-      }
-      questionText = current.text;
-      options = current.options;
-      correctIndex = current.correctIndex;
-      questionLang = room.settings?.questionLang || null;
+    const target = resolveQuestionFeedbackTarget(
+      room,
+      payload.questionId
+    );
+    if (!target.ok) {
+      socket.emit("quiz:question_feedback_result", {
+        ok: false,
+        message: target.message,
+      });
+      return;
     }
 
     try {
       const result = await submitQuestionFeedback({
-        questionId,
+        questionId: target.questionId,
         playerKey: playerId,
         kind: payload.kind,
-        mode,
-        questionLang,
-        questionText,
-        options,
-        correctIndex,
+        mode: room.mode || "classic",
+        questionLang: target.questionLang,
+        questionText: target.questionText,
+        options: target.options,
+        correctIndex: target.correctIndex,
         note: payload.note,
       });
       socket.emit("quiz:question_feedback_result", result);

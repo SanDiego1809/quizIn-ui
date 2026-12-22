@@ -9,6 +9,7 @@ import { isTeamsVariant } from "@/lib/quiz/teams";
 import { getTranslations } from "@/lib/i18n";
 import LiveRanking from "@/components/quiz/LiveRanking";
 import QuestionFeedbackBar from "@/components/quiz/QuestionFeedbackBar";
+import useMobilePlay from "@/hooks/useMobilePlay";
 import classes from "./QuizQuestion.module.css";
 import Button from "@/components/button/Button";
 
@@ -16,8 +17,6 @@ const QuizAvatarRoom = dynamic(
   () => import("@/components/avatar/QuizAvatarRoom"),
   { ssr: false }
 );
-
-const BUZZER_COLORS = ["amber", "sky", "rose", "violet"];
 
 function formatCountdown(deadline) {
   if (!deadline) return null;
@@ -42,6 +41,8 @@ export default function QuizQuestion({
   const teamsMode = isTeamsVariant(room.settings?.variant);
   const yourTeam = room.teams?.find((team) => team.id === room.yourTeamId);
   const classicShow = variant === "classicShow";
+  const isMobilePlay = useMobilePlay();
+  const hideAvatars = classicShow && isMobilePlay;
   const isReveal = room.phase === "reveal";
   const audioPack = Boolean(room.settings?.audioPack);
   const hostPacing = Boolean(room.settings?.hostPacing);
@@ -86,7 +87,11 @@ export default function QuizQuestion({
 
   useEffect(() => {
     setPressedIndex(null);
-  }, [room.currentQuestionIndex, room.phase]);
+  }, [room.currentQuestionIndex]);
+
+  useEffect(() => {
+    if (hideAvatars) onSceneReady?.();
+  }, [hideAvatars, onSceneReady]);
 
   useEffect(() => {
     if (!room.phaseDeadline || isReveal) {
@@ -159,19 +164,21 @@ export default function QuizQuestion({
         />
       ) : null}
 
-      <div className={classes.sceneArea}>
-        <div className={classes.room}>
-          <QuizAvatarRoom
-            players={scenePlayers}
-            yourPlayerId={room.yourPlayerId}
-            className={classes.roomCanvas}
-            backdrop={classicShow ? "stage" : "studio"}
-            showLoadingOverlay={!classicShow}
-            onReady={classicShow ? onSceneReady : undefined}
-            pulpitKit={room.settings?.pulpitKit || "gold"}
-          />
+      {hideAvatars ? null : (
+        <div className={classes.sceneArea}>
+          <div className={classes.room}>
+            <QuizAvatarRoom
+              players={scenePlayers}
+              yourPlayerId={room.yourPlayerId}
+              className={classes.roomCanvas}
+              backdrop={classicShow ? "stage" : "studio"}
+              showLoadingOverlay={!classicShow}
+              onReady={classicShow ? onSceneReady : undefined}
+              pulpitKit={room.settings?.pulpitKit || "gold"}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       <footer
         className={`${classes.questionBar} ${classicShow ? classes.questionBarChrome : ""}`}
@@ -261,7 +268,6 @@ export default function QuizQuestion({
         {classicShow ? (
           <div className={classes.buzzerGrid}>
             {(room.question?.options ?? []).map((option, index) => {
-              const color = BUZZER_COLORS[index % BUZZER_COLORS.length];
               const isPressed =
                 pressedIndex === index ||
                 (room.hasAnswered && pressedIndex === index);
@@ -272,16 +278,18 @@ export default function QuizQuestion({
                 pressedIndex === index &&
                 revealCorrect != null &&
                 revealCorrect !== index;
+              const isIdleReveal =
+                isReveal && revealCorrect != null && !isCorrect && !isWrongPick;
               return (
                 <button
                   key={`${room.question.id}-${index}`}
                   type="button"
                   className={[
                     classes.buzzer,
-                    classes[`buzzer_${color}`],
                     isPressed ? classes.buzzerPressed : "",
                     isCorrect ? classes.buzzerCorrect : "",
                     isWrongPick ? classes.buzzerWrong : "",
+                    isIdleReveal ? classes.buzzerIdle : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
